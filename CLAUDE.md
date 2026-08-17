@@ -58,5 +58,3 @@ Output tokens (the words I write back) are what eat into usage limits fastest. A
 - `/compact` — squashes the conversation into a summary and carries on. Use mid-task when things get long.
 - `/context` — shows what's currently eating the budget. Use if a session feels slow or expensive.
 - Point me at a specific file or folder rather than "look through the project" — that alone is often the biggest single saving.
-
-<!-- Maintainer note: HTML comments like this are stripped before the file loads into context, so notes-to-self here are free. -->
