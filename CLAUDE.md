@@ -48,6 +48,7 @@ Kaustubh is a Product Manager working on a NextLeap graduation project (case stu
 - Never invent data, numbers, or user quotes. Real numbers get a source; illustrative numbers get labelled `[assumed]`.
 - Flag guesses explicitly rather than presenting them with false confidence.
 - Ask before deleting or overwriting anything already reviewed.
+- Update `README.md` in the same commit whenever a phase completes, a doc is added, or the Status section stops being true.
 
 ## Saving tokens (why answers stay short)
 
