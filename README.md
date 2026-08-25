@@ -83,17 +83,80 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 | [`docs/context.md`](docs/context.md) | **Start here.** What the project is, what's decided, what's still open |
 | [`docs/discovery-engine-spec.md`](docs/discovery-engine-spec.md) | The outcome spec — what must be true when the engine is done |
 | [`docs/architecture.md`](docs/architecture.md) | The build doc — tracks, pipeline stages, data model, failure modes |
+| [`docs/assignment_brief.md`](docs/assignment_brief.md) | The original fellowship brief — all 7 parts, 3 deliverables, compliance checklist |
+| [`docs/implementation.md`](docs/implementation.md) | The build order — 8 phases, entry conditions, outputs, go/no-go gates |
+| [`docs/open-decisions.md`](docs/open-decisions.md) | **Every open question, gap and doubt** — what needs a yes before the engine runs |
 | [`docs/glossary.md`](docs/glossary.md) | Plain-English definitions of every technical term used |
-| [`CLAUDE.md`](CLAUDE.md) | Working rules for AI-assisted sessions on this project |
-| `research/` · `data/` · `analysis/` · `prototype/` | Source material, corpus, coded output and the clickable prototype — **not yet created** |
+| [`AGENTS.md`](AGENTS.md) | **Codex starts here.** Working rules, project context and method safeguards |
+| [`CLAUDE.md`](CLAUDE.md) | **Claude Code starts here.** Parallel working rules for the same project |
+| [`research/probe-notes.md`](research/probe-notes.md) | Phase 0 — what 60 hand-read items actually said, and what it changed |
+| [`data/collection-notes.md`](data/collection-notes.md) | Phase 1 — how the corpus was collected and cleaned, verbatim method |
+| [`analysis/relevance-rule.md`](analysis/relevance-rule.md) | Phase 2 — what counts as a relevant item, written before anything ran |
+| [`analysis/bakeoff/review.md`](analysis/bakeoff/review.md) | Phase 2 — the model bake-off that chose Sonnet 5 over Haiku 4.5 |
+| [`analysis/bakeoff/codex-terra-test/review.md`](analysis/bakeoff/codex-terra-test/review.md) | Internal workflow-portability review — Sonnet 5 vs. Terra medium on 100 selected rows |
+| [`analysis/rule-gaps.md`](analysis/rule-gaps.md) | Phase 2 — eight ways the relevance rule rejects the phenomenon, with evidence |
+| [`docs/blog/same-rules-same-rows-different-judgment.md`](docs/blog/same-rules-same-rows-different-judgment.md) | Public, anonymized case study — why equal model totals did not mean equal evidence |
+| [`docs/blog/same-rules-same-rows-linkedin.md`](docs/blog/same-rules-same-rows-linkedin.md) | LinkedIn adaptation of the model-comparison case study |
+| [`research/track-b-findings.md`](research/track-b-findings.md) | Phase B — desk-research findings, each with its own sample size |
+| [`research/track-b-plan.md`](research/track-b-plan.md) | Phase B — the desk-research search plan, written before searching |
+| `.claude/agents/` | Approved Claude Sonnet 5 agents that produce the project evidence |
+| `.codex/agents/` | Codex counterparts for inspection, dry runs and workflow checks; evidence use stays gated |
+| `scripts/topic_terms.py` | The screen vocabulary, in one place — domain words only, never blocker words |
+| `scripts/screen_corpus.py` | Runs the topic screen across the corpus → `data/clean/screened.csv` |
+| `scripts/make_batches.py` | Splits screened items into blind ~50-row batches, one per subagent |
+| `data/clean/dropped-boilerplate.csv` | Every bot/moderator row removed from the denominator — kept for audit |
+| [`analysis/ranked-table.csv`](analysis/ranked-table.csv) | Phase 5 — the ranked driver table, with fashion-only columns |
+| [`analysis/validation.md`](analysis/validation.md) | Phase 5 — what was measured, and why 94% is not an accuracy figure |
+| [`analysis/workaround-themes.md`](analysis/workaround-themes.md) | Phase 5 — the eight things shoppers already do instead |
+| [`analysis/hypothesis.md`](analysis/hypothesis.md) | **Phase 6 — all ten spec questions answered, and four rival explanations** |
+| [`analysis/handoff-to-part-3.md`](analysis/handoff-to-part-3.md) | Phase 6 — what the interviews must try to disprove |
+| [`docs/publish/saved-not-bought.html`](docs/publish/saved-not-bought.html) | **Phase 7 — the published results page.** Republish this path to update the live link |
+| `prototype/` | The clickable prototype — **not yet created** (Part 5) |
 
 ---
 
 ## Status
 
-**Planning complete, execution not started.** The repo currently holds the spec, the architecture and the working rules — the thinking that happens before any data is collected. The corpus, the analysis and the prototype come next, starting with the hand-read probe described above.
+**The corpus exists, and it was re-collected once.** 60,820 cleaned items from Reddit (76.9%), Google Play (15.6%) and the Apple App Store (7.5%), every one traceable to a working source URL. After the Phase 2 gate found Reddit volume was the binding constraint, Reddit was re-pulled from additional subreddits and the cleaner re-run — the figures here are the post-re-collection ones, and the first run's numbers are kept in `data/collection-notes.md` §6. YouTube was dropped for want of an API key and is declared as a limitation.
 
-Open decisions are tracked in [`docs/context.md` §8](docs/context.md) and [`docs/architecture.md` §10](docs/architecture.md).
+**Two numbers matter downstream.** The corpus denominator is **58,453**, not 60,820 — 2,367 bot and moderator rows are excluded (see below). The analysis denominator is **435 mentions from 237 distinct people** — every driver percentage sits on that, never on 58,453.
+
+**The headline denominator is 191 fashion mentions, not 435.** Tagging category on every mention turned out to matter more than expected: blending fashion and beauty was hiding the finding, not just diluting it. Split apart they are near-different problems — size & fit is 14.1% of fashion mentions and **0%** of beauty; appearance-on-me is 26.3% of beauty and 2.6% of fashion. The combined count of 435 is published beside every fashion figure, never in place of it.
+
+**What the fashion data says:** the top four blockers — return safety net (14.7%), quality doubt (14.7%), size & fit (14.1%) and fulfilment reliability (12.6%) — account for 56% between them and are all one thing: *you cannot tell what will actually arrive, and the safety net for being wrong does not hold.* Waiting for a sale is 2.6%. The expected story was price. It is not price.
+
+**What the engine cannot tell you:** which of those four matters most. They are statistically inseparable at this sample size, and severity was dropped (C1), so there is no damage measure to break the tie. Choosing which one goes into interviews is a judgement call, not a reading of the table.
+
+**The denominator to quote is 58,453, not 60,820.** 2,367 of the collected rows are AutoModerator and moderator boilerplate — removal notices, verification prompts, account-age warnings. Not people, so not evidence, and they have no business sitting underneath a percentage. They are excluded at the screen stage and written out in full to `data/clean/dropped-boilerplate.csv` so the call is auditable. No finding changes: bot text names no retailer, so it never survived the screen anyway.
+
+| Phase | State |
+|---|---|
+| 0 — Probe | Done. Gate passed with one architecture change: Q2 moves to Track A + B, confidence Strong → Moderate |
+| 1 — Collect & clean | Done. Gate passed — `data/clean/corpus.csv` |
+| 2 — Filter & extract | Done. Gate passed. 5,854 items survived the topic screen; 5,754 were batched and judged against both rules (the 100-item gap is stated as a limitation): 251 strict (4.4%), 333 inclusive (5.8%). **Rule B locked**, both counts published. Extraction gave 435 mentions from 293 items, 237 people |
+| 3 — Codebook & sealed labels | Done. Codebook frozen at rev 2 — 14 drivers, open-coded from a 150-mention stratified sample. 5 behavioural segments. Validation set labelled by Claude Opus 5, not by hand — see C6 for what that costs |
+| 4 — Classify & segment | Done. All 435 mentions classified, Sonnet 5, blank context per batch, one codebook version across the whole run. `other` 6.0%, 435 distinct reasons across 435 rows. Both checkpoints passed with no codebook change |
+| 5 — Validate & aggregate | Done. **Self-consistency 87%** (100% on high-confidence rows). Inter-model agreement 94% — *not* accuracy, no human labelled the set. Severity dropped: 92 of 100 mentions state no outcome |
+| B — Desk research | Done. **13 qualifying findings** across Q8 (intent vs. bookmarking), Q1 (why people save), Q5 (comparison) and Q4 (postponement). Every one non-Indian — **no India-specific source exists on any of the four** |
+| 6 — Hypothesis & handoff | Done. All ten spec questions answered with a strength rating each. **Four rival explanations, not one** — the top four fashion blockers are inseparable at n=191, so the engine states the rivals and lets interviews adjudicate |
+| 7 — Publish | Done. **[Saved, Not Bought](https://claude.ai/code/artifact/6562a304-830b-483d-8051-67721319eda6)** — Package 2 (Auditable): pipeline, findings, audit trail over all 435 mentions, blind-label game, every method file in full. Still private; needs sharing + a logged-out check |
+
+**The topic screen shifts the source mix, and this has to be declared.** It is far harsher on Reddit than on app-store reviews — the corpus is 76.9% Reddit, the screened set only 21.2% (1,239 of 5,854). App-store reviews skew towards app complaints and post-purchase anger; Reddit is where pre-purchase hesitation actually gets discussed, and the screen keeps proportionally less of it. Read every Phase 2 percentage with that in mind.
+
+**Reddit is 6.5× richer than app-store reviews, and this is now measured rather than assumed.** Same rule, same model, same blind protocol; only the source changed:
+
+| Source | Items filtered | Relevant (inclusive) | Rate |
+|---|---|---|---|
+| App-store-heavy sample | 150 | 2 | 1.3% *(95% range 0.4–4.7%)* |
+| **Reddit — all of it** | **529** | **46** | **8.7%** *(6.6–11.4%)* |
+
+Reddit volume was the binding constraint at that point — only 546 Reddit items had survived the topic screen, projecting to roughly 107 relevant mentions against a plan wanting ~300. **That is what triggered the Reddit re-collection**; after it, 1,239 Reddit items survived the screen and the run finished with 435 mentions.
+
+**Track A is finished, and it does not converge on one answer.** The top four fashion blockers — return safety net (14.7%), quality doubt (14.7%), size & fit (14.1%) and fulfilment reliability (12.6%) — are statistically inseparable at n=191, and severity was dropped, so there is no damage measure to break the tie. Rather than pick one and overclaim, [`analysis/hypothesis.md`](analysis/hypothesis.md) states **four rival explanations**, each with the observation that would kill it. Interviews (Part 3, not yet conducted) are what adjudicate between them.
+
+**The weakest thing the engine produced is the segment field.** 50.8% of fashion mentions carry no readable segment and the two models agreed on segment only 60% of the time — so every segment × driver cell in this project, including the two carried into interviews, rests on soft ground. Stated, not hidden.
+
+Open decisions are tracked in [`docs/open-decisions.md`](docs/open-decisions.md); Block B (collection) is closed, and C0 (which model runs the engine) is now locked to Sonnet 5.
 
 ---
 
