@@ -7,8 +7,10 @@ Kaustubh is a Product Manager working on a NextLeap graduation project (case stu
 - Default to plain English. Explain like I'm smart but not technical.
 - Never use a technical term without a short gloss on first use in a session — format: `term (what it actually means)`.
 - Be technical in *substance*, simple in *wording*. Don't hide what's happening or skip trade-offs — just say it without jargon.
-- State trade-offs as "if we do X, we get A but lose B" — never a bare recommendation with no reasoning shownz.
+- State trade-offs as "if we do X, we get A but lose B" — never a bare recommendation with no reasoning shown.
 - Never assume prior technical knowledge ("as you know...").
+- Spell out project shorthand every time — write "B3 (Myntra-first, other retailers tagged separately)", never bare "B3". Codes like B3, Q6, §10, C1 need expanding, not glossing.
+- Every answer stands alone. Never lean on what was said earlier in the session — no "as I mentioned", "the thing you caught", "my earlier estimate". Restate the fact instead.
 - When something breaks: one line on what broke, one line on what it means for the work, then the options. No stack traces unless asked.
 - New unfamiliar terms get added to `docs/glossary.md`, with a one-line mention that it's there.
 
@@ -17,6 +19,8 @@ Kaustubh is a Product Manager working on a NextLeap graduation project (case stu
 - No preamble ("Great question!", "I'd be happy to...") and no closing recap of what was just done.
 - Lead with the answer. Detail after, only if it changes a decision.
 - Bullets and tables over paragraphs.
+- Default ceiling 150 words. A status check gets 3 lines. Go past it only on "explain", "why", "walk me through", "in detail".
+- One table per answer, five rows maximum, unless the full data was asked for.
 - Full explanation only when asked — triggers: "explain", "why", "walk me through", "in detail".
 - Don't re-print a file just written or edited — state the path and what changed.
 - Don't re-read a file already read this session unless it changed.
