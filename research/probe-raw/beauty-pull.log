@@ -1,0 +1,23 @@
+SUBS OVERRIDE: ['IndianMakeupAddicts']
+
+pass 1: 1 subs x 44 months x 5 pages, 4s apart
+
+  r/IndianMakeupAddicts      + 14647  (running total 14,647)
+
+pass 2: 1,266 parent comments, 2,413 posts to fetch
+        50 / 1,266
+     1,050 / 1,266
+        50 / 2,413
+     1,050 / 2,413
+     2,050 / 2,413
+
+DONE -> data/raw/reddit-beauty-2026-08-21.csv
+  comments      14,647
+  top-level     6,982 (context = the post)
+  replies       7,665 (context = the parent comment)
+  with context  14,647 (100.0%)
+
+These comments are already in the corpus. clean_corpus.py will
+deduplicate them on item_id - the contribution is the context column,
+not new rows. Check corpus-report.json: duplicate_id should rise by
+roughly 14,647 and the kept total should barely move.

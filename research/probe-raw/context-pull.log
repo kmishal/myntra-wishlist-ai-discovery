@@ -1,0 +1,29 @@
+pass 1: 4 subs x 44 months x 5 pages, 4s apart
+
+  r/OnlineShopping           +   745  (running total 745)
+  r/IndiaShopping            +  1320  (running total 2,065)
+  r/IndianFashionAddicts     + 16905  (running total 18,970)
+  r/IndianFashion            +  6067  (running total 25,037)
+
+pass 2: 3,640 parent comments, 5,373 posts to fetch
+        50 / 3,640
+     1,050 / 3,640
+     2,050 / 3,640
+     3,050 / 3,640
+        50 / 5,373
+     1,050 / 5,373
+     2,050 / 5,373
+     3,050 / 5,373
+     4,050 / 5,373
+     5,050 / 5,373
+
+DONE -> data/raw/reddit-context-2026-08-21.csv
+  comments      25,037
+  top-level     15,625 (context = the post)
+  replies       9,412 (context = the parent comment)
+  with context  25,030 (100.0%)
+
+These comments are already in the corpus. clean_corpus.py will
+deduplicate them on item_id - the contribution is the context column,
+not new rows. Check corpus-report.json: duplicate_id should rise by
+roughly 25,037 and the kept total should barely move.

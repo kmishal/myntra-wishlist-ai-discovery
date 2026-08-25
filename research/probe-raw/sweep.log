@@ -1,0 +1,5 @@
+[1/15] r/IndianFashionAddicts ~ 'wishlist'
+      retry 1/4 in 20s (HTTP Error 422: Unprocessable Entity)
+      retry 2/4 in 40s (HTTP Error 422: Unprocessable Entity)
+      retry 3/4 in 80s (HTTP Error 422: Unprocessable Entity)
+      retry 4/4 in 120s (HTTP Error 422: Unprocessable Entity)
