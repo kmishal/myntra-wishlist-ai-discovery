@@ -36,7 +36,7 @@ Building one pipeline and pointing it at all ten questions would produce confide
 | **Volume** | Hundreds to low thousands of items | Tens of sources, read properly |
 | **Output** | The ranked driver table — counts, shares, segment breakdown | Named findings, each with a citation. No percentages of our own. |
 | **Evidence rule** | We compute the denominator and state it | We cite *their* sample size and method — and never merge their number with ours |
-| **Answers** | Q2, Q3, Q6, Q7, Q10 | Q1, Q5, Q8, Q9 — and supports Q4 |
+| **Answers** | Q3, Q6, Q7, Q10 — and the measurable half of Q2 | Q1, Q5, Q8, Q9 — supports Q4 and the wishlist-specific half of Q2 |
 | **Known weakness** | Skewed to complainers; silent abandoners invisible | Mostly about e-commerce and wishlists in general, not Myntra specifically |
 
 ### The hard rule between them
@@ -55,15 +55,15 @@ The reason this doc exists. Confidence ratings are **my assessment, not measured
 
 | # | Question | Track | Confidence |
 |---|---|---|---|
-| Q2 | What prevents wishlisted products from being purchased | A | **Strong** |
+| Q2 | What prevents wishlisted products from being purchased | **A + B** | **Moderate** — *revised 20 Aug 2026 after Phase 0.* Users express the blockers freely but almost never attach them to a saved item: "wishlist" appears in 47 of 12,215 probe items (0.38%). Track A answers what the blockers are, with our denominators; the step from "blocker expressed" to "blocker operating at the saved-item stage" is an interpretation, and it is a documented one, not a silent one — same treatment as Q3. Track B covers the wishlist-specific part the corpus can't reach. |
 | Q3 | What uncertainties remain after finding a product they like | A | **Strong** — arrives as complaints ("sizing is a joke"), not as stated uncertainty. Needs interpretation, and that interpretation is a documented step, not a silent one. |
-| Q6 | What information users seek outside the app | A | **Strong** — people openly mention checking YouTube, asking friends, trying in-store |
+| Q6 | What information users seek outside the app | A | **Moderate** — *revised 20 Aug 2026 after Phase 0.* Holds where people write at length (Reddit: store visits, review-checking, asking friends, all unprompted). Thin in app-store reviews, which are written after purchase and rarely narrate pre-purchase research. Rating depends on Reddit and YouTube carrying their weight — and both are currently under-collected. |
 | Q7 | Role of fit, size, styling, price, reviews, occasion, social validation | A | **Strong** — this *is* the ranked table |
 | Q10 | Unmet needs recurring across conversations | A | **Moderate** — emerges across mentions rather than being stated in any one |
 | Q4 | What causes users to postpone | A + B | **Moderate** — "waiting for the sale" is highly visible; other postponement reasons aren't |
 | Q1 | Why users add to wishlist | **B** | **Weak in raw talk** — almost nobody narrates why they saved something. Answered from published UX research, labelled as such. |
 | Q5 | How users compare shortlisted products | **B** | **Weak in raw talk** — rarely described out loud. Answered from published UX and shopping-behaviour research. |
-| Q8 | Wishlist as intent vs. bookmarking | **B** (+ A signals where they exist) | **Weak in raw talk** — people don't post "I was only bookmarking." Answered from published research on save-for-later behaviour. |
+| Q8 | Wishlist as intent vs. bookmarking | **B** (+ A signals where they exist) | **Weak, but less weak than assumed** — *revised 20 Aug 2026 after Phase 0.* People still don't post "I was only bookmarking," so Track B remains the primary answer. But the probe found usable Track A signal: users describing the wishlist as a buying queue (*"sometimes I only open wishlist products, do quick search and order"*), and describing it decaying into out-of-stock items. Collect those signals rather than assuming they don't exist. |
 | Q9 | How behaviours differ across segments | A (behavioural only) + B | **Weak.** Segments must be inferred from text — see decision 3 in §4 |
 
 ### The engine answers all ten. Full stop.
@@ -72,7 +72,9 @@ The reason this doc exists. Confidence ratings are **my assessment, not measured
 
 **The interviews do not fill gaps left by the engine.** The Part 3 brief is titled *"Validate the Opportunity Through User Research"* and opens with *"AI-generated insights are only a starting point."* That is a validation phase, not a rescue phase. It tests what the engine concluded; it needs something to test.
 
-So for Q1, Q5 and Q8 — the three the corpus is weakest on — the obligation is to **answer them properly from secondary research**, not to shrug and pass them along:
+**No spec question ever gets reworded to fit the data.** *Added 20 Aug 2026.* When Phase 0 shows the corpus can't reach a question, the response is to **change which track answers it** — never to rewrite the question into one the corpus happens to fit. The ten questions come from `discovery-engine-spec.md` §2, which defines what "done" means; this doc assigns tracks and may not edit the spec. Track B is a full answer with a citation attached, not a lesser one, and a question moved there is answered rather than quietly narrowed. Q2 was reassigned on exactly these terms.
+
+So for Q1, Q5, Q8 and the wishlist-specific half of Q2 — the questions the corpus is weakest on — the obligation is to **answer them properly from secondary research**, not to shrug and pass them along:
 
 - The answer is stated, with its source, its sample size and its method (§7).
 - The weakness is stated alongside it — *"this comes from published research on e-commerce wishlists generally, not from Myntra users specifically."*
@@ -140,13 +142,15 @@ Required by `.claude/rules/data-analysis.md`, and it's what makes traceability r
 | 4 | Mention extraction | Relevant items | One row per distinct blocker | Claude Code, batched | `analysis/mentions.csv` |
 | 5 | Open coding | Random ~150 mentions | Draft driver list | Claude + human review | `analysis/codebook-draft.md` |
 | 6 | Codebook freeze | Draft | Final driver definitions | Human decision | `analysis/codebook.md` |
-| 7 | Classify | All mentions + codebook | Driver per mention | Claude Code, batched | `analysis/coded.csv` |
+| 7 | Classify | All mentions + codebook | Driver **and severity** per mention | Claude Code, batched | `analysis/coded.csv` |
 | 8 | Segment tag | Coded mentions | Behavioural segment per mention | Claude Code, batched | `analysis/coded-segmented.csv` |
 | 9 | Validate | Sealed hand labels vs. output | Accuracy figure | Python | `analysis/validation.md` |
-| 10 | Aggregate | Coded + segmented | Ranked table, segment × driver | Python | `analysis/ranked-table.csv` |
+| 10 | Aggregate | Coded + segmented | Ranked table (volume · outcome split · constraint flag), segment × driver | Python | `analysis/ranked-table.csv` |
 | 11 | Frame the hypothesis | Ranked table | Two named cells + one falsifiable claim | Human decision | `analysis/hypothesis.md` |
 
 Every row of `ranked-table.csv` carries example `mention_id`s alongside its count, so a cell in the final deck can always be walked back to the specific comments behind it. An aggregate that loses its source IDs breaks traceability at the last step.
+
+**The ranked table carries three columns and no fourth.** Volume (counted), outcome split across Delayed/Diverted/Dropped (counted, own denominator), constraint flag (judgement, labelled). Ranking is by **volume**; out-of-bounds drivers stay visible and struck through rather than silently demoted. There is deliberately **no combined score** — see spec §3, *How drivers get compared*. Drivers too close on volume to separate meaningfully are reported as *comparable*, with the outcome split describing the difference in prose.
 
 ### Stage 11 is not optional
 
@@ -286,12 +290,14 @@ Plain field lists. The mention record is the important one — it's what makes "
 | `mention_text` | The specific span expressing this blocker |
 | `driver` | Assigned code from `codebook.md` |
 | `driver_confidence` | How sure the classification is |
+| `severity` | What happened to the purchase: `delayed` / `diverted` / `dropped` / `not_stated` (spec §3) |
+| `severity_confidence` | How sure that rating is — tracked separately, because severity is a judgement and driver is a category match |
 | `segment` | Behavioural segment tag |
 | `segment_confidence` | How sure that tag is |
 | `constraint_flag` | in-bounds / out-of-bounds / partial, against the no-monetary-incentives rule |
 | `is_workaround` | Whether it describes a user workaround (spec §3 requires these collected during analysis, not reconstructed later) |
 
-**Codebook entry** — one per driver: name, one-line definition, what counts, what doesn't, two example mentions, constraint flag with reasoning.
+**Codebook entry** — one per driver: name, one-line definition, what counts, what doesn't, two example mentions, constraint flag with reasoning, and one worked severity example per level showing how the ladder applies to *this* driver.
 
 The `constraint_flag` field is where price gets handled. Spec §3 calls for separating "can't discount" from "can reduce uncertainty about value" — so price complaints split across `out-of-bounds` (wants a lower price) and `in-bounds` (can't tell if it's worth the price). That split is a finding in itself, not bookkeeping.
 
@@ -320,16 +326,21 @@ The `constraint_flag` field is where price gets handled. Spec §3 calls for sepa
 
 ## 8. Validation, and how the tracks combine
 
-### Two figures, not one
+### Three figures, not one
 
-Because classification runs in Claude Code rather than through an API (§5), the output carries **two** measured numbers rather than one.
+Because classification runs in Claude Code rather than through an API (§5), the output carries **three** measured numbers rather than one.
 
-**1. Accuracy — does the engine agree with a human?**
+**1. Driver accuracy — does the engine pick the same topic as a human?**
 Of the ~100 mentions hand-labelled before seeing any output, how many did the engine classify the same way? Reported plainly: *"of 100 mentions labelled by hand, the engine agreed on N."* Those 100 are scattered across every batch (§5), so the figure describes the whole run.
 
 Realistically this lands somewhere in the 65–85% range `[assumed — my expectation, not a measured result]`. Spec §3 is explicit that a mediocre published figure beats an unstated flattering one, so it goes in the deck whatever it says. A low figure is also diagnostic: it usually means the codebook has two drivers that overlap, which is fixable.
 
-**2. Self-consistency — does the engine agree with itself?**
+**2. Severity accuracy — does the engine read the outcome the same way as a human?**
+The same 100 sealed mentions carry a hand-assigned severity (`delayed` / `diverted` / `dropped` / `not_stated`). This is reported **separately from driver accuracy and never averaged with it** — a driver is a category match, severity is a judgement about what a person did next, and blending the two hides which half is weak.
+
+Expect this figure to land below driver accuracy `[assumed]`. Publish it anyway. The most common failure is the engine inferring `dropped` from an angry tone when the comment never says what happened — which is exactly what the `not_stated` bucket exists to prevent, and what this figure catches if it doesn't.
+
+**3. Self-consistency — does the engine agree with itself?**
 Of the ~30 mentions classified twice at different points in the run, how many got the same driver both times? This is what proves the reset protocol worked. A high figure retires the drift concern with evidence rather than assertion; a low one gets reported as a limitation.
 
 Publishing both is stronger than publishing accuracy alone: it answers the obvious follow-up question — *"how do you know it treated the last comment the same way as the first?"* — before anyone asks it.
@@ -391,13 +402,29 @@ Charts via the `dataviz` skill; page design via `artifact-design`; both per the 
 | Corpus too thin — segment × driver cells have n=3 | Report at driver level only, state plainly that segment cells were too small to stand up. A stated limitation beats a fabricated breakdown. |
 | Price swamps everything, 60%+ of mentions | That's a finding, not a failure. Lean on the constraint_flag split (§6) and report the in-bounds portion separately. |
 | Relevance filter rejects too much | Eyeball rejected samples, loosen the written rule, re-run. Report both pass rates. |
-| An API blocks or rate-limits us | Drop that source, state its absence in the limitations. Don't substitute scraping — the ToS risk isn't worth it for a portfolio project. |
+| An API blocks or rate-limits us | Depends which kind of block — see **Data access rule** below. The original blanket "never scrape" was replaced on 20 Aug 2026, after it turned out to rule out the source that best represents Myntra's actual user base. |
 | Codebook drifts mid-classification | The "other" bucket catches it. Over ~10% → redo open coding. |
 | Repeat check shows low self-consistency | Shrink the batch size and re-run the affected batches. If it persists, the codebook has ambiguous boundaries — tighten the definitions rather than blaming the model. Report the figure either way. |
 | A batch gets classified without a blank context first | Discard that batch's output and re-run it. Don't keep it — one contaminated batch undermines the self-consistency claim for the whole run. |
 | A checkpoint review finds the codebook is wrong | Stop the run. Fix the codebook, then re-classify **every** batch from the start — including the ones that looked fine. A run split across two codebook versions has no single rule behind it and no defensible accuracy figure. This is why checkpoints are every 5 batches, not every 20. |
 | Track B finds nothing credible on Q1 / Q5 / Q8 | **Serious** — those questions then go unanswered, and the engine has under-delivered against spec §2. Widen the search (academic databases, adjacent categories, non-fashion e-commerce) before accepting it. If it still comes up empty, state "we could not establish this from available research" explicitly — an honest gap, flagged loudly, beats a fabricated answer. |
 | Stage 0 shows the confidence ratings in §3 are wrong | Rewrite §3 before writing any code. That's what stage 0 is for. |
+
+### Data access rule — amended 20 Aug 2026
+
+The original rule was *"don't substitute scraping."* It was written before we knew which doors were open, and it applied one test to two situations that aren't alike. Replaced with the line drawn where it actually sits:
+
+| Situation | Rule | Why |
+|---|---|---|
+| A sanctioned route exists and we qualify | **Use it.** | Official API, published archive, public feed. No argument to have. |
+| A sanctioned route exists and refuses us | **Drop the source**, declare the absence. | Evading authentication, an approval process or an active block is the thing that discredits a method section. Reddit's live API sits here — approval required since Nov 2025 — so we use the open Arctic Shift archive instead, never a proxy service. |
+| **No sanctioned route exists at all** | **Public unauthenticated endpoints are fair reading**, declared in full in the method. | Google offers third parties no review API. There is no door to knock on and no "no" to evade. Reading a public page's own data endpoint is ordinary web reading, and is routine in published app-review research. |
+
+**What this is not.** Not permission to route around a block with proxies, to authenticate as someone we are not, or to collect anything non-public. Those stay out.
+
+**What it costs.** The method section must state which endpoints were used and that no official alternative existed. That is one paragraph, and a reader who disagrees can see exactly what we did — which is the point.
+
+**Why it was worth changing.** Android is roughly 95% of Indian smartphones. Excluding Google Play doesn't merely shrink the corpus, it restricts it to iOS users — metro, more affluent, English-first — hard-coding the exact skew §7 lists as a limitation. The old rule bought a cleaner sentence at the price of a less representative sample. Wrong trade for this project.
 
 ### Open decisions
 

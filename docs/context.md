@@ -105,9 +105,29 @@ Decisions not yet made, or not recorded anywhere in this repo:
 | Folder | Contents |
 |---|---|
 | `docs/` | This file, the discovery engine spec, the architecture doc, the glossary |
-| `research/` | Source material, brief, references (not yet created) |
-| `data/` | Raw and cleaned corpus (not yet created) |
-| `analysis/` | Coded drivers, ranked table, validation set (not yet created) |
-| `prototype/` | Clickable prototype (not yet created) |
+| `docs/publish/` | The published results page — Deliverable 1 |
+| `research/` | Probe notes, Track B plan and findings |
+| `data/` | Raw and cleaned corpus, collection notes |
+| `analysis/` | Codebook, coded mentions, ranked table, validation, hypotheses, handoff |
+| `prototype/` | Clickable prototype (not yet created — Part 5) |
+
+---
+
+## 10. The published link — Deliverable 1
+
+**https://claude.ai/code/artifact/6562a304-830b-483d-8051-67721319eda6**
+
+Source file: `docs/publish/saved-not-bought.html`. Republishing that same path from Claude
+Code updates the page in place and keeps this URL.
+
+Package 2 (Auditable), per `open-decisions.md` D1. Five sections: the 12-stage pipeline,
+the findings with denominators, an audit trail over all 435 coded mentions with a working
+source link on every one, a blind-label game over 20 held-out mentions, and every method
+file published in full.
+
+**One thing still to do by hand:** artifacts are **private until shared**. The brief asks
+for a link testable *logged out*, so the page has to be shared from its own share menu
+before it meets that bar, and then opened in a logged-out browser to confirm. That check
+has not been done — it needs a human with a browser.
 
 Plain-English definitions of any unfamiliar term: `docs/glossary.md`.
