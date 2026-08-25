@@ -1,0 +1,44 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+reddit-kt3wicf-m1,2,Says she can't find enough swatches for her yellow olive skin tone to judge the shade before buying.,high,beauty,2,no
+reddit-jij7laz-m1,6,Guesses the Flipkart-listed dress will be low quality simply because of the platform it's sold on.,medium,fashion,unclear,no
+reddit-nj4yf4m-m3,7,Explicitly tells the reader to skip the MRP and wait for a Myntra sale instead.,high,beauty,1,yes
+reddit-nfelye8-m2,8,"States the price is higher than usual retail with no sale, discount or wait described in this span.",high,beauty,unclear,no
+reddit-ogpl548-m1,6,"States plainly that none of the sharpeners tried worked, a verdict on product performance.",high,beauty,4,yes
+reddit-m625hhc-m1,6,"Warns that cheaper dresses tend to drop in quality, a hedged verdict on materials.",medium,fashion,unclear,yes
+reddit-lwk5avf-m2,2,Flags that the reader may not know their own foundation shade before ordering.,high,beauty,2,yes
+reddit-j2hn2sk-m1,13,Says the stores suggested are good but don't stock what she's actually looking for.,medium,unclear,unclear,no
+reddit-lg6sa6t-m1,6,"Reports the concealer released water on opening three separate times, a repeated formula defect.",high,beauty,4,no
+reddit-kst79ao-m4,other,"Describes rude in-store staff behaviour at checkout, an offline experience the codebook excludes.",high,beauty,unclear,no
+reddit-n8hwj8b-m1,4,Worries the Amazon/Flipkart listings are duplicate (fake) units that stop working after a while.,high,unclear,unclear,no
+reddit-llxxhxj-m1,10,Asks another user to clarify the lipstick's actual shade since swatches don't settle pale-pink vs brown-pink.,medium,beauty,2,no
+reddit-p27a256-m1,13,"Says she searched a lot and the brand mostly doesn't stock cotton, only synthetic fabric.",high,fashion,unclear,no
+reddit-mavwu42-m1,3,Says the brand's own swatches are unreliable and recommends checking YouTube/Instagram instead.,high,beauty,2,yes
+reddit-mw9a1l6-m1,8,"Says shipping cost alone is steep enough to matter, a value verdict on the total cost.",high,beauty,unclear,no
+reddit-ml0lx7b-m1,7,Directly advises wishlisting an item and buying only once it goes on sale.,high,beauty,1,yes
+reddit-j765l1l-m1,6,"States outright that Urbanic won't match Levi's quality, a comparative verdict.",high,fashion,unclear,no
+reddit-oj970wm-m1,6,States she disliked Bliss Club's material compared to Cava after trying both.,high,fashion,unclear,yes
+reddit-jmh4d3h-m1,4,"Advises checking the seller is genuine and, if not, buying only from a retailer with a return policy.",high,fashion,unclear,yes
+reddit-jikt5g6-m1,other,Says only that she waits till midnight to order and so missed finalising the buy; no reason for the delay itself is stated.,high,beauty,unclear,no
+play-95e64e5f-0b59-479f-836c-8b5455fdd163-m2,3,States the dresses received looked different from the product pictures.,high,fashion,4,no
+reddit-l6nby6d-m1,13,"Says she still hasn't found a good, affordable replacement for this shade despite looking; torn between driver 13 (search turned up nothing right) and driver 8 (affordability is a value call), picked 13 since the failed search dominates the sentence.",low,beauty,unclear,no
+reddit-j6vmngg-m2,1,"Advises buying several t-shirts and returning whichever don't fit, implying sizing can't be known in advance.",medium,fashion,unclear,yes
+reddit-kxpprl7-m2,2,"Notes the concealer's staying power depends on the reader's own skin type, a non-visual suitability call.",medium,beauty,unclear,no
+reddit-oy2m2m6-m2,6,"Describes the fabric as feeling like plastic wrap, a verdict on material quality.",high,fashion,4,no
+reddit-l6v25wu-m4,6,"States the blush fades within 3-4 hours and needs reapplying, a verdict on formula performance.",high,beauty,unclear,yes
+play-305d211e-c221-4db8-af44-85913df13c0f-m1,11,"Reports receiving maroon instead of the brown sweatshirt ordered, and again on the exchange.",high,fashion,4,no
+play-96f9ee3b-986e-43e8-baa8-ad063bf68930-m2,3,States the product images look noticeably better than the items actually received.,high,fashion,4,no
+apple-9916244325-m3,12,"Says Myntra rejects the return by claiming the item shipped in good condition, refusing the claim outright.",high,fashion,4,no
+reddit-j722ovn-m1,6,"States the hyped blush isn't creamy at all, a direct verdict on formula texture.",high,beauty,unclear,yes
+play-7b18e815-4013-4e75-8fd2-336c3f57ad55-m3,6,"Says some products don't meet the quality expected, a hedged general verdict on the range.",medium,fashion,unclear,no
+apple-10055937007-m2,11,Reports occasionally being sent the wrong size or product entirely.,high,fashion,4,no
+reddit-n6fmujx-m1,other,"Complains only about slow shipping from Savana, which the codebook excludes as a delivery-speed complaint.",high,fashion,unclear,no
+apple-11708513482-m3,12,Says Myntra claims the refund was credited but no money actually arrived in her account.,high,fashion,4,no
+reddit-n4475w7-m1,10,Asks other buyers what they actually received in the surprise/mystery gift before deciding to order it.,high,beauty,2,no
+reddit-lr2elz8-m1,8,Points out the same product is available much cheaper on Amazon than the linked Nykaa price.,high,beauty,unclear,yes
+apple-13927699813-m1,1,"Says she cancelled the order because the size was incorrect; torn between driver 1 (self-realised wrong size) and driver 11 (wrong item shipped), picked 1 since the phrasing reads as her own realisation before it arrived.",low,fashion,unclear,no
+reddit-jufhw0q-m1,5,States the product is almost always out of stock.,high,beauty,unclear,no
+reddit-l6mjgbl-m2,3,"Says most Nykaa swatches are digitally altered and don't show the real colour, relying on other people's swatch videos instead.",high,beauty,2,yes
+reddit-o1zv7e0-m1,2,"Asks whether the lip gloss causes a burning sensation, a personal-suitability worry about how it will feel on her.",high,beauty,unclear,no
+reddit-kt9smd8-m2,5,Notes Nykaa doesn't carry all the shades of the recommended blush.,high,beauty,2,no
+reddit-njzsssx-m1,2,Asks for help picking among 25 foundation shades to match her specific skin tone (nc42/43).,medium,beauty,2,no
+reddit-ljd409o-m2,other,"States SHEIN is ethically unacceptable to many shoppers, the codebook's own named example of this out-of-scope case.",high,fashion,unclear,no

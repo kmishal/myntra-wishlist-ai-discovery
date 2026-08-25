@@ -1,0 +1,34 @@
+segment,driver_id,driver,mentions,reportable
+1,7,Waiting for a better price,33,yes
+4,11,Fulfilment track record,25,yes
+2,10,Not enough trustworthy information,25,yes
+2,2,Appearance-on-me uncertainty,24,yes
+4,6,Quality & durability doubt,17,yes
+4,12,Return safety net unreliable,17,yes
+3,2,Appearance-on-me uncertainty,14,yes
+4,4,Authenticity doubt,9,yes
+2,6,Quality & durability doubt,8,yes
+2,3,Listing can't be trusted,7,yes
+4,3,Listing can't be trusted,6,yes
+1,8,Value doubt,5,yes
+3,other,Other,5,yes
+3,5,Availability gap,4,no - cell too small
+4,1,Size & fit uncertainty,4,no - cell too small
+5,14,Desire faded / wrong moment,4,no - cell too small
+2,13,Assortment mismatch,3,no - cell too small
+2,8,Value doubt,3,no - cell too small
+2,4,Authenticity doubt,2,no - cell too small
+4,8,Value doubt,2,no - cell too small
+2,5,Availability gap,2,no - cell too small
+4,other,Other,1,no - cell too small
+3,6,Quality & durability doubt,1,no - cell too small
+3,13,Assortment mismatch,1,no - cell too small
+2,other,Other,1,no - cell too small
+3,8,Value doubt,1,no - cell too small
+2,1,Size & fit uncertainty,1,no - cell too small
+3,1,Size & fit uncertainty,1,no - cell too small
+4,10,Not enough trustworthy information,1,no - cell too small
+3,10,Not enough trustworthy information,1,no - cell too small
+1,other,Other,1,no - cell too small
+2,12,Return safety net unreliable,1,no - cell too small
+4,2,Appearance-on-me uncertainty,1,no - cell too small

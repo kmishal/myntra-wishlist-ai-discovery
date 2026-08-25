@@ -1,0 +1,45 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+reddit-kg069kf-m1,7,"Explicitly ordered the primer because it was on sale, the classic wait-for-sale pattern.",high,beauty,1,no
+reddit-jufpwbd-m2,8,"Calls the palette an expensive ""investment"" and a risk with no sale or wait mentioned, so it is a price verdict not a wait.",medium,beauty,unclear,no
+apple-11665229392-m2,1,"Coming from abroad, could not tell which size to order and had to place multiple orders to find out.",high,fashion,unclear,yes
+reddit-jmhwodi-m1,8,"Calls it ""so mf expensive"" with no sale or discount mentioned, a straight price verdict.",high,beauty,3,no
+play-7b18e815-4013-4e75-8fd2-336c3f57ad55-m1,1,"States plainly the ordered product doesn't fit well.",high,fashion,unclear,no
+reddit-lbkcydj-m2,10,"Reviews shown are from other countries, leaving it unclear whether they apply to the India-sold product — a review-trust gap, not a fit or appearance question.",medium,beauty,2,no
+reddit-p111oqd-m1,6,"""Hit-or-miss depending on the item"" is a quality-consistency verdict about the brand Newme.",medium,fashion,2,no
+apple-12473712332-m1,1,"XL fit tight, the next size up (XXL) fit loose, with nothing in between — brand's size run doesn't map to their body.",high,fashion,unclear,yes
+reddit-kst79ao-m2,other,"An in-store price bait-and-switch by sales staff at a physical shop — an offline retail experience, out of scope per the codebook's explicit 'other' case.",high,beauty,unclear,no
+apple-7896466385-m1,12,"Checked whether return/exchange was available before buying specifically because of size doubt — the codebook lists checking the return policy before buying, due to being unsure, as counting toward driver 12.",high,fashion,unclear,yes
+reddit-n6fmujx-m2,6,"""Some products share the promised quality other do not"" is a verdict that the brand's quality is inconsistent.",high,fashion,2,no
+play-fedb3c0f-6731-4675-9cbe-6c3749d41cb2-m2,12,"The exchange process itself is broken (errors out) even though the exchange window is still open — a return/exchange mechanism failure.",high,fashion,unclear,no
+apple-8214734432-m3,11,"One instance in a described pattern of repeated fulfilment failures (wrong item, torn item, and now a smelly, poorly handled shirt) — the doubt is about the retailer's fulfilment, not the garment's own construction.",medium,fashion,4,no
+apple-9418912877-m2,11,"Ordered one product, received a different one from the same company — wrong item sent.",high,unclear,4,no
+reddit-kfyv1as-m1,6,"A reaction to a cheap-brand lip product led to a firm verdict (stopped buying) about that tier of product quality/safety.",high,beauty,4,no
+reddit-p10l1cm-m1,13,"Could not find the specific design wanted even though the retailer (Savana) is in scope — nothing in the range matched what she wanted.",high,fashion,unclear,no
+apple-13792064489-m1,1,"The jeans didn't fit right on arrival, requiring exchanges to find a workable fit — a fit-uncertainty outcome, even though the review is mostly about praising the exchange process.",medium,fashion,unclear,yes
+play-2166e117-38b3-4c78-8940-558dc569a8b3-m2,1,"Order was cancelled specifically because of a size problem.",high,fashion,unclear,no
+reddit-j2j14u4-m1,10,"Asking whether the retailer is reliable after reading only negative reviews — trying to decide but the review evidence available is one-sided and not enough to judge by. No driver directly covers general retailer trust, so this is the closest fit; low confidence because it could also read as a fulfilment-reliability question (driver 11).",low,fashion,2,no
+reddit-p14lif8-m1,1,"States the brand's sizing runs differently from the number on the label (36 giving a 38 waist).",high,fashion,unclear,no
+play-92297938-cddc-4bba-9710-aba218131df8-m1,6,"Cancelled the kurta set specifically because of poor ratings — treating the ratings as evidence the item's quality is bad.",medium,fashion,unclear,no
+reddit-n0jv4su-m2,10,"Reviews on this lip range are described as polarizing/mixed, making it hard to judge how it will perform — an information problem, not a personal-shade question.",medium,beauty,2,no
+play-366b17b1-0aad-4f09-9aec-ffecfcdb597f-m1,3,"Says product quality ""differs from the pictures"" — despite the word ""quality,"" the claim is that the photo doesn't represent what arrives, which is a listing-trust issue for anyone, not this person specifically.",medium,fashion,2,no
+reddit-jml5j8b-m1,2,"Asking someone to describe wishlisted shades before buying — wants to know if the shade will suit them before committing.",medium,beauty,2,no
+reddit-j2iiswb-m2,2,"Online swatches read brighter than the shade actually looks on their own skin — a direct match to the appearance-on-me definition.",high,beauty,3,no
+reddit-muh2nje-m1,5,"A previously-used shade is no longer listed on Nykaa.",high,beauty,unclear,no
+play-58a1bb15-d511-498f-9df5-bf872b700e2f-m1,8,"Price rose in the cart within minutes of adding the item — the codebook explicitly counts a price rising between wishlist/cart as driver 8, a value-and-trust problem.",high,fashion,1,no
+reddit-o80h457-m1,13,"Couldn't find a good lehenga across three retailers even though stock exists — nothing in the range fit what she wanted. (This exact mention is the codebook's own worked example for driver 13.)",high,fashion,unclear,no
+reddit-lwk5avf-m1,5,"Most items are out of stock on Nykaa right now.",high,beauty,unclear,yes
+reddit-kt97442-m2,2,"Asking for someone's foundation/skin-tint shade range to judge whether it would match her own skin tone.",medium,beauty,2,no
+play-2166e117-38b3-4c78-8940-558dc569a8b3-m3,12,"Questioning why the return is being refused over a missing MRP tag — a return being blocked/hard to raise.",medium,fashion,unclear,no
+play-a2246238-b7af-47bd-8edc-2a30436c5388-m3,11,"Item arrived visibly used with the tag off — the codebook's own worked example for driver 11.",high,fashion,4,no
+play-a2246238-b7af-47bd-8edc-2a30436c5388-m1,11,"Paid for two pairs of shoes but only one arrived — an incomplete order.",high,fashion,4,no
+reddit-kbovjrv-m1,other,"Describes in-store staff not proactively giving proper shade information — an offline retail-staff experience, the same excluded category as the codebook's dried-up-tester example.",high,beauty,3,yes
+play-09a65370-c676-46f4-aa1d-a81aa62b553f-m1,11,"Received a totally different product than ordered, and notes this is the 4th time — repeated wrong-item fulfilment failures.",high,unclear,4,no
+apple-5489757933-m1,4,"Leads with ""fake"" before ""substandard and torn"" — an authenticity doubt, though the bundled quality/condition language means this sits close to driver 6 as well.",medium,fashion,4,no
+reddit-maduf3i-m1,5,"The wanted top is out of stock again, so a similar item was found instead.",high,fashion,unclear,yes
+reddit-kg0es3s-m1,7,"""Get it on sale. Not now!!"" is an explicit instruction to wait for a discount.",high,beauty,1,no
+reddit-mgofksq-m1,6,"A caveat that the concealer won't give very high coverage is a verdict on the formula's performance limits, though it reads more like general advice than a personal hesitation, hence the low confidence and tension with `other`.",low,beauty,unclear,no
+reddit-n6bi9s2-m2,1,"States plainly that both sizing and fitting were bad on the jeans received.",high,fashion,4,no
+play-3982e971-5bb0-421f-86cf-587c76451741-m1,7,"Watches wishlisted items hoping the price will drop and it never does — the wanting and the wait are both still active, matching the price-watcher pattern in driver 7.",high,unclear,1,no
+reddit-o3hn6d1-m1,5,"The wanted lip liner is out of stock.",high,beauty,unclear,no
+play-a2246238-b7af-47bd-8edc-2a30436c5388-m2,4,"States the branded shoes received were duplicate (fake), a direct authenticity claim.",high,fashion,4,no
+reddit-jml5cz7-m1,8,"Unsure whether Sephora's prices run higher than buying internationally for the same item — a value-comparison question with no sale or wait described.",medium,beauty,unclear,no

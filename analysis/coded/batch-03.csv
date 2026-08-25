@@ -1,0 +1,45 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+reddit-mgofksq-m2,7,States a habitual buying rule of only purchasing once Myntra's discount reaches 40-50%.,high,beauty,1,no
+reddit-mt4oj00-m1,2,Won't order online because they can't tell if the foundation shade will actually match without trying it.,high,beauty,2,yes
+apple-6995667552-m2,12,Refund on a prepaid return is held back for at least two weeks before it comes back.,high,fashion,4,no
+reddit-jargehb-m1,13,"Says nothing on GIVA or AJIO matches their personal style, so they'd rather get a piece custom made in person.",high,fashion,3,yes
+reddit-nj4yf4m-m1,6,"Flatly states the Maybelline palettes are powdery and unpigmented, a verdict on their quality.",high,beauty,unclear,no
+reddit-oy2m2m6-m3,12,"Says Myntra now charges a convenience fee on returns below some cart value, where returns used to be free.",high,fashion,4,no
+reddit-jiisfmr-m1,7,Keeps the blushes on a wishlist specifically to check them during the next sale.,high,beauty,1,no
+reddit-k7c4om7-m1,13,"Couldn't find an equivalent piece in the men's section, so bought from the women's section instead.",medium,fashion,unclear,yes
+reddit-ovtgvwi-m1,5,The exact shade of lip tint has not been back in stock since she finished her last one.,high,beauty,unclear,no
+play-3d5146a7-6326-485f-908c-f56a787ee900-m1,8,"Names a specific watch priced at ₹3,436 on Myntra versus ₹1,835 on Flipkart, nearly double for the same item.",high,fashion,unclear,no
+apple-12473712332-m2,12,Return was refused outright and only an exchange was offered instead.,high,fashion,unclear,no
+reddit-l6l5suy-m2,11,Repeated damaged shoe deliveries from Ajio last year led them to stop buying shoes there altogether.,high,fashion,4,no
+play-60408f0b-b785-46d9-b264-d3a2f026fdac-m2,1,"Jeans bought as a size 32 fit like a size 26, so the labelled size didn't match the real size.",medium,fashion,unclear,no
+play-c32f4d37-4a39-4eb5-b791-0d4c62ad6f12-m2,3,The top's photo looked fine but the delivered item's stitching was visibly reversed and wrong.,high,fashion,unclear,no
+play-95e64e5f-0b59-479f-836c-8b5455fdd163-m1,11,Says every order comes with cheap unbranded goods instead of the brand actually ordered.,medium,fashion,4,no
+play-6bf26913-f18b-41c8-8907-4a2cc6aae3fb-m1,1,"Certain brands, especially shoes and jeans, run different sizes so the same size doesn't fit consistently.",high,fashion,unclear,no
+reddit-nk4li2p-m1,6,"Passes on an unconfirmed, hedged report that the reformulated product's ingredient causes irritation; torn between this being a verdict (6) or unreliable info (10).",low,beauty,unclear,no
+apple-6507500046-m3,11,"The pyjama that arrived was the wrong size and badly made, the second bad delivery from Myntra that month.",high,fashion,4,no
+reddit-l6v25wu-m1,2,Two blushes swatch almost identically but wear differently once actually applied to her own skin.,high,beauty,unclear,no
+apple-9916244325-m2,12,"Customer care stays busy and unreachable, so a return can't even be started.",high,fashion,4,no
+play-8f6fcd69-7d7d-46d4-9daa-28fb551be2dc-m3,8,"Calls the returned items overly priced, a straight value verdict with no sale or wait mentioned.",high,unclear,unclear,no
+reddit-lq68kfb-m1,2,"Flags that all variants contain mineral oil, which may not personally suit some buyers' skin; low confidence, could also read as driver 10.",low,beauty,unclear,no
+reddit-n1nz68z-m1,10,Knows the serum was reformulated but has no idea how the new version differs from the older glass-bottle one.,high,beauty,2,no
+reddit-kxnxg3k-m1,2,"Had past bad experiences buying concealer shades online, so now goes in person to try before buying.",medium,beauty,3,yes
+reddit-jijn3td-m1,7,Wants to hold off buying until the bigger June-July sale rather than the smaller current one.,high,beauty,1,no
+reddit-jarcnhq-m1,7,Advises waiting for the palettes to go half off on Nykaa if there's no rush to buy.,high,beauty,1,no
+reddit-kbovjrv-m2,other,"An in-store foundation tester was dried up, an offline-store experience the codebook rules out of scope.",high,beauty,3,yes
+reddit-lmblbwd-m1,10,"Can't tell whether two differently-branded shades are actually the same, with nothing to compare them by.",medium,beauty,unclear,no
+reddit-j2ihc03-m1,3,Warns that Nykaa's swatches are misleading and says they checked YouTube swatch videos instead to see the real colour.,high,beauty,2,yes
+reddit-jaqxh7t-m1,7,Says they'll buy the kurti only once an offer comes around.,high,fashion,1,no
+reddit-p111oqd-m3,3,Says customer review photos are a better indicator of the real item than the retailer's own product pictures.,high,fashion,2,yes
+apple-6995667552-m3,12,"No exchange option means a mismatched item has to be returned and reordered from scratch, doubling the wait.",medium,fashion,4,no
+play-ffa695e7-3ff2-4660-8a67-9cb97e5f9171-m1,8,The 50% discount shown on a wishlisted item drops to 30% the moment it's added to the cart.,high,unclear,1,no
+reddit-jal91zu-m2,10,"Isn't sure whether the shoes are listed as running shoes or sneakers, two separate categories on the site.",medium,fashion,unclear,no
+reddit-o4ad5xv-m1,5,Can't locate the specific shade on Nykaa at all.,high,beauty,unclear,no
+reddit-l6mjgbl-m1,10,"Heard the formula was changed in a way that reportedly lost effectiveness, so bought the older pre-reformulation version instead.",high,beauty,2,yes
+reddit-jiou6re-m1,7,Recommends the Gogo tint but says to wait for a sale since it's expensive.,high,beauty,1,no
+reddit-jaio8z3-m1,10,"Directly asks whether the quality is good, an open question rather than a verdict, so the driver-10 side of the 6-vs-10 tiebreaker applies.",high,fashion,unclear,no
+apple-6507500046-m4,12,The return pickup was refused on the spot because a tag was reported missing.,high,fashion,4,no
+reddit-kqesne6-m1,other,"Argues the earrings are cheaply sourced from Chinese sites and resold at a huge markup, an ethical objection to the brand's pricing rather than a fake-vs-real doubt.",medium,fashion,2,yes
+apple-5061209936-m1,5,Every item on the wishlist has been out of stock for three months straight.,high,unclear,unclear,no
+reddit-kft4f4e-m1,5,"Believes the specific jacket isn't sold through Zara India at all, and suggests trying local thrift markets instead.",high,fashion,unclear,yes
+reddit-macgb21-m1,5,The item was out of stock everywhere except one retailer where they grabbed the last piece.,high,fashion,unclear,yes
+reddit-j6wyk3g-m1,7,Suggests waiting for a sale rather than paying the current price for the boots.,high,fashion,1,no

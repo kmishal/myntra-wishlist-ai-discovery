@@ -1,0 +1,44 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+reddit-nj4yf4m-m4,2,"Says outright she doesn't know if the LA Girl palette's shimmery colour story will suit the recipient, given it differs from the Lakme shimmers she's used to.",medium,beauty,unclear,no
+reddit-kbou89f-m1,other,"Describes an in-store experience (staff wouldn't share the shade name) rather than an online blocker; offline-store incidents are explicitly out of scope per the codebook.",high,beauty,3,yes
+reddit-l6t2c46-m1,5,States the product doesn't seem to be available on either Nykaa or Amazon.,medium,unclear,unclear,no
+reddit-nlftgcw-m1,2,The lipstick turned hot pink specifically on her own pigmented lips rather than how it looked in photos or on others.,high,beauty,4,no
+reddit-juaanjs-m1,13,Urbanic simply doesn't carry bracelets as a category at all — not one item sold out but the range not covering what she wants.,medium,fashion,unclear,no
+apple-14285835496-m1,2,"As someone who doesn't normally wear perfume, she couldn't tell in advance whether this specific fragrance would suit her — the non-visual suitability case the driver was widened for.",high,beauty,unclear,no
+reddit-ksu1hm6-m1,5,The shade she's after is sold out on Nykaa.,high,beauty,unclear,no
+reddit-j6qqdm8-m1,5,Item is confirmed out of stock and no longer listed on Myntra at all.,high,unclear,unclear,no
+"play-963300e6-e6d0-470b-96e5-c40515a41379-m1",9,"Names money problems directly as a reason for cancelling orders — the codebook's own example for this driver.",high,unclear,unclear,no
+reddit-k7cf9cf-m1,other,"Plain aesthetic dislike of one item's design — torn between this and Assortment mismatch (13), but 13 is about the range as a whole, not a single item's look, so no driver cleanly fits.",low,fashion,unclear,no
+reddit-j2m8ij4-m1,8,States the same Trends clothing is cheaper on Ajio even after a sale — a value verdict with no wait or discount described.,high,fashion,unclear,yes
+reddit-jaqxh7t-m2,13,"Can't find the exact kurti on Myntra, only close-but-not-identical ones — matches the codebook's own example for this driver.",high,fashion,unclear,yes
+"play-00dba9f9-7143-46e3-9349-26d67b4b7b5e-m1",7,"Wishlists items to buy 'when there is a discount' as well as 'when I can afford' — torn between 7 and Affordability (9), but the explicit mention of a discount tips it to 7 per the mechanical tiebreaker.",low,unclear,1,yes
+apple-13094291118-m1,8,"Price had risen by the time he tried to reorder — the codebook's exact 'price rises between wishlist and cart' scenario.",high,fashion,unclear,no
+reddit-kxoents-m1,2,"No foundation shade works without mixing, attributed directly to her own olive undertone.",high,beauty,unclear,yes
+reddit-jugrbm0-m1,5,"The wanted brands are sold only on this one site with no alternative retailer to try — closest to an availability constraint, though it's a genuine boundary case against 'other' (see report).",low,beauty,unclear,no
+apple-9814054261-m4,11,Names a specific fulfilment failure — the dupatta missing from a chudidaar set that arrived.,high,fashion,4,no
+reddit-j2hk1yd-m1,11,"Worried the palette will arrive damaged because of international shipping — a fulfilment-risk doubt, though anticipatory rather than based on a stated past incident.",medium,beauty,unclear,no
+reddit-mw3kn2k-m1,1,Sizing runs inconsistently small or big across items — a direct physical-fit uncertainty.,high,fashion,unclear,yes
+reddit-kbiubbc-m1,7,States plainly she will only buy it during the Nykaa sale.,high,beauty,1,no
+reddit-midqic2-m1,2,Asks for a swatch because she can't tell what the shade actually looks like without one.,high,beauty,2,yes
+reddit-jaha9do-m1,13,"Everything in this style on Myntra is cropped, which she won't wear — the range doesn't carry what she wants even though items are in stock.",high,fashion,unclear,no
+reddit-n6fl6n1-m1,10,Asks for other people's experience with the jeans before deciding — wants information the listing doesn't provide.,medium,fashion,2,no
+apple-13927699813-m2,12,Refund from a cancelled order still hasn't reached her account despite repeated follow-up.,high,fashion,unclear,no
+"play-f5aa9d45-934a-40c3-ad44-9ad72a2c7010-m1",8,Says the same product cost roughly ₹300 more on the other app — a direct cross-retailer price comparison with no wait described.,medium,fashion,unclear,yes
+reddit-miqicah-m1,2,"Undertone isn't visible in photos or influencer pictures, so shade suitability couldn't be judged online before buying — the codebook's own example for this driver.",high,beauty,3,yes
+"play-ce59a931-e03e-46ec-8db5-b0565ba9a2fd-m2",6,"States as a verdict that at this price point quality can't be expected to be very good — torn between this and Value doubt (8), but it's phrased as a judgement on the product's make, not on whether the price is fair.",medium,fashion,unclear,no
+reddit-jq8hyp3-m1,6,Verdict that the formula doesn't last — the same durability complaint made about another brand's product.,high,beauty,unclear,no
+"play-ed5a41ba-5b82-4cdf-81c9-8842c4e5d991-m3",8,"Sale pricing on the shortlisted Nike shoes had changed by the time she went to buy, and she wants a price-history tool to check it — the price-rose-before-purchase scenario.",medium,fashion,1,no
+reddit-kg069kf-m2,2,"Waited to see if the primer would specifically work on textured skin before ordering — a personal-suitability question the listing doesn't answer; torn between this and Not enough trustworthy information (10), since what resolved it was someone else's comment.",low,beauty,2,no
+"play-27b348db-a0d4-4ed6-96a3-6b20b040ee8d-m1",5,The liked dress went out of stock before she could buy it — the codebook's own example for this driver.,high,fashion,unclear,yes
+reddit-jar6y1v-m1,2,Unsure whether the jewellery pieces will look good together on her and asking others to judge.,medium,fashion,2,no
+apple-11320199248-m2,12,"Return was refused even with photo proof of the wrong item sent — the refusal itself, not the wrong item's arrival.",high,fashion,4,no
+reddit-oh9rbjc-m1,2,"Advises buying one first because 'makeup is subjective' — you can't know in advance whether a product will suit your own taste.",medium,beauty,unclear,yes
+apple-6742051858-m1,11,Other buyers report receiving sleeveless or half-sleeve jackets instead of the full-sleeve one ordered — a wrong-item fulfilment failure.,high,fashion,4,no
+reddit-mbz0cjz-m1,2,Flags shade selection as difficult without further detail — a shade-matching uncertainty.,medium,beauty,unclear,no
+reddit-lbe65iv-m1,2,Notes hand swatches don't account for individual lip pigmentation so the shade match stays uncertain.,high,beauty,unclear,no
+"play-4b81e4fa-816e-4b4f-ade6-36e0df23b395-m1",5,Small and medium sizes are simply not stocked for this item.,high,fashion,unclear,no
+reddit-jig0vqy-m1,8,"The wanted Romand products run about ₹2k on Nykaa with the alternative retailer out of stock — can't get them at a price she'd pay, and no wait is described.",medium,beauty,unclear,no
+reddit-kft4f4e-m2,5,The one comparable jacket found is currently out of stock on Ajio.,high,fashion,unclear,yes
+"play-7b18e815-4013-4e75-8fd2-336c3f57ad55-m2",5,The size needed to complete an exchange isn't in stock.,high,fashion,unclear,no
+apple-11294015434-m3,12,Myntra rejects the return pickup outright on the claim it doesn't match the listing image.,high,fashion,4,no
+reddit-kogn47p-m2,5,The Maybelline shade she wants isn't available in her market.,high,beauty,unclear,no

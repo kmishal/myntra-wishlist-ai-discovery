@@ -1,0 +1,44 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+apple-12668955996-m1,12,"Says the help center gives no real assistance when needed, which is customer care being unreachable to raise a return",high,unclear,4,no
+reddit-lbfnmh4-m1,6,"States plainly that quality is inconsistent across her own dresses and tops, a verdict rather than a question",high,fashion,unclear,no
+reddit-nfelye8-m4,14,"Says she doesn't really do makeup and can manage without a lash curler, so there's no urgency to buy now",medium,beauty,5,yes
+reddit-jugrbm0-m3,8,"Points out the product is close to expiry and asks what the use is of paying full price, a worth verdict with no sale or wait mentioned",high,beauty,2,no
+reddit-llr3vnq-m1,4,"Doubted the lip mask was fake because the app's photos hadn't been updated to the new packaging, torn with 3 since the trigger was a photo mismatch but the doubt itself is about authenticity",low,beauty,2,yes
+reddit-j2r3y06-m1,2,"Suggests buying two units during a BOGO deal specifically to try two shades, implying the shade can't be judged from the listing alone",medium,beauty,2,yes
+play-fd6d861f-391c-4002-88fe-0efd1827af5e-m1,11,"Describes receiving a visibly used item, the fulfilment-track-record used-goods case rather than a quality complaint about a new item",high,unclear,4,no
+apple-6995667552-m1,11,"Reports 8 of 10 orders arriving in the wrong size or colour, a fulfilment pattern rather than sizing uncertainty before ordering",high,fashion,4,no
+play-7b18e815-4013-4e75-8fd2-336c3f57ad55-m4,12,"Describes being penalised with extra charges for returning often, which erodes the return safety net rather than being a fulfilment error",high,fashion,unclear,no
+play-31cca6f0-2c1c-424e-a3e5-be6e4ad630e5-m1,8,"States the price rose after adding to cart, which the codebook treats as a value and trust problem rather than a sale being waited for",high,unclear,4,yes
+reddit-lrckzkk-m1,7,"Explicitly recommends waiting for an ELF BOGO sale plus stacking Nykaa coupons before buying",high,beauty,1,yes
+reddit-op2abaz-m2,8,"Says comparison shopping across sites often turns up a cheaper price for the same item, with no wait or sale named, just a value verdict",high,fashion,2,yes
+reddit-n1nja7x-m1,2,"Recommends getting the mini Estee Lauder size first because it's unclear if the full size will suit before committing",medium,beauty,2,yes
+apple-9814054261-m2,6,"States the quality is extremely poor, a direct verdict, though it borders driver 3 since the complaint is framed as not matching the app description",medium,fashion,4,no
+reddit-l6v25wu-m2,6,"Notes the ELF blush's heavy pigmentation and patchy application, a formula-performance issue serious enough to reserve it for occasions only",medium,beauty,unclear,yes
+play-0c6518e6-3431-491b-810a-d1b2d7ed2f6b-m1,11,"A completely different product arrived than what was ordered, with no tag and old-looking clothes, a fulfilment failure rather than a listing mismatch",high,fashion,4,no
+reddit-lbi7l65-m1,8,"States outright that Charlotte Tilbury lip liners aren't worth the price, with no sale or wait mentioned, the codebook's own example for driver 8",high,beauty,unclear,yes
+reddit-npj3kvy-m1,7,"States an intention to buy specifically during the upcoming BOGO sale",high,beauty,1,yes
+reddit-lg67hiz-m2,2,"Even the second-deepest shade reads as a brightening, too-light concealer on her, the codebook's own worked example for driver 2",high,beauty,2,no
+reddit-lb04lih-m1,2,"Had been buying skincare that didn't suit her because she'd misjudged her own skin type, torn slightly with other since it surfaced via an in-store consult",low,beauty,3,yes
+play-972c6aef-3c39-472c-b243-11f647e37840-m1,4,"States a serious concern the anti-dandruff product may not be genuine after receiving it in bad condition",high,beauty,4,no
+reddit-jmi7y4n-m1,2,"Suggests requesting a sample to wear-test the product before committing, since suitability can't be judged from the listing alone",low,beauty,2,yes
+reddit-j2whj50-m1,6,"Cites a specific past pair of jeans that faded quickly as the reason to doubt this one's durability, the codebook's own worked example",high,fashion,4,no
+reddit-lg56let-m1,5,"States plainly that the item can't be found on Nykaa",high,unclear,unclear,no
+reddit-lbjll2l-m1,5,"Names a specific favourite brow kit that's out of stock everywhere and says these brands never restock",high,beauty,unclear,no
+reddit-jml5cz7-m2,2,"States she still needs to figure out which shade suits her before buying the wishlisted items",high,beauty,unclear,no
+reddit-p111oqd-m2,6,"States that Meesho's quality varies a lot, which is why she checks reviews first, a quality verdict driving the review-checking behaviour",high,fashion,2,yes
+play-8f6fcd69-7d7d-46d4-9daa-28fb551be2dc-m1,6,"States plainly that product quality is pathetic and that returns are needed every time",high,unclear,4,no
+reddit-j71kanj-m1,13,"Says palettes marketed as pastel consistently turn out too bright, i.e. nothing in the range actually matches what she wants, torn with 3 since it's a labelling mismatch but spans many products rather than one listing",low,beauty,2,no
+reddit-jameto7-m1,1,"States the ordered items came out bigger than the measurements the listing provided",high,fashion,4,yes
+apple-13780902250-m1,1,"States the size chart doesn't match real-world sizing, a 42 equalling a 44, the codebook's own worked example",high,fashion,unclear,no
+apple-12431488167-m1,8,"Found a better deal on another site and cancelled the Myntra order for it, the codebook's cheaper-elsewhere-for-the-same-thing case",high,beauty,2,yes
+reddit-lg9j2xx-m1,5,"States the item is no longer available on Nykaa",high,beauty,unclear,yes
+reddit-jqcoqjo-m1,2,"Asks for swatches before adding the shade to her wishlist, since she can't judge the shade from listing photos alone",medium,beauty,2,yes
+play-96f9ee3b-986e-43e8-baa8-ad063bf68930-m1,6,"States plainly that fabric quality was poor and didn't match expectations across repeated orders",high,fashion,4,no
+reddit-kxtz2zw-m1,5,"States the item is currently out of stock",high,unclear,unclear,no
+reddit-j71yx7n-m1,6,"Says Amazon sends bad quality or fake products, but the concrete evidence given, a rock-hard unblendable formula, is a quality complaint rather than an authenticity one, torn with 4 given the fake wording",low,beauty,4,yes
+reddit-nph55f1-m1,10,"Asks others to judge whether this product beats a same-priced alternative, stuck comparing two options without enough information to decide herself",medium,beauty,2,no
+reddit-p10l1cm-m2,other,"Slow delivery time on its own is explicitly excluded as a driver per the codebook's driver-11 what-doesn't-count note",high,fashion,unclear,no
+apple-11708513482-m2,1,"States the fit wasn't good, leading to a return, a physical fit problem matching driver 1's fit-being-wrong-in-a-specific-way",high,fashion,4,no
+reddit-jahon3s-m1,2,"Has searched extensively for a pink lipstick shade that suits her but keeps finding options either too light or too magenta",high,beauty,2,no
+reddit-jufpwbd-m1,2,"Suggests visiting a Nykaa offline store to see the swatches in person if still unsure the shade will suit",high,beauty,3,yes
+reddit-ljd409o-m1,3,"States plainly that the actual item can look better or worse than its photo, for anyone, not a personal-suitability judgement",high,fashion,2,yes

@@ -1,0 +1,45 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+reddit-nfelye8-m1,10,"Can't confirm the item found on a reseller site is actually the 213 model/variant she wants before paying a steeper-than-retail price",medium,beauty,2,yes
+reddit-lbjll2l-m2,5,"Says brands never launch their full shade range in India and then discontinue most of the limited selection they do bring",high,beauty,unclear,no
+apple-12668955996-m2,11,"Reports repeatedly receiving damaged luxury items across past orders, which is what makes ordering feel like a gamble",high,unclear,4,no
+play-064cf7c1-96a1-4cfe-8929-492fec89df82-m1,12,"A newly introduced return fee for disliked items undermines the bracket-buy-and-return habit she relied on",high,fashion,unclear,no
+reddit-kt05t4m-m1,other,"Advises against color cosmetics for a 7-year-old because she'll smear it everywhere -- a parenting/suitability call none of the 14 drivers cover",low,beauty,unclear,yes
+reddit-jmgls97-m1,10,"States the Myntra and Ajio listings don't have enough reviews to trust, leaving her skeptical of buying",high,unclear,2,no
+reddit-kfyv1as-m2,6,"States outright that Nykaa's lip product quality was bad despite it being a pricier brand -- a quality verdict, not a question",high,beauty,4,no
+play-2166e117-38b3-4c78-8940-558dc569a8b3-m1,11,"Pants arrived twice with no tag attached and no MRP printed on them, an operational failure on the retailer's side",high,fashion,unclear,no
+reddit-lbjsfmg-m1,2,"Says the foundation's shade range is tricky to judge online and recommends an in-store shade match before ordering",high,beauty,3,yes
+reddit-jmj49va-m1,7,"Says she only bought items she'd been eyeing once a sale made them cheap -- deliberate sale-timing",high,beauty,1,no
+reddit-jek6vfs-m1,1,"Jeans fit tight on the hips despite the waist being right; advises checking garment measurements before buying",high,fashion,unclear,yes
+apple-8214734432-m4,12,"Cancelled an order and the refund never arrived even though Myntra claimed it was processed -- the refund step of the return failed",high,fashion,4,no
+reddit-kxpprl7-m3,6,"States as fact that the Elf concealer is a little drying -- a quality verdict, not a question",high,beauty,unclear,no
+reddit-n6fmujx-m3,6,"States that almost all the trousers/pants are thin flat-jersey fabric that shows panty lines -- a fabric quality verdict",high,fashion,4,yes
+reddit-mvdzrcm-m1,5,"Shares a Myntra shirt link flagged as currently out of stock",high,fashion,unclear,no
+reddit-ns7rsdo-m1,5,"Tells someone they may not be able to get the exact same ColourPop shade being asked about",medium,beauty,unclear,no
+reddit-n1nz68z-m2,2,"Flags that people have had mixed, subjective experiences with this shampoo, so whether it will suit the asker's hair specifically is uncertain",high,beauty,2,yes
+reddit-kt3wicf-m2,7,"At 749 rupees she says it's a pass for her unless it goes on discount -- an explicit price-drop condition",high,beauty,1,no
+apple-6742051858-m2,11,"Requested the correct jacket three separate times and received the wrong sleeveless one every time",high,fashion,unclear,no
+reddit-jal91zu-m1,6,"Held a prior belief that the Hrx shoes 'would not be that great' -- a hedged quality verdict, even though later reconsidered",medium,fashion,unclear,no
+play-4d122e94-40fb-48cd-a9c5-004d9043e693-m1,7,"Describes leaving a favourite item in the cart a long time specifically waiting for the price to drop",high,unclear,1,no
+reddit-nbtrpit-m1,1,"Advises against thrifting when size-confused, since thrifted items don't offer the size certainty regular retail sizing does",high,fashion,2,yes
+reddit-j2w4csd-m1,1,"Says fit varies by brand, especially jackets, so a suit bought online risks not fitting; recommends trying on in person first",high,fashion,3,yes
+reddit-j2n8gu9-m1,other,"Notes the recommended mascara isn't waterproof -- a single missing attribute in an otherwise positive recommendation, doesn't cleanly fit any driver",low,beauty,unclear,no
+play-6952a837-2714-4cbe-80ff-1daf1ad71ec4-m1,3,"States repeatedly that what Myntra delivers doesn't match the app's listing photos in design, quality or colour",high,unclear,4,no
+apple-9418912877-m3,12,"Myntra's promised reply date on a wrong-item complaint falls after her return window closes, effectively blocking the return",high,unclear,4,no
+reddit-jyscdje-m1,10,"Says she finds it hard to commit to just one product online without risking wasting money on the wrong pick among the recommendations",medium,beauty,unclear,no
+reddit-jylwgi7-m1,2,"Asking for opinions before buying, notes the RS-X colourway reads as too bright for her own taste",medium,fashion,unclear,no
+apple-11708513482-m4,8,"Cancelled a flat sandal order specifically because she judged it too overpriced -- no discount or wait mentioned",high,fashion,unclear,no
+reddit-kofuzi6-m1,7,"Notes the brand goes on discount very often, currently 50% off, implying full price isn't worth paying now",medium,unclear,1,no
+apple-7896466385-m2,12,"Her pincode isn't eligible for return pickup, so she has to arrange and pay for a courier herself to return the item",high,unclear,unclear,no
+apple-9814054261-m3,4,"Directly asks Myntra whether it is selling dupes or replicas of branded products instead of the genuine item",high,fashion,4,no
+apple-12473712332-m3,10,"Believes Myntra keeps ratings artificially high by rejecting genuine negative reviews, making the reviews on the app untrustworthy",high,fashion,4,no
+reddit-j722l8z-m1,5,"The specific SFR-branded palette she wants is out of stock, so she's sourcing a lookalike via Google Lens instead",high,beauty,unclear,yes
+reddit-j2l48fh-m1,5,"Says Nykaa doesn't stock Nars and asks where she can even find the brand in India",high,beauty,unclear,no
+reddit-jmkxfdd-m1,other,"Item has been on her wishlist a long time but the text never says why she hasn't bought it -- silence isn't a stated reason",low,fashion,unclear,no
+reddit-oxw9dc1-m1,1,"Says the same labelled size fit inconsistently from one Shein top to the next",high,fashion,unclear,no
+play-c32f4d37-4a39-4eb5-b791-0d4c62ad6f12-m1,6,"Says Myntra's product quality is unpredictable, sometimes very low, citing a top that arrived with visibly reversed stitching",high,fashion,4,no
+reddit-kxpprl7-m1,8,"Calls a corrector-and-concealer combo a little pricey, though still judges it worth it -- a mild value verdict with no wait mentioned",low,beauty,unclear,no
+reddit-k7c4om7-m2,1,"Unsure how a women's-section sweatshirt would fit him as a man, since he couldn't find an equivalent piece in the men's section",high,fashion,unclear,yes
+reddit-ls48667-m1,10,"Unsure whether Lakme's newer, larger eyeshadow palettes match the quality of the original quads, recommends checking at the counter first",medium,beauty,3,yes
+apple-13131485176-m1,4,"Says almost every Libas order delivered was a copy of the brand rather than the genuine item, confirmed by comparing with a colleague's order",high,fashion,4,no
+reddit-jmkxlut-m1,other,"Wants to avoid buying into what she calls Nykaa's 'monopoly' -- an ethical/anti-monopoly objection, not a product-uncertainty driver",high,beauty,unclear,yes
+reddit-ocsauw3-m2,9,"Advises saving up a bit more before buying the pricier Morphe brush set, implying it isn't affordable right now",medium,beauty,unclear,no

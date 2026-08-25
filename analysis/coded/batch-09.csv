@@ -1,0 +1,44 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+reddit-jub9aco-m1,8,"Calls the strobe cream not worth ₹1k with no sale or wait mentioned, so it is a value verdict not a price-wait",high,beauty,unclear,yes
+reddit-m5h2nkx-m2,10,"Says most of the shortlisted eyeshadow palettes don't have enough reviews to judge how they'll perform",high,beauty,2,no
+reddit-jak94j7-m1,5,"The HRX sneakers they bought before are no longer listed on the app",high,fashion,unclear,no
+reddit-j2iiswb-m1,2,"The widely-recommended red reads blue-toned specifically on their own skin, unlike on lighter skin",high,beauty,3,yes
+reddit-nlhowmm-m2,6,"Reports other people's verdict that the palette's shimmers aren't pigmented, a quality claim rather than a question",medium,beauty,2,yes
+reddit-jym6j3b-m2,10,"Asks 'Any fallout?', a direct question about performance rather than a verdict, per the 6-vs-10 tiebreaker",high,beauty,unclear,no
+reddit-jytb8oz-m1,5,"The bisque shade that helps with dark circles isn't stocked anywhere they checked",high,beauty,unclear,no
+reddit-mikghiw-m1,10,"Too few reviews online to decide if paying extra for the elf version is worth it over the cheaper dupe",high,beauty,2,no
+reddit-kxzlcoq-m1,7,"Advises waiting and checking for deals later rather than buying the full size now",high,beauty,1,no
+reddit-n58t8p6-m1,10,"Says reviews across Amazon and Flipkart all feel like ads, so nothing trustworthy exists to decide between two curlers",high,beauty,2,no
+reddit-j2wzzoc-m1,4,"Advises picking a 'reputable seller', implying not every seller on the platform can be trusted to be genuine",medium,unclear,unclear,yes
+reddit-n0jv4su-m1,3,"The same shade looks different across every swatch they checked, so no single swatch can be trusted",medium,beauty,2,yes
+play-5b4101c3-01f8-48d5-aa23-78b92cff7aed-m1,4,"Names a specific shirt received as fake, sold under a brand name that isn't what was expected",high,fashion,4,yes
+reddit-kof5a31-m1,2,"Convinced from the listing alone that the shade would look bad on them specifically",high,unclear,unclear,no
+reddit-jameto7-m3,12,"The seller's website never discloses that returns must be shipped back to Korea, a hidden return-process fact",high,fashion,unclear,no
+apple-10055937007-m1,11,"Items repeatedly arrive used, smelling of others, crumpled, defective, or missing parts",high,fashion,4,no
+reddit-llyxhqi-m1,10,"Stuck choosing between two specific MAC products with no way to tell which is right",high,beauty,2,no
+reddit-jaio8z3-m2,1,"Repeated requests for a smaller kurti size (34 bust) have gone unaddressed by the brand",medium,fashion,unclear,yes
+reddit-kst0bls-m1,13,"Torn between 2 and 13 - after trying several brands' shades, concludes the market itself lacks diversity for her skin tone, not just uncertainty about one item",low,beauty,unclear,no
+apple-11294015434-m2,11,"Torn between 5 and 11 - an undisclosed stock-out led to a wrong product being shipped instead, read as a retailer process failure",low,fashion,4,no
+reddit-jaq9iiy-m1,14,"Refrained from buying cream blushes because her own lipstick-and-foundation mix already does the job, so nothing in the range was needed",high,beauty,unclear,yes
+play-0c6518e6-3431-491b-810a-d1b2d7ed2f6b-m2,11,"Says items usually arrive with no tag or looking like old, used clothes",high,fashion,4,no
+reddit-mt6d4ja-m1,5,"A lipstick or liner they used to own is no longer listed on Tira or Nykaa",high,beauty,unclear,no
+reddit-jym6j3b-m1,10,"Asks 'How's the pigmentation OP?', a direct question rather than a verdict about product performance",high,beauty,unclear,no
+reddit-lg67hiz-m3,2,"Avoided blush for years because the look read as 'too sweet' on her specifically",medium,beauty,unclear,yes
+reddit-lxpmt5k-m2,12,"Judges return shipping not worth the hassle relative to how little the clothes cost",high,fashion,unclear,yes
+reddit-kof192c-m1,10,"Asks whether the applicator is the larger kind wanted, a spec question the listing doesn't answer",medium,beauty,unclear,no
+reddit-k7cf9cf-m2,7,"Advises saving up and waiting for the next sale season rather than buying the shoes now",high,fashion,1,no
+reddit-j2oor35-m1,5,"Hasn't ordered because the wishlisted items are currently out of stock",high,unclear,unclear,no
+reddit-m0czqvf-m1,7,"Advises waiting for a better discount at the Myntra sale rather than buying now",high,unclear,1,no
+reddit-npj3kvy-m2,5,"Torn between 5 and 13 - the bronzer they want doesn't exist in mini format at all, only in kits",medium,beauty,2,yes
+play-8f6fcd69-7d7d-46d4-9daa-28fb551be2dc-m2,3,"Says what arrives never matches what was shown at the point of ordering",high,unclear,4,no
+play-fedb3c0f-6731-4675-9cbe-6c3749d41cb2-m1,1,"States plainly that Myntra's size charts are wrong often enough to force repeat exchanges",high,fashion,unclear,no
+reddit-oky11in-m1,5,"The shade stopped being listed on the Nykaa site, though it turned out to still exist offline",high,beauty,3,yes
+reddit-op3788j-m1,13,"Torn between 2 and 13 - the item is available and fine, but this specific green isn't the brightness they wanted",low,fashion,unclear,no
+reddit-kst79ao-m1,other,"An in-store hygiene complaint about unsanitised testers - an offline-store experience, out of scope per the codebook",high,beauty,unclear,no
+reddit-jar7jns-m1,2,"Unsure whether the mathapatti, borla and earrings will look right together on them",high,fashion,unclear,no
+reddit-j2hn2sk-m2,10,"Torn between 4 and 10 - asks for reassurance about ordering from an unfamiliar international site with nothing to go on either way",low,unclear,unclear,no
+reddit-jugrbm0-m2,10,"The expiry date exists on the page but is buried in a long description, making it hard to check before buying",medium,beauty,2,yes
+reddit-kt97442-m1,14,"Directly states not needing another blush right now, though the want may return later",high,beauty,5,no
+reddit-ml3b894-m1,2,"Warns the shade may come out greyer on the buyer than in the poster's own reference photo",medium,beauty,2,yes
+play-e00b3ccf-16fa-4aaa-85e2-bb4800eff770-m1,10,"Says they were 'confused about the quality' at that low price, a question rather than a verdict, per the 6-vs-10 tiebreaker",high,fashion,unclear,no
+reddit-lwk5avf-m3,7,"Hopes for a bigger discount in future rather than buying the full size now",high,beauty,1,no

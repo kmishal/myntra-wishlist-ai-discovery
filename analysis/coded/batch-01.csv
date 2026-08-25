@@ -1,0 +1,45 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+apple-8214734432-m1,11,"Received the wrong item three separate times, described as a repeated pattern rather than a one-off mistake",high,fashion,4,no
+reddit-o4h61hl-m1,2,"After checking reviews, the Bobbi Brown shade reads as orangish brown, which isn't her type",high,beauty,2,no
+reddit-lna38ai-m1,10,"Asks for other people's experience with a specific Nykaa product before deciding to buy it",medium,beauty,2,no
+play-e321356b-6c80-432d-95b7-d502292f44a5-m1,other,"Says service quality is inconsistent with no specific incident or detail named, too vague to map to any driver",low,fashion,unclear,no
+reddit-kogn47p-m1,9,"States the item is out of budget right now, a personal money constraint rather than a value judgement",high,beauty,unclear,no
+reddit-kst79ao-m3,other,"Suspicion about old stock arose from an in-store sales encounter; offline retail experiences are excluded by scope per the codebook",high,beauty,unclear,no
+reddit-j2qvfuy-m1,7,"Explicitly advises waiting for a named upcoming sale rather than buying now",high,fashion,1,no
+apple-11320199248-m1,4,"Received a Tommy Hilfiger item without the brand logo, read as counterfeit rather than genuine",high,fashion,4,no
+reddit-l282ewn-m1,2,"Says liquid lipsticks feel drying specifically on their own chapped lips, a personal fit-of-texture judgement",medium,beauty,unclear,yes
+play-3a315bb4-168e-4019-9c8e-e62c92796794-m3,12,"The delivery agent cancelled the return request unilaterally, blocking the return process itself",high,fashion,unclear,no
+reddit-n3ku5vl-m1,10,"Says it's too new a launch to comment on how the formula performs, i.e. no track record exists yet",high,beauty,2,no
+reddit-lkxxe6g-m1,5,"Couldn't get the exact watch model wanted and settled for a similar one bought offline instead",medium,fashion,3,yes
+reddit-n1f1rsp-m1,2,"States plainly that water-based tints, including Etude's, don't perform well on them personally",high,beauty,unclear,no
+reddit-l6l5suy-m1,4,"States as fact that Ajio sells fakes and defective pieces, a verdict on authenticity",high,fashion,4,no
+reddit-nj4yf4m-m2,2,"Warns the matte shades in this palette may read too light against the other person's skin",medium,beauty,unclear,no
+apple-11665229392-m1,other,"Cash-on-delivery leaves no record of the amount paid; a checkout/payment issue no driver covers, matches the codebook's named other case",high,fashion,unclear,yes
+apple-9916244325-m4,12,"No unboxing video was made, leaving no proof to support a return claim when items arrive wrong",high,fashion,unclear,no
+reddit-lg9j2xx-m2,4,"Expresses doubt about whether an unfamiliar retailer website (boxofcolor.in) can be trusted as a genuine seller",medium,beauty,unclear,no
+apple-9079796912-m3,1,"Says some received items are of ill fit; no wrong-size-sent claim is made, so read as a fit outcome rather than fulfilment (11)",low,fashion,4,no
+reddit-op2abaz-m1,14,"Describes realising a day or two later that the product wasn't actually needed after all",high,unclear,5,no
+reddit-oh9m3k2-m1,14,"Advises that a dedicated lip brush isn't needed since an existing eyeshadow brush already does the job",medium,beauty,unclear,yes
+reddit-j71553i-m2,2,"Names a specific Nykaa shade (jade rose) as too pink for them personally",high,beauty,unclear,no
+reddit-n8pz2ch-m1,5,"The recommended dupe shade is out of stock on Nykaa",high,beauty,unclear,no
+play-3a315bb4-168e-4019-9c8e-e62c92796794-m1,3,"Says the jeans received looked nothing like the image advertised on the listing",high,fashion,unclear,no
+reddit-m0dyorv-m1,6,"Same shade arrived completely different on repurchase, read as a possible formulation change or bad batch",medium,beauty,unclear,no
+reddit-jameto7-m2,12,"Return shipping cost is placed on the buyer, and this wasn't made clear before purchase",high,fashion,unclear,no
+reddit-p24p9zl-m1,1,"States fit is generally where online orders go wrong, framing it as the expected risk of buying online",medium,fashion,unclear,no
+reddit-j2j8v33-m1,2,"Notes shades read differently depending on a person's own complexion and undertone",high,beauty,unclear,no
+reddit-n6bi9s2-m1,6,"Gives a direct verdict that the jeans' quality was off, i.e. poorly made",high,fashion,unclear,no
+reddit-kt9smd8-m1,2,"Recommends swatching in person because the online swatch runs warmer than it appears on actual skin",high,beauty,3,yes
+reddit-ndijsl8-m1,5,"Two in-store staff independently confirmed the specific lipstick has been discontinued and can't be bought anywhere",high,beauty,3,yes
+apple-5489757933-m2,12,"Told the refund was 'subject to approval' rather than guaranteed once a return was raised",high,fashion,unclear,no
+reddit-jubisdb-m1,10,"Filters by rating as a trust proxy, so this unfamiliar brand never surfaced to be evaluated; closest to driver 10 but borderline with other since no decision was actively blocked",low,unclear,2,no
+reddit-l22rr4b-m1,13,"This specific Korean-style bag isn't carried by mainstream online retailers; only niche Instagram preorder sellers stock anything close, torn between this and availability gap (5)",medium,fashion,unclear,yes
+reddit-lbkcydj-m1,4,"A review flagged the cheap plastic packaging as a sign the item might be a copy or fake",high,beauty,2,no
+reddit-j2rdu9e-m1,7,"Promises to flag it if the item goes on discount, i.e. holding off buying until then",high,beauty,1,no
+reddit-p0zhds0-m1,13,"Searching Myntra and Ajio for this style only turns up printed polos, none of the plain ones wanted",high,fashion,unclear,no
+apple-9079796912-m1,other,"Account was deactivated with no explanation given, an account-access issue no driver covers",high,fashion,4,no
+apple-9079796912-m4,6,"States plainly that the material isn't good and the colour has faded, a direct quality verdict",high,fashion,4,no
+reddit-mbam4g6-m1,2,"Describes only buying after an in-person wear test, framed around sensitive skin reacting to the fabric",medium,fashion,3,yes
+apple-12431488167-m2,12,"Was told the refund had been processed but the bank had no record of it arriving",high,beauty,unclear,no
+reddit-lr4cydb-m1,2,"Unsure if the shade's cool undertone reads correctly online, suggests checking in store before buying",high,beauty,3,yes
+play-60408f0b-b785-46d9-b264-d3a2f026fdac-m1,6,"Out of eight to ten items ordered, only two were judged good and the rest bad — a quality verdict across a batch of orders",high,fashion,unclear,no
+reddit-jaloqpn-m1,1,"States this brand's sizes run small compared to standard, so a size up is needed",high,fashion,unclear,yes

@@ -1,0 +1,31 @@
+mention_id,driver,driver_reason,confidence,category,segment,is_workaround
+apple-11294015434-m2,11,"Item was out of stock but this wasn't disclosed before a mismatched product was shipped instead, a fulfilment failure rather than a doubt about the item itself",medium,unclear,unclear,no
+apple-12473712332-m1,1,"XL fit tight and the exchanged XXL fit loose, so no size in the range sat right for their body",high,fashion,4,yes
+play-31cca6f0-2c1c-424e-a3e5-be6e4ad630e5-m1,8,"Price rose right after adding to cart, which the codebook treats as a value/trust problem since no wait for a sale is described",high,unclear,unclear,no
+play-95e64e5f-0b59-479f-836c-8b5455fdd163-m1,11,"Repeatedly receives unbranded substitute goods instead of the brand ordered; read as a fulfilment substitution pattern rather than a counterfeit claim since the language is 'unbranded' not 'fake', but it borders authenticity doubt (4)",low,fashion,unclear,no
+play-95e64e5f-0b59-479f-836c-8b5455fdd163-m2,3,"States the dress that arrived looked different from its own listing photo, a mismatch anyone would hit regardless of who ordered it",high,fashion,unclear,no
+reddit-j2j14u4-m1,10,"Asks whether the retailer is reliable after reading only negative reviews, i.e. cannot decide because trustworthy information is missing, not because of a specific past order",medium,unclear,2,no
+reddit-j2n8gu9-m1,6,"Notes the recommended mascara isn't waterproof, a formula-performance quality note about the product itself",medium,beauty,unclear,no
+reddit-j71553i-m1,2,"Multiple lipstick shades tried all turn orange or peach specifically on their own lips, a personal shade-suitability problem",high,beauty,unclear,no
+reddit-jiisfmr-m1,7,"Explicitly says they'll check the wishlisted item during the sale, a deliberate wait for a price drop",high,beauty,1,yes
+reddit-juaanjs-m1,13,"Urbanic appears to stock no bracelets at all, i.e. the category isn't represented in the assortment rather than a specific item being sold out",medium,fashion,unclear,no
+reddit-jytb8oz-m1,5,"The specific bisque shade that addresses their dark circles is unavailable everywhere they checked, including this retailer",high,beauty,unclear,no
+reddit-kbovjrv-m2,other,"A dried-up in-store tester is an offline-store experience, explicitly called out in the codebook as excluded even though it's a real complaint",high,beauty,3,no
+reddit-kfyv1as-m1,6,"A reaction to cheaper-brand lip products is stated as a verdict on their quality ('never knew Nykaa's lip products quality would be this bad'), leading to avoidance",medium,beauty,4,yes
+reddit-kofuzi6-m1,7,"Response leans on the brand going on frequent discounts and names the current 50% off, i.e. relying on/waiting for a sale rather than paying full price",high,unclear,1,yes
+reddit-kqesne6-m1,8,"Identical-looking earrings sell for a fraction of the price on Chinese sites, a direct 'cheaper elsewhere for the same thing' value doubt, though the post also raises an ethics question that could read as other",low,fashion,unclear,no
+reddit-kst0bls-m1,2,"Every shade tried either washes them out or reads too dark specifically on their own skin tone",high,beauty,unclear,no
+reddit-ksu1hm6-m1,5,"States plainly the shade is sold out on Nykaa",high,beauty,unclear,no
+reddit-kt97442-m1,14,"States outright they don't need another blush right now; the wanting has cooled, nothing about the product changed",high,beauty,5,no
+reddit-kxpprl7-m1,8,"Flags the corrector-concealer combo as 'a little pricey', a mild worth-the-money hesitation with no wait for a sale mentioned",medium,beauty,unclear,no
+reddit-l6nhh81-m1,5,"Other products in the set weren't available on Nykaa, so the purchase was split to the brand's own website instead",high,beauty,unclear,yes
+reddit-lkxxe6g-m1,5,"Couldn't get the exact watch model and settled for a similar one bought offline, implying the exact item wasn't available to them online",medium,fashion,3,yes
+reddit-m5imsbs-m2,2,"Advises wearing the shade swatch in-store first to see how it oxidises on skin, a personal appearance-suitability check rather than a general listing problem",high,beauty,3,yes
+reddit-maduf3i-m1,5,"States the top is out of stock again ('OOS'), forcing a search for a substitute",high,fashion,unclear,yes
+reddit-mvdzrcm-m1,5,"States the shirt is currently not in stock",high,fashion,unclear,no
+reddit-mvf48wo-m2,6,"Calls theatre shoes' comfort 'hit or miss', a hedged verdict on inconsistent quality rather than a question about it",medium,fashion,unclear,no
+reddit-nk4li2p-m1,10,"The reformulated product's ingredient change isn't clearly documented, only reported second-hand as possibly causing irritation, an information gap more than a settled quality verdict",medium,beauty,unclear,no
+reddit-o80h457-m1,13,"Checked three named retailers and found no lehenga that fit what they wanted, despite stock existing generally",high,fashion,unclear,no
+reddit-ocsauw3-m2,9,"Suggests saving up a bit more before buying the pricier brush set, implying it isn't affordable right now rather than a complaint about its worth",medium,beauty,unclear,yes
+reddit-ogpl548-m1,6,"Several sharpeners tried and none worked, a verdict on the product's poor functional quality",medium,beauty,unclear,yes
+reddit-oy2vf95-m1,12,"Asks what's wrong with the return policy before making a first purchase, checking the safety net upfront because they're unsure",high,fashion,unclear,no
