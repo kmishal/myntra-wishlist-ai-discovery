@@ -99,10 +99,13 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 | [`docs/blog/same-rules-same-rows-linkedin.md`](docs/blog/same-rules-same-rows-linkedin.md) | LinkedIn adaptation of the model-comparison case study |
 | [`research/track-b-findings.md`](research/track-b-findings.md) | Phase B — desk-research findings, each with its own sample size |
 | [`research/track-b-plan.md`](research/track-b-plan.md) | Phase B — the desk-research search plan, written before searching |
+| [`research/form-spec.md`](research/form-spec.md) | Part 3 — the Google Form spec: every question, its type, and what the form cannot test |
+| [`research/interview-guide.md`](research/interview-guide.md) | Part 3 — the interview guide the form was derived from. Superseded on time, kept for if time opens up |
 | `.claude/agents/` | Approved Claude Sonnet 5 agents that produce the project evidence |
 | `.codex/agents/` | Codex counterparts for inspection, dry runs and workflow checks; evidence use stays gated |
 | `scripts/topic_terms.py` | The screen vocabulary, in one place — domain words only, never blocker words |
 | `scripts/screen_corpus.py` | Runs the topic screen across the corpus → `data/clean/screened.csv` |
+| `scripts/sync_publish.py` | Checks whether the published page's embedded method files have drifted from the repo, and re-copies them (`--write`) |
 | `scripts/make_batches.py` | Splits screened items into blind ~50-row batches, one per subagent |
 | `data/clean/dropped-boilerplate.csv` | Every bot/moderator row removed from the denominator — kept for audit |
 | [`analysis/ranked-table.csv`](analysis/ranked-table.csv) | Phase 5 — the ranked driver table, with fashion-only columns |
@@ -123,7 +126,7 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 
 **The headline denominator is 191 fashion mentions, not 435.** Tagging category on every mention turned out to matter more than expected: blending fashion and beauty was hiding the finding, not just diluting it. Split apart they are near-different problems — size & fit is 14.1% of fashion mentions and **0%** of beauty; appearance-on-me is 26.3% of beauty and 2.6% of fashion. The combined count of 435 is published beside every fashion figure, never in place of it.
 
-**What the fashion data says:** the top four blockers — return safety net (14.7%), quality doubt (14.7%), size & fit (14.1%) and fulfilment reliability (12.6%) — account for 56% between them and are all one thing: *you cannot tell what will actually arrive, and the safety net for being wrong does not hold.* Waiting for a sale is 2.6%. The expected story was price. It is not price.
+**What the fashion data says:** the top four blockers — return safety net (14.7%), quality doubt (14.7%), size & fit (14.1%) and fulfilment reliability (12.6%) — account for 56% between them and are all one thing: *you cannot tell what will actually arrive, and the safety net for being wrong does not hold.* Price — waiting for a sale or not affording it now — is 3.1% (6 of 191 fashion mentions; 38 across all 435). The expected story was price. It is not price.
 
 **What the engine cannot tell you:** which of those four matters most. They are statistically inseparable at this sample size, and severity was dropped (C1), so there is no damage measure to break the tie. Choosing which one goes into interviews is a judgement call, not a reading of the table.
 
@@ -139,6 +142,7 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 | 5 — Validate & aggregate | Done. **Self-consistency 87%** (100% on high-confidence rows). Inter-model agreement 94% — *not* accuracy, no human labelled the set. Severity dropped: 92 of 100 mentions state no outcome |
 | B — Desk research | Done. **13 qualifying findings** across Q8 (intent vs. bookmarking), Q1 (why people save), Q5 (comparison) and Q4 (postponement). Every one non-Indian — **no India-specific source exists on any of the four** |
 | 6 — Hypothesis & handoff | Done. All ten spec questions answered with a strength rating each. **Four rival explanations, not one** — the top four fashion blockers are inseparable at n=191, so the engine states the rivals and lets interviews adjudicate |
+| 3 (Part) — Interviews | **Run as a self-completed form, not interviews** — a time constraint, and a declared downgrade. 18 questions, distributed by WhatsApp and personal sharing. One free-text question carries all the unprompted evidence; the driver checklist comes after it and is coded separately. Target N=30, self-selected, never reported as a percentage of users |
 | 7 — Publish | Done. **[Saved, Not Bought](https://claude.ai/code/artifact/6562a304-830b-483d-8051-67721319eda6)** — Package 2 (Auditable): pipeline, findings, audit trail over all 435 mentions, blind-label game, every method file in full. Still private; needs sharing + a logged-out check |
 
 **The topic screen shifts the source mix, and this has to be declared.** It is far harsher on Reddit than on app-store reviews — the corpus is 76.9% Reddit, the screened set only 21.2% (1,239 of 5,854). App-store reviews skew towards app complaints and post-purchase anger; Reddit is where pre-purchase hesitation actually gets discussed, and the screen keeps proportionally less of it. Read every Phase 2 percentage with that in mind.

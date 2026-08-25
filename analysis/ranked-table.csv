@@ -3,7 +3,7 @@ rank,driver_id,driver,mentions,share_pct,fashion_only_mentions,fashion_only_shar
 2,6,Quality & durability doubt,50,11.5,28,14.7,in-bounds,38,reddit-m0dyorv-m1; reddit-n6bi9s2-m1; apple-9079796912-m4; play-60408f0b-b785-46d9-b264-d3a2f026fdac-m1; reddit-mvf48wo-m1
 3,5,Availability gap,48,11.0,13,6.8,in-bounds,42,reddit-lkxxe6g-m1; reddit-n8pz2ch-m1; reddit-ndijsl8-m1; play-7cdc2f03-4648-448a-87cd-f284cf41fd4c-m1; apple-13094291118-m2
 4,10,Not enough trustworthy information,40,9.2,7,3.7,in-bounds,31,reddit-lna38ai-m1; reddit-n3ku5vl-m1; reddit-jubisdb-m1; reddit-llyxhqi-m2; reddit-juhkmup-m1
-5,7,Waiting for a better price,33,7.6,5,2.6,out-of-bounds,25,reddit-j2qvfuy-m1; reddit-j2rdu9e-m1; reddit-nlhowmm-m3; reddit-mikghiw-m2; reddit-jyu8r8a-m1
+5,7,"Price — waiting for a sale, or can't afford it now",38,8.7,6,3.1,partial,30,reddit-j2qvfuy-m1; reddit-j2rdu9e-m1; reddit-nlhowmm-m3; reddit-mikghiw-m2; reddit-jyu8r8a-m1; reddit-kogn47p-m1
 6,12,Return safety net unreliable,33,7.6,28,14.7,in-bounds,24,play-3a315bb4-168e-4019-9c8e-e62c92796794-m3; apple-9916244325-m4; reddit-jameto7-m2; apple-5489757933-m2; apple-12431488167-m2
 7,11,Fulfilment track record,30,6.9,24,12.6,in-bounds,21,apple-8214734432-m1; apple-9814054261-m1; reddit-l6l5suy-m2; play-95e64e5f-0b59-479f-836c-8b5455fdd163-m1; apple-6507500046-m3
 8,1,Size & fit uncertainty,27,6.2,27,14.1,in-bounds,27,apple-9079796912-m3; reddit-p24p9zl-m1; reddit-jaloqpn-m1; play-ce59a931-e03e-46ec-8db5-b0565ba9a2fd-m1; play-60408f0b-b785-46d9-b264-d3a2f026fdac-m2
@@ -13,4 +13,3 @@ rank,driver_id,driver,mentions,share_pct,fashion_only_mentions,fashion_only_shar
 12,4,Authenticity doubt,16,3.7,9,4.7,in-bounds,16,apple-11320199248-m1; reddit-l6l5suy-m1; reddit-lg9j2xx-m2; reddit-lbkcydj-m1; reddit-j6yeadm-m1
 13,3,Listing can't be trusted,15,3.4,9,4.7,in-bounds,14,play-3a315bb4-168e-4019-9c8e-e62c92796794-m1; reddit-oy2m2m6-m1; play-c32f4d37-4a39-4eb5-b791-0d4c62ad6f12-m2; reddit-j2ihc03-m1; reddit-p111oqd-m3
 14,14,Desire faded / wrong moment,7,1.6,2,1.0,out-of-bounds,6,reddit-op2abaz-m1; reddit-oh9m3k2-m1; reddit-jaha9do-m2; play-ed5a41ba-5b82-4cdf-81c9-8842c4e5d991-m1; reddit-nfelye8-m4
-15,9,Affordability,5,1.1,1,0.5,out-of-bounds,5,reddit-kogn47p-m1; reddit-jeojpow-m1; reddit-ocsauw3-m2; reddit-m5imsbs-m1; play-963300e6-e6d0-470b-96e5-c40515a41379-m1

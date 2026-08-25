@@ -4,6 +4,15 @@
 from Track A and Track B only. It is a set of things to try to disprove, not a summary of
 what anyone has said in a conversation.
 
+**Part 3 is being run as a self-completed form, not as interviews** — a time constraint,
+recorded 25 Aug 2026. See `research/form-spec.md` for the questions and
+`research/interview-guide.md` for the interview version it was derived from. What this file
+asks Part 3 to *test* is unchanged; what a form can actually *reach* is not. A form has no
+follow-up question, so **H1 and H2 below are only weakly testable and H4 barely at all** —
+form-spec.md §1 sets out which hypotheses survive the change of method. Sections 5 and 6 of
+this file describe recruiting and reporting for interviews; the form's equivalents replace
+them, and the reporting rules in §6 still hold in full.
+
 Reads alongside `analysis/hypothesis.md` (what the engine found and how strong each answer
 is) and `analysis/workaround-themes.md` (the eight behaviours, with quotes).
 

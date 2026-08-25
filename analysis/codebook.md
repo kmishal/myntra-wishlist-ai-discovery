@@ -16,6 +16,22 @@ The draft this was frozen from is kept at `analysis/codebook-draft.md`.
 Reads alongside: `docs/open-decisions.md` C1 (the severity ladder, fixed and not
 re-definable here) and `analysis/extraction-rule.md` (what a mention is).
 
+**What the constraint flag is, and what it is not.** Every driver below carries one:
+`in-bounds`, `partial`, or `out-of-bounds`. It records **whether the brief lets us act on
+the driver**, which is a *solution-space* judgement. It says nothing about whether the
+driver is real or how often it stops a purchase — that is *problem space*, and it is
+measured, not judged.
+
+So no driver is ever struck through, demoted or dropped from the ranked table for being
+awkward to act on. Counting what stops people and deciding what we are permitted to build
+are two separate steps, and collapsing them would let a constraint quietly edit the
+evidence.
+
+**The flag does not appear in the published ranked table at all** — `docs/open-decisions.md`
+C8, 25 Aug 2026. Even unstruck, a constraint label sitting in a column beside a measurement
+reads as a comment on the finding. It is kept here, in the method record, and applied once
+in the solution phase where it belongs. *(See also C7 for driver 7.)*
+
 ---
 
 ## Severity was dropped — 23 Aug 2026
@@ -235,9 +251,14 @@ discount, coupon or price drop.
 - `reddit-jijn3td-m1` — *"their June-July sale is the biggest along with Pink Friday. If so I want to wait until then"*
 - `reddit-ml0lx7b-m1` — *"make a wishlist and buy when that brand you want goes on sale"*
 
-**Constraint flag:** **out-of-bounds.** The stated ask is a lower price, and the brief
-forecloses monetary incentives. It stays in the ranked table, struck through, because
-its volume is itself a finding.
+**Constraint flag:** **partial** — reclassified 25 Aug 2026, see `docs/open-decisions.md`
+C7. The stated ask is a lower price, which stays foreclosed. But alerting a shopper when a
+saved item drops, and letting them set the target themselves, spends no margin and is in
+bounds. Myntra has no such feature as of 25 Aug 2026 (verified in the live app). Reported at
+full weight in the ranked table.
+
+**Report the split every time:** 33 mentions overall, but only **5 in fashion (2.6% of 191
+fashion mentions)**. Price-watching is largely a beauty-products pattern in this corpus.
 
 
 ---
@@ -295,7 +316,10 @@ constraint, not a judgement about the item.
 - `play-963300e6-e6d0-470b-96e5-c40515a41379-m1` — *"I am cancelling meny item form My health issues and money problem"*
 
 **Constraint flag:** **out-of-bounds.** Nothing the product can do without discounting.
-Reported for honesty about the denominator, struck through in the table.
+
+**Reported inside driver 7 from 25 Aug 2026** — `docs/open-decisions.md` C9, the post-count
+merge open decision 4 below planned for. This driver is *not* deleted and mentions keep this
+label; it is the aggregate row that combines. 5 mentions, 1 of them fashion.
 
 
 ---
@@ -413,7 +437,7 @@ buying it "for later" and later not coming.
 
 **Constraint flag:** **out-of-bounds.** A wishlist that cools off is a property of how
 people shop, not a defect the product can remove without pushing discounts or urgency —
-both foreclosed. It stays visible in the table, struck through, because its size is the
+both foreclosed. It stays in the table at full weight, because its size is the
 finding: if the wanting reliably evaporates, that reframes what a wishlist is for.
 
 
@@ -488,7 +512,7 @@ survives into the deck's method section.
    brief's question on what causes postponement directly, and a wishlist whose wanting
    evaporates is the kind of finding that changes what the feature is for.
 
-3. **The price family stays split three ways** — 7 waiting for a sale (out-of-bounds),
+3. **The price family stays split three ways** — 7 waiting for a sale (partial — see C7),
    8 value doubt (in-bounds), 9 affordability (out-of-bounds). Collapsing them would
    turn price into one undifferentiated dead end and lose exactly the separation spec §3
    asks for.

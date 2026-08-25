@@ -436,3 +436,143 @@ The rest can be locked as we hit them.
 5. **Spec §3 requires stated accuracy figures.** This does not satisfy that requirement; it substitutes a weaker one. `analysis/validation.md` must say so in its first paragraph.
 
 **Reversible until Phase 4 output exists.** If Kaustubh wants to hand-label after all, the sealed file is still blank and nothing is lost. Once engine output is visible, option (a) is gone permanently.
+
+---
+
+### C7. Is "waiting for a better price" really out of bounds?
+
+**Reopens a frozen judgement.** `analysis/codebook.md` flagged driver 7 (*Waiting for a
+better price*, 33 mentions, 7.6%) **out-of-bounds** on the reasoning that *"the stated ask
+is a lower price, and the brief forecloses monetary incentives."*
+
+**Why that was too tight.** The flag judged the *complaint*, not the *solution space*.
+There are two different things here:
+
+| | In or out |
+|---|---|
+| We change the price — discount, coupon, cashback | **Out.** Costs margin, foreclosed by the brief |
+| We change what the shopper *knows* about the price — an alert when a saved item drops | **In.** Spends nothing; the sale was happening anyway |
+
+**The verified gap.** Kaustubh checked the Myntra app on **25 Aug 2026**: there is no
+price-watch feature. Marketing mail may mention a sale, but the shopper cannot set a target
+price or choose when to be told. *Source: Kaustubh's own check of the live app, 25 Aug 2026.*
+So the missing thing is not notification — it is **control**.
+
+**Why this matters beyond one driver.** A wishlist with a user-set price target stops being a
+passive list and becomes a watchlist. That speaks directly to the intent-vs-bookmarking
+question in `docs/context.md` §3: if people set targets, the save was intent.
+
+**The number that limits how far this goes.** Driver 7 is 33 mentions overall but only
+**5 in fashion (2.6% of 191 fashion mentions)**. In our corpus price-watching is largely a
+beauty-products pattern. It does not carry a fashion recruiting profile on that evidence.
+
+**Decision — LOCKED, 25 Aug 2026.**
+
+1. Driver 7's constraint flag moves **out-of-bounds → partial**: a lower price is out;
+   alerting and threshold-setting are in. It is no longer struck through in the ranked table.
+2. Drivers **9 (Affordability)** and **14 (Desire faded / wrong moment)** stay out-of-bounds.
+   Nothing changes for them.
+3. Anywhere driver 7 is reported, the **5-in-fashion figure is reported next to the 33**, so
+   nobody reads a beauty pattern as a fashion finding.
+4. In Part 3, price-watching is a **probe put to every interviewee**, not a recruiting
+   profile. If it comes back rich in conversation, the corpus under-counted it — and that
+   gap is the finding, not a correction to be made quietly.
+5. Open counter-hypothesis to test in interviews: driver 14 says wanting evaporates while
+   people wait. If so, a price alert fires at someone who has stopped caring, and the
+   feature is worthless. The interviews decide this; the scraped data cannot.
+
+---
+
+### C8. Does the constraint flag belong in the ranked table at all?
+
+**Amends C2 and supersedes part of C7.** C2 locked the ranked table's columns, one of which
+was **Constraint flag — in / partial / out of bounds**, our judgement, labelled as such. C7
+then moved driver 7 from *out-of-bounds* to *partial* and removed the strike-through.
+
+**Kaustubh's objection, 25 Aug 2026, and it is correct.** Removing the strike-through fixed
+the demotion but left the tagging. The ranked table is a **problem-space** artefact: it
+reports what people said stopped them. Whether a discount is permitted is a **solution-space**
+question that belongs to the phase where we decide what to build. Putting the two in one table
+means a constraint is standing next to a measurement, and the reader cannot help reading the
+label as a comment on the finding.
+
+The styling made it worse, not better: the *out of bounds* pill was filled amber against a
+muted grey for *in bounds*, and out-of-bounds rows also got an amber progress bar. The eye
+landed hardest on exactly the drivers we had decided not to act on.
+
+**Decision — LOCKED, 25 Aug 2026.**
+
+1. **The constraint column is removed from the published ranked table.** So are the
+   row-level styles that went with it. The table now carries rank, driver, share bar, fashion
+   n, fashion %, and the all-435 count. Nothing else.
+2. **No driver is tagged, demoted, greyed or struck through anywhere in the findings.**
+3. **The brief's price requirement is met in prose instead, as a finding rather than a label.**
+   `docs/context.md` §4 requires price to be split into what we cannot act on versus what is
+   really an uncertainty problem. The findings section now states it directly: *waiting for a
+   sale* (33, 5 fashion) is timing, *affordability* (5) is a wallet, and *value doubt* (27) is
+   not about price at all — it is not knowing whether what arrives is worth the money. That
+   split is the finding. A tag was never what the brief asked for.
+4. **The judgement is not deleted from the record.** `analysis/codebook.md` keeps its
+   per-driver constraint reasoning and `analysis/ranked-table.csv` keeps its
+   `constraint_flag` column. Both are method artefacts and both are published in full on the
+   results page. Deleting a judgement we actually made would damage the audit trail; the
+   fix was to stop it sitting inside the finding, not to pretend we never made it.
+5. **When the solution phase starts, the flag is where it belongs** — as the filter on what we
+   are allowed to build, applied once, visibly, after the evidence has been read.
+
+**What this costs.** C2's stated aim was to clear the brief's bar on comparing drivers "in
+terms of their influence on the business metric" without inventing a weighted score. Dropping
+the column removes one of the three things C2 put side by side. The outcome split — the
+strongest of the three — was already dropped after measurement (92 of 100 mentions state no
+outcome). So the comparison now rests on volume plus the fashion/beauty split, and the deck
+should say so rather than implying a richer comparison than exists.
+
+---
+
+### C9. Merge Affordability into Waiting for a better price?
+
+**This is the post-count merge the codebook planned for**, not a reversal of it. Open decision
+4 in `analysis/codebook.md` reads: *"Fourteen drivers stand through Phase 4 checkpoint 1, then
+merge on real counts. Average is ~31 mentions each and the smallest will be single digits.
+Merging after the first 250 classified items decides on evidence; merging now would be a
+guess."* The counts now exist, and the smallest driver is exactly the single-digit case that
+line anticipated.
+
+**Kaustubh's argument, 25 Aug 2026:** someone who cannot afford something waits for a sale.
+The two are the same behaviour.
+
+**What the counts say:**
+
+| | All 435 | Fashion (n=191) | Distinct people |
+|---|---|---|---|
+| 7 — Waiting for a better price | 33 | 5 | 25 |
+| 9 — Affordability | 5 | 1 | 5 |
+| **Merged** | **38 (8.7%)** | **6 (3.1%)** | **30** — verified against `author_hash`, no overlap |
+
+**Decision — LOCKED, 25 Aug 2026.** Merge, under the name **"Price — waiting for a sale, or
+can't afford it now"**.
+
+1. **Aggregate views merge; individual labels do not.** The ranked table and the fashion/beauty
+   split report one row. `analysis/coded.csv` and `analysis/mentions.csv` are untouched, every
+   mention keeps the driver it was actually assigned, and the audit trail on the results page
+   still filters to *Affordability* on its own. Nothing is overwritten to make the merge work.
+2. **No re-run.** Merging two existing codes at the reporting layer is summing two rows. It is
+   not a codebook change and does not invalidate the classification run — which is precisely
+   why the codebook deferred merging until after the counts existed.
+3. **Both sub-counts are printed under the table.** A merge that cannot be undone by the reader
+   is a merge that hides something.
+4. **Ranking barely moves,** which is part of why this is safe: fashion 13th → 12th, and 5th
+   across all 435 either way.
+
+**What it costs.** *Waiting for a sale* is wanting a better deal; *affordability* is not having
+the money. Those are genuinely different states, and the merged row can no longer tell them
+apart. Accepted because affordability is 1 fashion mention — too few to support any finding on
+its own, and small enough that a reader could otherwise mistake its separate listing for a
+result.
+
+**Where the line was held.** *Value doubt* (8) was **not** merged in, though the same argument
+was made for it: someone who thinks a price is not worth it might also wait for a sale. Value
+doubt is 27 mentions and means *"I can't tell whether what arrives is worth the money"* — an
+uncertainty problem, and the same uncertainty as the top four wearing a different word. Folding
+it into price would bury a solvable information problem inside an unsolvable price one, and
+`docs/context.md` §4 requires exactly that split to be reported as a finding.
