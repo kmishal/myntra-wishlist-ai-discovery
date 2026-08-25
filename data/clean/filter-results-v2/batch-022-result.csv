@@ -1,0 +1,51 @@
+item_id,strict,inclusive,basis,reason
+apple-12998394385,no,no,none,"Return refund dispute over partial refund on a two-item order."
+play-36df8087-5acf-4aee-9ef4-97a39ee17356,no,no,none,"Generic praise for brands, discounts and delivery, no specific item."
+apple-14431697959,no,no,none,Two-word generic praise with no item named.
+reddit-jq8bswo,no,no,none,Names a shoe with size availability; hesitation only appears in context.
+play-36b8122e-17ee-4f25-a1a5-e762ba1c4389,no,no,none,Account locked at login on a new phone; an app access bug.
+play-97c4c83c-c3e8-4813-96c6-a82afcbaab06,no,no,none,"Broad praise for app usability, variety and delivery, no item."
+play-8af3be30-e628-4882-a3da-d29f7fd13ab4,no,no,none,Feature request to combine multiple deliveries, not an item decision.
+reddit-odviza1,no,no,none,Speculates on shade discontinuation; the hesitation is in OP's context question.
+apple-9102853365,no,no,none,Short praise for friendliness and deals, no item named.
+play-df2cb285-f828-42a7-89d8-ace0c5dbd8ed,no,no,none,Complains about a salesman's mistake and lost trust, no item hesitation.
+play-c1c5e6f5-a369-4fb2-92da-7fdcb0d403c7,no,no,none,Five-star review of ASIAN shoes with no hesitation described.
+play-37efeae6-f5fc-4cff-9eca-add795fbb986,no,no,none,Broad satisfaction across many product categories, no single hesitation.
+reddit-ml3b894,yes,yes,advice,Hedges on shade match and untested quality of a specific nail polish.
+play-a70929be-771d-4085-9d04-f459a8f5061f,no,no,none,Late delivery and unresponsive support complaint, not item choice.
+play-2523c895-c615-4cdd-a355-f383fdfb90d0,no,no,none,"Generic praise citing genuine products and easy returns, no item."
+play-5f654023-c867-44c4-a44b-ee03c8980587,no,no,none,Platform cancelled the order for a technical glitch, not buyer doubt.
+play-fa895b26-84d5-469f-b00b-34bbeb450959,no,no,none,Rant about delivery delays and denied exchange, framed as service failure.
+reddit-m8u482s,no,no,none,Dispute over a Shein refund amount, a post-return process complaint.
+reddit-mla4613,no,no,none,Names two nail polish options, no hesitation stated in the text.
+play-b9d2bcc7-5e67-48eb-bf99-cd4701d7a2ee,no,no,none,Praises diaper delivery quality; diapers are a non-fashion item.
+apple-9259592651,no,no,none,Generic praise for genuine branded products, no item hesitation.
+reddit-j2w4csd,yes,yes,advice,Advises trying suits and jackets in person since brand fit varies.
+play-dc86f1bc-e70f-41b5-a602-9b22cfe94a19,no,no,none,One-line generic praise, no item named.
+reddit-kt0axjm,no,no,none,Compares two brush sets by price; no doubt shown in the text itself.
+play-b5349214-bc0a-4fd3-82ca-5f13558b0cf6,no,no,none,"Praises delivery speed and a spin-to-win reward feature, no item."
+play-43ca49f2-fbb1-4072-ae12-3a14872508a4,no,no,none,Praises app interface and product range broadly, no specific item.
+play-3a315bb4-168e-4019-9c8e-e62c92796794,no,yes,episode,Jeans mismatched the photo twice, on order and on exchange, revealing image-accuracy risk.
+play-7d16c587-c169-48ed-a4b2-fd35de2f81e7,no,no,none,Positive review of shoes matching pictures, no hesitation.
+play-b0f22fef-2b4e-40b7-9dc8-4be1f99d515f,no,no,none,Generic praise for value and clothing quality, no single item.
+apple-13943117177,no,no,none,Missing watch strap and poor support escalation, a one-off service complaint.
+play-a07a799d-8bda-42fe-93a1-e4b051b1d431,no,no,none,Praises accurate colour and timely delivery, no hesitation described.
+reddit-mbui59d,no,no,none,Names one lipstick as 'perfect', no hesitation in the text.
+play-4d1d7796-deaa-474d-b049-53f199019cd0,no,no,none,"Generic praise for app ease, quality and returns, no item."
+play-e7211c47-b063-46ff-a686-466244652652,no,no,none,Objects to the return fee policy broadly, not a single item's hesitation.
+play-e74e2e53-210c-40be-961a-439ce44197a6,no,no,none,Praises genuine sellers and fast delivery broadly, no item.
+play-272bccef-36ec-4380-9ac8-e031f907904b,no,no,none,Generic praise for products and delivery, no specific item.
+reddit-o9pofob,no,no,none,Suggests where to find caster wheels, a non-fashion item.
+play-984e273c-cdea-4e33-a672-17deeb177937,no,no,none,Generic praise for reliability, no item mentioned.
+play-1f54324c-1fa0-4bf1-ad46-a098587d7a6a,no,no,none,"Generic praise for price, quality and speed, no item."
+play-74452866-152e-46d1-8b56-6a723e6d64ba,no,no,none,Wrong colour delivered, exchange put on hold; a fulfillment dispute.
+play-b86e0e56-a785-4f39-9448-fb1626ea25c4,no,no,none,Delivery failure for face wash and lip balm, a fulfillment complaint.
+play-5886e77e-8e87-4c07-bd17-33ab0b479369,no,no,none,Order cancellation and refund status dispute, unclear cause, not buyer hesitation.
+play-1fb4911f-24d8-497f-9fa5-8633915cb662,no,no,none,Non-delivery of three products after 20 days, a fulfillment complaint.
+play-f0af1f2c-acd3-411b-975f-ce5b3b67cce7,no,no,none,Praises timely delivery and reliability over two years, no item.
+reddit-jytb8oz,yes,yes,episode,Wanted a Bobbi Brown corrector in bisque shade; unavailable, could not buy it.
+reddit-jelpc2v,no,no,none,Shares a trouser link from another retailer, no hesitation stated.
+play-a18d0c0a-5743-40e3-a24a-a438869af900,no,no,none,"Praises material, stitching and on-time delivery, no hesitation."
+reddit-p12p2g4,no,no,none,Suggests two brands for jorts, no hesitation stated in the text.
+apple-9814054261,no,yes,episode,Repeated used and poor-quality items across purchases reveals ongoing buying-risk uncertainty.
+reddit-ogypqg1,no,no,none,Struggles navigating Shein's return process on a phone; a service complaint.

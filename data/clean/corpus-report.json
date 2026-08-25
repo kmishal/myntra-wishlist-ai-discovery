@@ -1,0 +1,51 @@
+{
+  "raw_rows_read": 91932,
+  "per_raw_file": {
+    "data/raw/apple_app_store-2026-08-20.csv": 4563,
+    "data/raw/google_play-2026-08-20.csv": 9465,
+    "data/raw/reddit-beauty-2026-08-21.csv": 14647,
+    "data/raw/reddit-context-2026-08-21.csv": 25037,
+    "data/raw/reddit-deep-2026-08-20.csv": 25032,
+    "data/raw/reddit-raw-2026-08-20.csv": 13188
+  },
+  "dropped": {
+    "empty_text": 2,
+    "duplicate_text": 8644,
+    "duplicate_id": 22466
+  },
+  "kept": 60820,
+  "per_source": {
+    "apple_app_store": 4563,
+    "google_play": 9462,
+    "reddit": 46795
+  },
+  "date_span": {
+    "apple_app_store": [
+      "2014-11-07",
+      "2026-08-18"
+    ],
+    "google_play": [
+      "2014-08-14",
+      "2026-08-18"
+    ],
+    "reddit": [
+      "2023-01-01",
+      "2026-08-21"
+    ]
+  },
+  "myntra_flag": {
+    "myntra_app": 14025,
+    "general": 46486,
+    "myntra_mentioned": 309
+  },
+  "channel_tier": {
+    "app_store": 14025,
+    "beauty_sub": 15477,
+    "focus_sub": 22559,
+    "general_sub": 8759
+  },
+  "authors_known": 25822,
+  "rows_under_15_chars": 2575,
+  "reddit_rows_with_context": 35519,
+  "median_text_len": 73
+}

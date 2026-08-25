@@ -1,0 +1,51 @@
+item_id,strict,inclusive,basis,reason
+play-b9d466a4-ed78-493d-8db4-3abe8b8862f0,no,no,none,Complains about fake product and blocked review; not a buying hesitation.
+play-6ddb9b2c-2b6b-4b06-9f53-cda10f15b5e1,no,no,none,Refund and Myntra Cash expiry complaint; not about choosing an item.
+play-de91f3e3-4471-4c0c-b768-05617d812f81,no,no,none,Myntra cancelled the order itself; not the buyer's hesitation.
+play-46740e58-9992-4c8b-a73f-77929a62ea9a,no,no,none,Broken perfume; one-off complaint with no pattern or hedging described.
+apple-8875609802,no,no,none,Generic praise; no item mentioned.
+play-021b4e80-7420-44bf-9de4-afc6bc55a97e,no,no,none,Generic praise of app; no specific item.
+play-076f861f-3f95-4919-9c8f-ab83ac810a6c,no,no,none,Delivery/refund complaint about a decor piece; home goods not fashion.
+play-a4f77f16-fc0b-41f0-97cd-859454cdc6b8,no,no,none,Generic complaint about service and fake products; no specific item.
+play-03176a2a-c482-4a44-85e3-6ce73398a47e,no,no,none,Cancelled order due to delivery delay; logistics not pre-purchase hesitation.
+play-c37f47e6-c302-4720-83b9-da1588bd1b40,no,no,none,Generic praise of app; no item.
+play-6f5d17d1-871c-49b9-8516-a1cfebcf2b95,no,no,none,Generic praise; no item or hesitation.
+reddit-kst79ao,yes,yes,episode,Declined a gift set after price was misquoted then bought elsewhere.
+apple-11107549369,no,no,none,OTP/login issue blocking order; app problem not item hesitation.
+apple-13874779975,no,no,none,Shipping delay complaint about a top; delivery issue not hesitation.
+apple-8027196254,no,no,none,Refund not issued after a return pickup error; return process complaint.
+apple-13053933309,no,no,none,Account deactivation dispute; no item and not about a buying decision.
+reddit-mvdzs7k,no,no,none,Just sharing a product link on request; no hesitation shown.
+apple-14322954832,no,no,none,Delivery delay complaint about sandals; logistics not pre-purchase doubt.
+play-a686f0c8-d5c5-4e19-aac4-60bc2b75f3b9,no,no,none,Generic praise of app; no item.
+play-81c86e5b-bcbe-45e3-b8e9-5ca6f9df18cf,no,no,none,Generic praise; no specific item or hesitation.
+play-0be9d2f9-2d3a-4a07-b69f-07202316b4eb,no,no,none,UGC creator rewards dispute; not about buying an item.
+play-4be8eb30-a681-4c49-ab9a-9026befe03d7,no,no,none,Wrong-size shoes with return not processed; post-purchase one-off complaint.
+play-b0f9c48f-b918-480b-81ac-38cd0a73f4f8,no,no,none,Generic praise comparing app UI; no item.
+apple-1315189926,no,no,none,Delivery split across multiple days; logistics complaint not hesitation.
+play-11b90180-1533-404f-832f-1dc38a255ca2,no,no,none,Missing trousers dispute with Myntra; delivery/return complaint not hesitation.
+apple-8792381675,no,no,none,Delivery and refund complaints about shirts; service issue not hesitation.
+play-2d8f5433-f0cd-4253-a8d6-d75e128de867,no,no,none,Generic praise of quality and fit; no hesitation.
+reddit-jiiql9h,no,no,none,Sharing sale/deal info on beauty products; deal-seeking not hesitation.
+reddit-nbswucf,no,no,none,Reassures about refund trust for another buyer's order; refund issue.
+play-010bd130-135f-4895-ac97-faf9cb0bef25,no,no,none,Generic praise of app; no item.
+play-aea6720b-0583-404d-8ee4-f4b4c7ec8c73,no,no,none,Wrong item and poor quality delivered; one-off complaint no hedging.
+play-9189b63a-67f6-4b46-84bf-9acaa3f366aa,no,no,none,Positive review of a t-shirt purchase; no hesitation.
+reddit-k7c8fix,no,no,none,Discusses an eyeshadow palette's similarity to another shade; no hesitation.
+play-e82398ad-7a65-4e8e-940f-117d39a9e2e9,no,no,none,COD payment issue; app problem not item hesitation.
+play-7f1aaf01-cd4c-460a-94a5-2bcad2692371,no,no,none,Platform auto-cancelled orders; not the buyer's hesitation.
+play-e759ac52-5e02-4c1b-8841-194fcb7bd94b,no,no,none,Generic praise of delivery and service; no specific item.
+reddit-kxtzeqp,yes,yes,episode,Item on wishlist a year and currently out of stock unresolved want.
+play-3e56be12-7221-4473-9bde-c8d44ffcf1c6,no,no,none,Orders not received despite advance ordering; delivery/service complaint.
+play-ac1006fc-a930-4e6f-8e7d-93254226aa63,no,no,none,Complains about wallet balance and platform fees; not an item.
+apple-8659198813,no,no,none,Generic praise; no item mentioned.
+reddit-jaqrhh2,no,no,none,Praises print and quality of t-shirts; no hesitation shown.
+play-c8deaddb-e336-48a8-9920-8e39909efc8e,no,no,none,Warns of scam during sales; no specific item hesitation.
+play-a1262018-13ff-47d3-a262-f7ef5a06bed0,no,no,none,General complaint about rigid return policy; no specific item named.
+play-ee8f948d-e458-45d8-88fa-62ab9c01eb85,no,no,none,Generic praise; no item or hesitation.
+play-7d339efe-0947-48b2-84a3-130072653e5c,no,no,none,Generic praise with minor delivery gripe; not pre-purchase hesitation.
+reddit-l2cjywi,no,no,none,Wrong-size shoes and review removal; one-off no pre-purchase doubt shown.
+play-02cafb55-8d76-4d4b-be3d-9361adb6700c,no,no,none,Generic praise of app; no item.
+apple-13493860766,no,no,none,Order delayed for weeks; delivery complaint not hesitation.
+play-9e962cf8-dc12-4e34-b275-e0469f26fa9a,no,no,none,Generic praise; no specific item or hesitation.
+play-f21bbcd5-d326-4483-9c5a-0de06a62b36e,no,no,none,Generic praise of app and products; no hesitation.

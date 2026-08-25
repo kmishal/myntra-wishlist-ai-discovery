@@ -1,0 +1,51 @@
+item_id,strict,inclusive,basis,reason
+play-ada257a9-9d33-47bd-bf0a-ce4b5af611ba,no,no,none,delivery complaint about a good product, no buying hesitation
+play-c42a1868-24a7-49a3-ad2b-8198146ffae0,no,no,none,app order-delay and complaint-handling issue, not item hesitation
+play-046644ac-be8f-4217-b6b0-a678315190d9,no,no,none,generic praise, no specific item named
+play-8bd13362-d3b9-4cda-8e4d-f646b45cb2ef,no,no,none,generic satisfaction review, no specific item
+play-da58d731-8b09-426d-82e3-e84ffe7a3409,no,no,none,generic praise across categories, no hesitation shown
+reddit-n4ykpbz,no,no,none,beauty product dispenser/packaging complaint, not buying hesitation
+play-ce7f043c-26ac-4618-b491-703800ba83fb,no,no,none,generic praise, no item mentioned
+reddit-oj9sof5,no,no,none,post-purchase satisfaction, no doubt or hesitation shown
+apple-12166679742,no,no,none,generic one-line praise, no item
+play-a2be5e77-e51b-425a-89a7-321d47bee7fe,no,no,none,loyalty-program complaint, not about buying an item
+play-41c0c197-9efe-4e17-b6c1-b6e0c3c0054d,no,no,none,generic praise about discounts and fast delivery
+play-754fe783-feb1-426b-819a-271fecf04cf5,no,no,none,platform-cancelled or lost orders, not buyer's own hesitation
+play-2f813b08-7ec4-4bbe-a90b-85df7ddec927,no,no,none,generic scripted-sounding reply about the app, no item
+reddit-o80ju50,no,no,none,describes general browsing habit, no specific item or hesitation
+play-e8eee4ba-2485-4005-ab1f-4da1e32609e7,no,no,none,generic app praise, no hesitation
+apple-14137702134,no,no,none,long generic praise review, no item named
+reddit-kbiv45z,no,no,none,rant about Nykaa's price inflation practice, not buying hesitation
+play-84d68599-0f6e-4e3e-9fbd-1ed67ff69098,no,no,none,generic delivery-quality praise
+play-c0191d44-ae6e-4815-8a1d-e4180a8f3d42,no,no,none,generic praise, no item
+play-e4ff2717-2ac6-4ad7-88b5-d2c8286df03a,no,no,none,coupon not applying, an app bug
+play-360cb0b3-b956-4a13-8737-c75dd9d7bb70,no,no,none,Myntra cancelled the order, not the buyer's own hesitation
+play-39e0d593-2d2f-4ffe-a0b0-581174f192a1,no,no,none,generic praise, no item
+play-e8e55874-c90f-48f7-aa0c-1ff70e3dd5bd,no,no,none,false delivery marking and unresponsive support, not hesitation
+play-df9b0a1b-2703-40ad-91a7-32772848de74,no,no,none,generic praise, no item
+play-e321356b-6c80-432d-95b7-d502292f44a5,no,yes,advice,advises always checking reviews before buying, reveals doubt
+apple-14285835496,no,yes,episode,ordered unfamiliar perfume on a tip, unsure it was right choice before trying
+play-5eab3e89-c1d3-4a93-b869-bfecb670c654,no,no,none,generic praise, no item
+reddit-lg9y3nb,yes,yes,seeking,asking others to confirm which eyeshadow palette to buy
+play-762f4b7a-dead-4d53-98e6-9e7ce641a785,no,no,none,generic one-line praise, no item
+apple-11654867210,no,no,none,delivery cancellation for a gift, a logistics complaint
+play-38a151a8-e415-48ee-b4e9-188c1f93013a,no,no,none,review-reward scam complaint and slow wishlist app bug
+play-277b623c-33b2-4060-9e1a-034ca3cf63c6,no,no,none,generic quality-for-price praise
+play-77d0f923-2f4d-45ab-8c7c-642ba55efdc9,no,no,none,one-off jeans size exchange, complaint is about service delay
+reddit-mavwu42,no,yes,advice,advises checking swatches first since shade/finish can be uncertain
+play-c8faf07c-ab38-4cf0-9ac2-4d21668d4370,no,no,none,generic praise, matches picture
+apple-5405751743,no,no,none,return-pickup logistics saga, not a buying hesitation
+play-5d76dcc9-3c8d-42fc-b221-edc183475a61,no,no,none,generic praise plus packaging suggestion, no hesitation
+apple-6146749376,no,no,none,generic checkout-experience praise
+play-e076b26e-452c-4597-9dc4-75992670d9e0,no,no,none,wrong bag delivered, a logistics/fulfilment complaint
+apple-13092916739,no,no,none,generic praise, no item
+play-0397b110-9030-4646-af59-94cb97e9a079,no,yes,advice,mentions using size chart and reviews to pick the correct size
+play-1b3ee7e2-199c-44c7-a89f-a80c589238c6,no,no,none,repeated false failed-delivery-attempt marking, logistics issue
+play-ee988bee-f4ed-41fa-84b5-c69c0986adfe,no,no,none,wrong shoes delivered, refund/return process complaint
+apple-9820932191,no,no,none,delivery delay for a gift order, a logistics complaint
+play-1ab145d0-058d-41a2-9dbd-cc4488f19232,no,no,none,generic praise, no hesitation
+apple-8316508333,no,no,none,generic praise, no item-specific hesitation
+play-9d207aed-687d-47aa-b232-494cbb499924,no,no,none,praises return/exchange policy generally, no specific hesitation
+play-956e49a6-5617-43e4-9d8e-2a459dbb6132,no,no,none,generic praise, no item
+play-f78b72e4-16ed-4080-9584-b12971839cfc,no,no,none,generic praise, no item
+play-5ad1c89e-6da5-4d7b-87d4-41934dd098f9,no,no,none,delivery delay and unresponsive support, logistics complaint

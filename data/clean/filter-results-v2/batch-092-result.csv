@@ -1,0 +1,51 @@
+item_id,strict,inclusive,basis,reason
+apple-10824185395,no,no,none,Delivery marked wrongly by courier, not an item hesitation
+play-92c4470c-d3ec-46d5-8e0e-4c43fdef9a7a,no,no,none,Generic praise for app, no specific item or hesitation
+play-5b4cb2ef-fd9d-4b28-8c21-d5c5e516d167,no,no,none,Request for easier customer care access, not about an item
+play-00dba9f9-7143-46e3-9349-26d67b4b7b5e,yes,yes,pattern,Wishlists items, buys later when affordable or discounted
+play-9a06416e-0340-4198-a8ff-5af23c902ec1,no,no,none,Shoe delivery delay complaint, post-purchase logistics
+play-29995b9f-7953-41c0-aefe-b97d7d61b63a,no,no,none,Platform cancelled confirmed orders, not buyer hesitation
+play-af9c8dc1-8aa4-43c2-bacf-a148a7ae3588,no,no,none,Poor delivery info and rude customer service complaint
+apple-9450349839,no,no,none,Wrong item, poor quality; one-off complaint with no hedging
+apple-12312714440,no,no,none,Missing item from order, customer support dispute
+reddit-j6rjpfl,no,no,none,H&M partial refund dispute, post-purchase refund issue
+play-85b32f7a-6ccf-4c33-acea-2d089ecf7b4b,no,no,none,Wrong item delivered, refund refused; one-off complaint
+play-b77a1229-8ed3-48a1-ab28-f7ca7227a62c,no,no,none,System error blocked return, a service/delivery issue
+reddit-lg9ruk4,no,no,none,Complains prices rose over time, no specific item hesitation
+play-2a760cce-cd1d-474a-acf8-4b73a703763b,no,no,none,Refund delay after return, post-purchase process complaint
+play-dc192e13-6f0b-4b62-bbf4-23b0ddad88d2,no,no,none,Generic praise for delivery staff, no item named
+reddit-o2y4xzs,no,no,none,General brand quality-vs-price debate, no item decision
+play-3a0bb01b-0c36-4d2a-8b77-389223112ca5,no,no,none,Delivery partner and customer care complaint
+apple-13260037173,no,no,none,Wrong item, exchange refused, account blocked; scam complaint
+play-9dcbdcd2-fc6d-4e3c-9c0d-a8e45dea9594,no,no,none,Dress too small, refund stuck; one-off fit issue, no hedge
+play-e2db50a7-3956-4a90-98f3-11d4cb8579c8,no,no,none,Generic praise; mentions size finder positively, no hesitation
+play-a553049f-1b9a-4809-a2de-8be3299e87b3,no,no,none,Delivery marked done but not received, logistics complaint
+play-998b6d5e-98ba-4a0a-922c-520418e0331d,no,no,none,Delayed necklace delivery, refund not received; logistics
+reddit-nknws9o,no,no,none,Beauty product recommendation list, no stated interference
+play-cfe8dc2b-e622-4361-b762-805e74a231dc,no,no,none,Generic praise for app and delivery quality
+reddit-ld345fr,no,no,none,Distrust of Shein generally, no specific item named
+play-8655baed-7176-41e4-8dd6-51b20538034f,no,no,none,Generic praise for return policy
+play-f840ea51-1bb6-4ddb-ba39-bcd689e08fe3,no,no,none,Generic praise, no specific item
+play-823d076d-d85a-4d81-bdd7-acadb52aa3cc,no,no,none,Generic praise for app and products
+play-cf69d50d-94fc-4168-ac83-7897a1a3389d,no,no,none,Generic praise; already bought and happy, cost mentioned mildly
+play-817ed921-f09a-49ef-a36c-4139118f51c3,no,no,none,Order cancelled repeatedly by platform, not buyer hesitation
+play-6f75d5df-c0a1-486e-ba7e-37bece3aece6,no,no,none,Returned joggers after disliking; one-off, no hedging stated
+play-8bfea640-1c7c-4d34-b1f9-2b229e25528a,no,no,none,Generic praise, no hesitation described
+apple-13073619792,no,no,none,Wrong bracelet delivered, return rejected; one-off complaint
+reddit-koes0cg,yes,yes,advice,Advises alternative lip oils after disliking one, guides buyer's choice
+apple-14435815719,no,no,none,Generic praise, no specific item
+play-de418cce-6108-431d-9d24-aaebf0eb2133,no,no,none,Generic praise, long-time customer, no hesitation
+play-b13b6a09-d197-417f-ab75-6f125dce7401,no,no,none,Generic praise about app features and rewards program
+play-396471f6-4c50-48a9-a844-ee67d75d249f,no,no,none,Generic praise, no item
+apple-14088974389,no,no,none,Generic praise, no specific item
+play-25214583-b4b7-4c25-af5d-60a8285419f7,no,no,none,Generic praise, no item
+play-37ea9a84-4c92-424a-9d60-09dfafd3ac5a,no,no,none,Delivery failure and false status update complaint
+play-17bff6e7-c470-402b-b846-eca241d6c4de,no,no,none,Generic praise for genuine products and easy returns
+play-714d8841-2cb2-4376-b99d-795da28b3b7a,no,no,none,Missing items from order, delivery/scam complaint
+apple-10123598332,no,no,none,Late delivery and poor customer service complaint
+play-c084f39b-bd46-4844-9b1b-ec251883d1f6,no,no,none,Generic praise for unique designs, no hesitation
+reddit-mo028ob,no,no,none,General commentary on retailers sourcing from Asia, no item
+play-64864748-a40a-46d4-8e84-3358ef7f2982,no,no,none,Generic praise, no specific item
+reddit-jmi7y4n,yes,yes,advice,Advises sample testing before buying pricey item, reveals shade doubt
+play-2f85739d-2b13-4792-896f-cf4da6cb79ce,no,no,none,Generic praise, no hesitation described
+play-569e25af-8018-4f2e-aefe-1a488d2db7c9,no,no,none,Praises exchange policy after one-off size mismatch, no hedge
