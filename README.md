@@ -87,6 +87,7 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 | [`docs/implementation.md`](docs/implementation.md) | The build order — 8 phases, entry conditions, outputs, go/no-go gates |
 | [`docs/open-decisions.md`](docs/open-decisions.md) | **Every open question, gap and doubt** — what needs a yes before the engine runs |
 | [`docs/glossary.md`](docs/glossary.md) | Plain-English definitions of every technical term used |
+| [`docs/sheets-setup.md`](docs/sheets-setup.md) | How to connect the survey-responses Google Sheet — one-time, ~10 minutes, service account, with the errors and their fixes |
 | [`AGENTS.md`](AGENTS.md) | **Codex starts here.** Working rules, project context and method safeguards |
 | [`CLAUDE.md`](CLAUDE.md) | **Claude Code starts here.** Parallel working rules for the same project |
 | [`research/probe-notes.md`](research/probe-notes.md) | Phase 0 — what 60 hand-read items actually said, and what it changed |

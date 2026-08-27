@@ -18,3 +18,9 @@ venv/
 # Data — large or raw files stay off GitHub unless deliberately added
 data/raw/
 *.csv.gz
+
+# Google credentials — never commit these
+*service-account*.json
+*-key.json
+key.json
+client_secret_*.json
