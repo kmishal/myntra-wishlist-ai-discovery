@@ -8,11 +8,15 @@ blob is left byte-for-byte alone, so the diff shows only what actually changed.
 
     python3 scripts/sync_publish.py          # report drift, change nothing
     python3 scripts/sync_publish.py --write  # copy the files in
+
+--page picks which published page to check. It defaults to the current page, v2.
+The v1 page (docs/publish/saved-not-bought.html) is kept frozen as the reference version
+and deliberately holds the older text — never run --write against it.
 """
 import io, json, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGE = ROOT / "docs/publish/saved-not-bought.html"
+DEFAULT_PAGE = "docs/publish/saved-not-bought-v2.html"
 
 
 def body_span(s, path):
@@ -32,7 +36,8 @@ def body_span(s, path):
         j += 1
 
 
-def main(write):
+def main(write, page):
+    PAGE = ROOT / page
     s = io.open(PAGE, encoding="utf-8").read()
     blob = s[s.find("<script>window.__D__=") :]
     files = [m["file"] for m in json.loads(blob[len("<script>window.__D__=") : blob.find("</script>")].rstrip().rstrip(";"))["methods"]]
@@ -66,4 +71,8 @@ def main(write):
 
 
 if __name__ == "__main__":
-    sys.exit(main("--write" in sys.argv))
+    argv = sys.argv[1:]
+    page = DEFAULT_PAGE
+    if "--page" in argv:
+        page = argv[argv.index("--page") + 1]
+    sys.exit(main("--write" in argv, page))
