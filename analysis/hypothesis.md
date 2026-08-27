@@ -15,9 +15,9 @@ evidence tier (interviews) is empty by design at this stage and gets filled in P
 
 | | Track A — our counts | Track B — cited research |
 |---|---|---|
-| **Base** | 44,273 corpus items → 5,754 screened → 435 mentions from 237 people | 13 qualifying sources across Q1, Q4, Q5, Q8 |
+| **Base** | 58,453 corpus items → 5,854 screened, 5,754 judged → 435 mentions from 237 people | 13 qualifying sources across Q1, Q4, Q5, Q8 |
 | **Headline denominator** | **191 fashion mentions** (beauty 205, unclear 39 reported separately) | Each source keeps its own sample size |
-| **Sources** | Reddit 69.9%, Google Play 20.3%, Apple App Store 9.8% of corpus | UX research bodies, academic papers, named industry surveys |
+| **Sources** | Reddit 76.9%, Google Play 15.6%, Apple App Store 7.5% of corpus | UX research bodies, academic papers, named industry surveys |
 | **Quality measured** | Self-consistency 87% (26/30). Inter-model agreement 94% — *not* accuracy, no human labelled the set | Qualification bar: stated method + stated sample size |
 
 **The hard rule, unbroken:** no Track B number appears in any Track A count. Their
@@ -53,7 +53,7 @@ Strength ratings are mine, and they are deliberately unflattering.
 *What uncertainties remain after a user has identified a product they like?*
 
 The top four fashion blockers, each as a share of **191 fashion mentions, from a corpus of
-44,273 items**:
+58,453 items**:
 
 | Driver | Share | Mentions | Bounds |
 |---|---|---|---|
@@ -140,6 +140,166 @@ sale (Mastercard/Harris Poll 2025).
 
 **No India-specific source exists on any of this.** That gap is stated, not filled.
 
+---
+
+## Q1 — why people save things in the first place
+
+*Why do users add fashion products to their wishlist?*
+
+**Track A is silent on this, and that silence is structural.** People post about what went
+wrong. Nobody narrates the moment they saved something. Wishlist is named in 47 of 12,215
+probe items (0.38%), and of the 435 coded mentions only 5 fashion mentions come from an item
+that mentions a wishlist at all. There is no honest Track A answer here.
+
+**Track B, two qualifying sources, neither Indian:**
+
+| Finding | Sample | Source |
+|---|---|---|
+| Top stated reason is "consider it for a future purchase" (39%), then "track it for a price drop" (22%) | 2,549 UK respondents, Nov 2023 | GWI *Zeitgeist*, via We Are ROAST |
+| Shoppers avoid the wishlist and use the cart instead — a wishlist implies *"I definitely want this"*, a cart only *"I might"* | Usability testing across 49 e-commerce sites, participant count not stated, 2018 | Nielsen Norman Group |
+
+Read together: the dedicated wishlist is used by the people who have already committed
+emotionally, which would make a wishlist add a *stronger* signal than a cart add — not a
+weaker one. That is a testable claim, and nothing in this project tests it.
+
+**What this does not support.** Any statement about why *Indian* shoppers save. The one
+directly on-topic study found — a grounded-theory piece on wish-list motivations where an
+emergent "psychological safety" factor (return policy, delivery reliability) outscored
+utilitarian, hedonic and social value — could not be cited: authors, journal, year and
+country were all unobtainable behind two blocked repositories. It is logged as a lead in
+`research/track-b-findings.md`, not counted as a finding.
+
+---
+
+## Q4 — what causes postponement
+
+*What causes users to postpone a purchase?*
+
+**Track A's contribution is a negative result, and it is the sharpest thing in this file.**
+Waiting for a sale is **5 of 191 fashion mentions (2.6%)**. The whole price cluster — waiting
+for a sale, can't afford it now, value doubt — is 8.9%. Postponement in our data is not a
+pricing behaviour.
+
+`Desire faded / wrong moment` — the one driver that is postponement by definition — is
+**2 of 191 fashion mentions (1.0%)**, and it is the only out-of-bounds driver in the
+codebook.
+
+**Track B, five sources, none Indian:**
+
+| Finding | Sample | Source |
+|---|---|---|
+| The most-reported cart-abandonment reason is an open-ended *"just browsing / not ready"* — 42% | US survey, part of a programme of nine studies, 11,777 participants | Baymard, 2026 |
+| More than two recommended options sharply cut purchase odds — 64% of the drop came from people not clicking into *any* option | Field experiment, 1.6m consumers, 2020 | Long et al., *M&SOM* 2024 |
+| More options does **not** reliably cause choice overload; average effect near zero | Meta-analysis, 63 conditions, N=5,036 | Scheibehenne et al., *JCR* 2010 |
+| Switching costs and attractive alternatives both raised postponement odds | 352 respondents, hotel booking | Xue & Jo, 2023 |
+| Being told a decision *can* be deferred changes the decision itself — more so when information feels incomplete | 175 valid responses, lab, China | Wei et al., *Frontiers* 2021 |
+
+The two that matter most contradict each other on mechanism — Baymard's 42% says deferral is
+a soft catch-all that cannot be broken down, while Long et al. says deferral is produced by
+option volume causing people not to engage at all. Neither is fashion, neither is India.
+
+**What this does not support.** Any claim that our 2.6% price figure and Baymard's 42% are
+measuring the same population, or that they can be added, averaged or compared. They cannot.
+
+---
+
+## Q5 — how people compare shortlisted products
+
+*How do users compare multiple shortlisted products?*
+
+**Track A cannot see comparison at all.** The unit of analysis is a mention describing a
+blocker on one item. Nothing in the pipeline records a person holding two items side by side,
+and no driver in the frozen codebook is about comparison. One workaround theme touches it —
+price-checking a competitor before committing (theme 8) — but that is comparing *retailers*,
+not comparing shortlisted products.
+
+**Track B, four sources, none Indian, none fashion, none about shortlist mechanics:**
+
+| Finding | Sample | Source |
+|---|---|---|
+| Where a comparison tool exists most people use it — 67% of participants on spec-driven sites; 17% of top sites offer none | Baymard usability programme, exact n for the 67% not stated, 2022 | Baymard |
+| More options makes people stop comparing rather than compare harder | Field experiment, 1.6m consumers | Long et al., 2024 |
+| Choice overload is not a reliable general effect | Meta-analysis, N=5,036 | Scheibehenne et al., 2010 |
+| A comparison tool cut the number of comparisons and the time taken — but left shoppers *less* confident in the final choice | 124 US undergraduates, television purchase, 2001 | Vijayasarathy & Jones |
+
+**What this does not support.** Anything about how a Myntra shopper works through a saved
+list. "Spec-driven" in Baymard's sense means quantifiable specs — electronics, appliances.
+Fashion has no exact equivalent, though size, fit, fabric and material may function similarly.
+That is a guess, and it is labelled as one. The most fashion-relevant lead found —
+Röding & Schramm-Klein on apparel size-selection decision aids, two experiments at N=138 and
+N=131 — is paywalled and uncited.
+
+---
+
+## Q9 — how behaviours differ across segments
+
+*How do these behaviours differ across user segments?*
+
+**This is the weakest answer in the project, and the number that says so is 50.8%.**
+
+Segment distribution across the 191 fashion mentions:
+
+| Segment | Fashion mentions | Share |
+|---|---|---|
+| **unclear — no readable behaviour** | **97** | **50.8%** |
+| Burned buyer | 65 | 34.0% |
+| Researcher | 14 | 7.3% |
+| Price-watcher | 9 | 4.7% |
+| Offline-verifier | 5 | 2.6% |
+| Cooling browser | 1 | 0.5% |
+
+Half the mentions carry no segment, and the two models agreed on segment only **60%** of the
+time — against 94% on driver. Only one segment has usable volume, and it is the one most
+likely to be over-represented by the instrument: public conversation is where people go to
+describe a bad experience, which is the definition of a burned buyer.
+
+**The one cell that is genuinely readable.** Within those 65 Burned-buyer fashion mentions the
+drivers are fulfilment track record (21), return safety net (14), quality doubt (11),
+authenticity doubt (8), size & fit (4) — a person whose caution is governed by a specific
+past failure worries about *delivery and redress*, not about fit. That is a coherent
+behavioural picture and it is the only one the data draws.
+
+**What this does not support.** Any segment × driver comparison. Ranking segments against
+each other. Any statement about the four segments below 8%, all of which sit in single or low
+double digits before fashion filtering. The full cross-tab in `analysis/segment-driver.csv`
+carries a `reportable` column for exactly this reason, and it marks most cells "too small".
+
+---
+
+## Q10 — the unmet need
+
+*What unmet needs emerge consistently across user conversations?*
+
+One need, and it is visible in the *behaviour* rather than in anything anyone asks for:
+
+> **Shoppers are assembling their own evidence, by hand, because the platform's evidence does
+> not settle the decision — and the platform already holds the data to do it for them.**
+
+**47 of 191 fashion mentions (24.6%) describe a workaround.** Eight distinct patterns, read
+out of all 47 rather than keyword-matched — keywords caught barely a third of them.
+**Five of the eight are the same underlying behaviour:**
+
+| Workaround theme | What the shopper is substituting for |
+|---|---|
+| 1 — Build a private per-brand sizing map by trial and error | A size chart that works across brands |
+| 2 — Trust customer photos over product photos | Product imagery treated as marketing, not evidence |
+| 3 — Check the return policy *before* buying | A guarantee that being wrong is survivable |
+| 4 — Order-and-return as a fitting room | A fitting room |
+| 7 — Treat established brands as a quality proxy | A quality signal on the listing itself |
+
+The remaining three — go to a store then buy online (5), accept a substitute when the item is
+gone (6), price-check a competitor (8) — are the same shortfall resolved off-platform.
+
+Theme 1 is the expensive one: people are maintaining a per-brand sizing map in their heads,
+and every new brand resets it to zero. Theme 3 is the strategically interesting one, because
+it inverts what returns are for — one shopper describes *cancelling an order already placed*
+purely out of doubt about getting their money back.
+
+**What this does not support.** A feature specification. This says what the gap is, not what
+closes it, and the ranked table cannot say which of the four top blockers closing it would
+help most — they are inseparable at n=191. It also cannot rule out that the need is an
+artefact of who posts: someone who found the listing sufficient had no reason to write
+anything down.
 ---
 
 ## Four rival explanations

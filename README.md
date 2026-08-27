@@ -114,7 +114,8 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 | [`analysis/workaround-themes.md`](analysis/workaround-themes.md) | Phase 5 — the eight things shoppers already do instead |
 | [`analysis/hypothesis.md`](analysis/hypothesis.md) | **Phase 6 — all ten spec questions answered, and four rival explanations** |
 | [`analysis/handoff-to-part-3.md`](analysis/handoff-to-part-3.md) | Phase 6 — what the interviews must try to disprove |
-| [`docs/publish/saved-not-bought.html`](docs/publish/saved-not-bought.html) | **Phase 7 — the published results page.** Republish this path to update the live link |
+| [`docs/publish/saved-not-bought-v2.html`](docs/publish/saved-not-bought-v2.html) | **Phase 7 — the current published results page.** Adds the ten-questions section. Republish this path to update the live link |
+| [`docs/publish/saved-not-bought.html`](docs/publish/saved-not-bought.html) | Phase 7 — **v1, frozen as the reference version.** Never republish or re-sync this one; it deliberately holds the older text |
 | `prototype/` | The clickable prototype — **not yet created** (Part 5) |
 
 ---
@@ -144,7 +145,11 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 | B — Desk research | Done. **13 qualifying findings** across Q8 (intent vs. bookmarking), Q1 (why people save), Q5 (comparison) and Q4 (postponement). Every one non-Indian — **no India-specific source exists on any of the four** |
 | 6 — Hypothesis & handoff | Done. All ten spec questions answered with a strength rating each. **Four rival explanations, not one** — the top four fashion blockers are inseparable at n=191, so the engine states the rivals and lets interviews adjudicate |
 | 3 (Part) — Interviews | **Run as a self-completed form, not interviews** — a time constraint, and a declared downgrade. 18 questions, distributed by WhatsApp and personal sharing. One free-text question carries all the unprompted evidence; the driver checklist comes after it and is coded separately. Target N=30, self-selected, never reported as a percentage of users |
-| 7 — Publish | Done. **[Saved, Not Bought](https://claude.ai/code/artifact/6562a304-830b-483d-8051-67721319eda6)** — Package 2 (Auditable): pipeline, findings, audit trail over all 435 mentions, blind-label game, every method file in full. Still private; needs sharing + a logged-out check |
+| 7 — Publish | Done. **[Saved, Not Bought — v2](https://claude.ai/code/artifact/98b675c1-9efd-4d50-96ff-fdefcbc899ad)** — Package 2 (Auditable): pipeline, findings, audit trail over all 435 mentions, blind-label game, every method file in full, plus **the ten questions answered with a strength rating each**. [v1](https://claude.ai/code/artifact/6562a304-830b-483d-8051-67721319eda6) is kept live, unchanged, as the reference version. Both still private; need sharing + a logged-out check |
+
+**All ten spec questions are now answered on the page, not just in the repo.** A check of `analysis/hypothesis.md` against `docs/discovery-engine-spec.md` §2 found all ten answered — but five of them (Q1 why people save, Q4 postponement, Q5 comparison, Q9 segments, Q10 unmet needs) had only a one-line summary with no working shown, and the page never mentioned the ten questions at all. All five now have their own section, and v2 of the page carries a ten-questions table with each answer's strength rating and a pointer to where its evidence lives.
+
+**One stale number was found and corrected.** `analysis/hypothesis.md` was quoting the pre-re-collection corpus figure — 44,273 items, and the old source mix — where the current denominator is 58,453. **No finding changes:** the 435 / 191 counts and every driver percentage were computed after the re-collection and are unaffected. v1 of the published page still carries the old text on purpose, as the frozen reference version.
 
 **The topic screen shifts the source mix, and this has to be declared.** It is far harsher on Reddit than on app-store reviews — the corpus is 76.9% Reddit, the screened set only 21.2% (1,239 of 5,854). App-store reviews skew towards app complaints and post-purchase anger; Reddit is where pre-purchase hesitation actually gets discussed, and the screen keeps proportionally less of it. Read every Phase 2 percentage with that in mind.
 
