@@ -10,10 +10,26 @@ Status key: `OPEN` · `LOCKED` · `PARKED` (deliberately deferred)
 
 ---
 
+## Block E — Locked 31 August 2026, when the project moved past the engine
+
+These five were decided together when the work was reframed as a research programme with the engine as one instrument inside it. The execution order they feed is [`ROADMAP.md`](../ROADMAP.md).
+
+| # | Decision | LOCKED |
+|---|---|---|
+| **E1** | **No live interviews.** The 14 usable survey responses in `research/survey/responses.csv` are the primary-research source of truth. Supersedes A2. The downgrade from the brief's "5–6 interviews" is declared as a stated limitation, never disguised — `research/survey/form-spec.md` §1 already sets out which hypotheses a form can and cannot reach | 31 Aug 2026 |
+| **E2** | **A price-drop alert counts as a nudge, not a monetary incentive** — allowed in solution space. It changes *when* the user is told something, not *what they pay*. Related to C7. The final wording in the deck should make that distinction explicitly, since a reader may not grant it | 31 Aug 2026 |
+| **E3** | **MVP shape decided at ROADMAP Stage 7**, once the problem is chosen — not before. Unparks D2 to a scheduled step rather than an open question | 31 Aug 2026 |
+| **E4** | **Deck tool is the assistant's call.** Closes D3. Constraints unchanged: ≤10 slides, font 14, no name, message-style titles, colour-blind-safe, every link openable logged out | 31 Aug 2026 |
+| **E5** | **C3 unparked.** The metric decomposition is now ROADMAP Stage 1 and blocks the problem choice, because without it no driver can be tied to the product outcome it blocks | 31 Aug 2026 |
+
+**One consequence worth carrying:** the business metric is **user-level** — *"% of users who purchase at least one item from their wishlist within 30 days"* — not per-item conversion. A fix that nudges every saved item is worth less than one that gets each user over the line on their single most-likely item inside the window. That distinction decides which problem is worth solving.
+
+---
+
 ## Block A — Blocks everything
 
 ### A0. What is actually in scope right now?
-**Status:** LOCKED — 18 Aug 2026
+**Status:** LOCKED — 18 Aug 2026. **Superseded by Block E, 31 Aug 2026.**
 **Decision:** **The discovery engine, and nothing else.** Part 1 only. The metric decomposition, interviews, problem definition, MVP, success metrics, risks and the deck are all deferred — likely to a later pass over this same repo.
 **What this means in practice:**
 - The engine is built to be *complete on its own terms* — spec §4's definition of done still applies in full, including the public link and the falsifiable hypothesis handoff.
@@ -33,7 +49,7 @@ Status key: `OPEN` · `LOCKED` · `PARKED` (deliberately deferred)
 ---
 
 ### A2. Can we actually get 5–6 interviewees?
-**Status:** LOCKED — 18 Aug 2026
+**Status:** LOCKED — 18 Aug 2026. **Superseded by Block E, 31 Aug 2026.**
 **Why it matters:** Part 3 requires 5–6 real interviews with real people in one segment. This is the only part of the project that depends on other humans' calendars, so it has the longest lead time — and the plan currently sequences it *after* the engine finishes. If recruiting takes two weeks, it has to start now, in parallel.
 **Options:**
 - **(a)** Start recruiting now against a provisional segment, confirm the segment later. Cost: you may recruit slightly the wrong people.
@@ -264,7 +280,7 @@ Same metric, two different failure modes, both counted. Price is a **timing** pr
 ---
 
 ### C3. Part 2's metric decomposition needs to exist first
-**Status:** PARKED — 18 Aug 2026
+**Status:** PARKED — 18 Aug 2026. **Unparked by E5, 31 Aug 2026 — now ROADMAP Stage 1.**
 **Why it matters:** The brief says to use the decomposition *alongside* engine output. If the drivers freeze before the decomposition exists, no driver can be tagged to the product outcome it blocks — and that tag is what makes C2 work at all.
 **Also worth noting:** the metric is **user-level** — *"% of users who purchase at least one item from their wishlist within 30 days of adding it."* Not per-item conversion. So the decomposition is about moving *users* over a threshold within a *window*, which is a different tree than "raise the conversion rate on saved items".
 **My recommendation:** I draft the decomposition next, before Phase 0 if possible. It needs no data and it sharpens what the probe looks for.
@@ -364,7 +380,7 @@ We don't have that problem. Package 3 classifies **one pasted comment** against 
 ---
 
 ### D2. What form does the MVP take, and where does it get deployed?
-**Status:** PARKED — 18 Aug 2026, under A0
+**Status:** PARKED — 18 Aug 2026, under A0. **Scheduled by E3, 31 Aug 2026 — decided at ROADMAP Stage 7.**
 **Why it matters:** Part 5 requires a *functional, production-deployed* MVP — a second build roughly the size of the engine, currently with zero planning against it. It also feeds backwards: if the MVP is going to be, say, a fit-confidence assistant, the engine should be extracting the raw material for it while it runs, not after.
 **I need:** your instinct on form — a clickable Myntra feature mockup, an AI agent, or a standalone tool? And note the no-monetary-incentives rule applies here too, not just to the analysis.
 **Decision — PARKED.** Out of scope for this pass; see A0. Revisit when Part 5 starts.
@@ -373,6 +389,8 @@ One thing worth carrying forward when it does: the engine should be *asked* for 
 ---
 
 ### D3. Deck tool, and the "how the engine works" slide
+
+**Superseded by E3/E4 — see Block E, 31 Aug 2026.**
 **Status:** OPEN
 **Why it matters:** Font 14, max 10 slides, message-style titles, colour-blind-safe. Font 14 across ten slides is tight — it forces roughly one idea per slide. Also, Deliverable 1 requires one slide explaining how the engine works, and no diagram for it exists yet.
 **I need:** Google Slides, PowerPoint, or Figma? (Google Slides is easiest for the "reader must have access" rule on linked artefacts.)

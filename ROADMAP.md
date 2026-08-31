@@ -1,0 +1,228 @@
+# ROADMAP — every step from here to submission
+
+**This is the execution order.** Work the next unticked step. Tick it when its *Done when* check passes. If you are a new session, read this file and `docs/research-programme.md` and nothing else is needed to start.
+
+**Submission deadline: 4 September 2026** (`docs/open-decisions.md` A1).
+
+---
+
+## The three rules every step inherits
+
+Written once here so no step has to restate them.
+
+1. **The business metric is user-level, not item-level.** The brief's goal is *"% of **users** who purchase at least one item from their wishlist within 30 days of adding it."* A change that nudges conversion slightly on every saved item is worth less than one that gets each user over the line on their single most-likely item inside the window. This decides which problem is worth solving, so it is not a footnote.
+
+2. **Three evidence tiers, never mixed.** Quantified (ours — always with a denominator), cited (published research — always with *their* n), qualitative (the survey — always as "N of 14"). No table holds two tiers. No sentence blends two.
+
+3. **Never move or rename anything under `analysis/`, `data/` or `docs/publish/`.** The live published page embeds 10 method files verbatim and cites ~37 by exact path; `scripts/sync_publish.py` verifies them. Run that script before any republish.
+
+---
+
+## Where the project stands
+
+| | State |
+|---|---|
+| **Part 1** — AI discovery engine | **Done.** 58,453-item corpus → 435 mentions from 237 people → **191 fashion mentions**. Ranked driver table, ten spec questions answered, four rival explanations, eight workarounds |
+| **Desk research** | **Done.** 13 qualifying findings, all non-Indian |
+| **Part 3** — Primary research | **Fielded, uncoded.** 14 usable responses in `research/survey/responses.csv` |
+| **Part 2** — Metric decomposition | **Not started.** Was parked at `open-decisions.md` C3 |
+| **Parts 4–7 and the deck** | **Not started** |
+
+**The finding the whole roadmap has to resolve:** the top four fashion blockers — return safety net unreliable (14.7%), quality & durability doubt (14.7%), size & fit uncertainty (14.1%), fulfilment track record (12.6%) — are **statistically inseparable at n=191**, and severity was dropped, so nothing in the engine breaks the tie. Choosing one is a judgement call the rest of this roadmap has to make defensible. Price is 3.1% of fashion mentions; the expected story was price, and it is not price.
+
+**Locked decisions — do not reopen:**
+
+| Decision | Date |
+|---|---|
+| No live interviews. The 14 survey responses are the primary-research source of truth | 31 Aug 2026 |
+| A price-drop alert counts as a nudge, not a monetary incentive — allowed in solution space | 31 Aug 2026 |
+| MVP shape decided at Stage 7, not before | 31 Aug 2026 |
+| Deck tool is the assistant's call | 31 Aug 2026 |
+
+---
+
+## Stage 0 — Set up the programme *(this pass)*
+
+- [x] **0.1 — Create `synthesis/` and `research/survey/`**
+  - *Why:* the programme-level thinking had nowhere to live except inside one instrument's workings.
+  - *Output:* both folders.
+  - *Done when:* both exist and `analysis/`, `data/`, `docs/publish/` are untouched.
+
+- [x] **0.2 — Group the survey as one instrument**
+  - *Output:* `research/survey/form-spec.md` (moved), `research/survey/responses.csv` (copied; the original stays at `data/survey-responses.csv`).
+  - *Done when:* `python3 scripts/sync_publish.py` still reports no drift.
+
+- [x] **0.3 — Write `docs/research-programme.md`**
+  - *Why:* the reframe only holds if it is written down — the engine is one instrument, not the project.
+  - *Output:* `docs/research-programme.md`.
+  - *Done when:* it names all four instruments, what each alone can do, and where each is blind.
+
+- [x] **0.4 — Update the entry points**
+  - *Inputs:* `README.md`, `docs/context.md`, `CLAUDE.md`, `AGENTS.md`, `docs/open-decisions.md`.
+  - *Done when:* README points here; `CLAUDE.md` and `AGENTS.md` carry the same rules; the four locked decisions are recorded in `open-decisions.md`.
+
+---
+
+## Stage 1 — Build the analytical frame *(Part 2)*
+
+- [ ] **1.1 — Decompose the business metric**
+  - *Why:* without it, no driver can be tied to the product outcome it blocks, and "14.7% of mentions" never becomes "this is where the leverage is." It is also deck slide 1.
+  - *Inputs:* `docs/assignment_brief.md` §1, `analysis/hypothesis.md`.
+  - *Output:* `synthesis/metric-decomposition.md`.
+  - *Done when:* the tree runs from *"% of users who buy ≥1 saved item in 30 days"* down to named user behaviours, every branch is user-level not item-level, and each branch says what would have to change for it to move.
+
+- [ ] **1.2 — Tag every ranked driver to the branch it blocks**
+  - *Why:* this is the join between the engine's counts and the funnel. It tells us how much traffic each blocker actually touches.
+  - *Inputs:* `analysis/ranked-table.csv`, step 1.1's output.
+  - *Output:* a table inside `synthesis/metric-decomposition.md`.
+  - *Done when:* all 14 drivers are tagged, and any driver that fits no branch is named as such rather than forced into one.
+
+---
+
+## Stage 2 — Write the selection rule *(before the survey is read)*
+
+- [ ] **2.1 — Write the rule for choosing one problem**
+  - *Why:* the programme's credibility rests on saying in advance what would count as disconfirmation. Reading 14 responses and *then* setting the criteria is post-hoc, and a sharp reader sees it.
+  - *Inputs:* step 1.1's output, `docs/context.md` §3.
+  - *Output:* the rule section of `synthesis/problem-selection.md`.
+  - *Done when:* the criteria and their priority order are written, and the file is committed **before** Stage 3 starts. Proposed criteria: triangulation strength across instruments · leverage on the user-level 30-day metric · actionability by a product change · solution-space crowding · segment reachability.
+
+---
+
+## Stage 3 — Code the primary research *(Part 3)*
+
+- [ ] **3.1 — Code the 14 responses**
+  - *Why:* it is the only instrument that asked real people directly, and it has never been read.
+  - *Inputs:* `research/survey/responses.csv`, `research/survey/form-spec.md` (the coding rules are already fixed there).
+  - *Output:* `research/survey/findings.md`.
+  - *Done when:* the free-text answer (Q5, *"why didn't you buy it?"* — the only unprompted evidence) is coded **separately** from the driver checklist (Q10/Q11, which showed people our own answers); every figure reads "N of 14"; no percentage appears anywhere.
+
+- [ ] **3.2 — Verdict on the four rival explanations**
+  - *Why:* the engine deliberately refused to choose between them. This is the only instrument that can move them.
+  - *Inputs:* step 3.1's output, `analysis/hypothesis.md` §Four rival explanations, `research/survey/form-spec.md` §1.
+  - *Output:* a section in `research/survey/findings.md`.
+  - *Done when:* each of H1 (returns underwrite everything), H2 (the blockers are independent), H3 (it is an information problem) and H4 (it is platform trust, not product doubt) is marked supported / contradicted / **not reachable by this method** — form-spec.md §1 already concedes H1 and H3 are weakly testable and H4 barely at all, so expect a partial verdict and say so.
+
+- [ ] **3.3 — The instrument-failure check**
+  - *Why:* Track A found **1** mention of occasion and **0** of social validation across 191 fashion mentions — two factors the brief asks about by name. If humans raise them unprompted, our instrument was wrong, and that is a finding rather than an embarrassment.
+  - *Inputs:* the free-text columns of `research/survey/responses.csv`.
+  - *Output:* a section in `research/survey/findings.md`.
+  - *Done when:* both factors are checked against the free text and the result is stated either way.
+
+---
+
+## Stage 4 — Converge on one problem
+
+- [ ] **4.1 — Triangulate and choose**
+  - *Why:* four instruments do not vote — they corroborate, contradict or stay silent, and each means something different. This is where the four-way tie gets broken.
+  - *Inputs:* `analysis/ranked-table.csv`, `research/track-b-findings.md`, `research/survey/findings.md`, `synthesis/metric-decomposition.md`, the rule from step 2.1.
+  - *Output:* `synthesis/problem-selection.md`.
+  - *Done when:* every candidate is scored against the rule, one is chosen, and **each runner-up has a written reason it lost**. A reader asking *"why not size & fit?"* finds an answer, not a shrug.
+  - *Reading the patterns:* engine-large **and** survey-corroborated **and** on a high-traffic branch → strong candidate. Engine-large, survey-silent → possibly a complaint artefact, discount it. Engine-silent, survey-vocal → our instrument failed. Everything agrees but it is not fixable by a product change → name it and set it aside with a reason (fulfilment reliability is the likely case).
+
+---
+
+## Stage 5 — Define the problem *(Part 4)*
+
+- [ ] **5.1 — Write the problem definition**
+  - *Inputs:* `synthesis/problem-selection.md`, `analysis/workaround-themes.md` (the eight workarounds are already evidenced with quotes — the brief asks for them by name).
+  - *Output:* `synthesis/problem-definition.md`.
+  - *Done when:* all six required elements are present and each is evidenced rather than asserted — target user segment · the product outcome to influence · the root cause · existing user workarounds · why solving it creates user value · why it makes business sense.
+
+- [ ] **5.2 — Settle the segment question honestly**
+  - *Why:* the brief demands a named segment, and the segment field is the weakest thing the engine produced — 50.8% of fashion mentions carry no segment, and two models agreed on it only 60% of the time.
+  - *Output:* a section in `synthesis/problem-definition.md`.
+  - *Done when:* either a segment is named with what supports it, or it is stated plainly that this is a behaviour rather than a demographic, with the reason. Not left vague.
+
+- [ ] **5.3 — Write the evolution-of-thinking chain**
+  - *Why:* the brief asks for it explicitly: Business Metric → Product Outcomes → AI Discovery → Primary Research → Problem Definition.
+  - *Done when:* all five stages appear in order, each pointing at the file that produced it. It should fall out of Stages 1–5 rather than being reconstructed.
+
+---
+
+## Stage 6 — Solution space *(Part 5 rationale)*
+
+- [ ] **6.1 — Generate 3–4 genuinely different options**
+  - *Why:* the eight workaround themes are the cheapest source — each is a job the user is already doing by hand, which is close to a free specification.
+  - *Inputs:* `synthesis/problem-definition.md`, `analysis/workaround-themes.md`.
+  - *Output:* `synthesis/solution-options.md`.
+  - *Done when:* the options differ in mechanism, not just in wording, and none relies on a discount, coupon or cashback.
+
+- [ ] **6.2 — Pick one, with the rationale shown**
+  - *Done when:* the chosen option is scored against the same criteria as the rejected ones, and each rejection has a stated reason. Options rejected *on the constraint* are worth showing rather than hiding.
+
+---
+
+## Stage 7 — Build and deploy the MVP *(Part 5)*
+
+- [ ] **7.1 — Decide the MVP's shape**
+  - *Inputs:* `synthesis/solution-options.md`. The brief accepts a platform feature, an AI workflow, an agent, or a standalone experience.
+  - *Done when:* the shape is recorded in `docs/open-decisions.md` D2, scoped to what is genuinely buildable in the time left.
+
+- [ ] **7.2 — Build it**
+  - *Output:* under `prototype/`.
+  - *Done when:* it does the thing end to end for at least one real path — the bar is *interactable*, not impressive.
+
+- [ ] **7.3 — Deploy it and verify logged out**
+  - *Why:* the brief requires production deployment and public access. A private link fails the deliverable however good the build is.
+  - *Done when:* the URL is opened in a private browser window with no account and works. **This is a human check — it cannot be done from the terminal.**
+
+---
+
+## Stage 8 — Define success *(Part 6)*
+
+- [ ] **8.1 — Write the metrics**
+  - *Why:* the brief says the **definitions and rationale matter more than the list**.
+  - *Output:* `synthesis/success-metrics.md`.
+  - *Done when:* it starts at the business metric and works down through leading indicators to guardrails, and every single metric carries both a definition and a reason it was chosen.
+
+---
+
+## Stage 9 — Risks and mitigation *(Part 7)*
+
+- [ ] **9.1 — Write risks specific to this solution**
+  - *Output:* `synthesis/risks.md`.
+  - *Done when:* each risk is paired with a mitigation, and the honest methodological ones are included — 14 self-selected respondents from a personal network, no interviews, a segment field the engine itself rates as its weakest output, and a corpus where the topic screen kept proportionally less Reddit than app-store text.
+
+---
+
+## Stage 10 — The deck *(Deliverable 2)*
+
+- [ ] **10.1 — Draw the "how the engine works" diagram**
+  - *Why:* Deliverable 1 requires one slide explaining the engine, and no diagram exists. **Unblocked — can be done any time.**
+
+- [ ] **10.2 — Build the 10 slides**
+  - *Inputs:* every `synthesis/` file plus `analysis/ranked-table.csv` and `research/survey/findings.md`.
+  - *Proposed allocation:* 1 metric decomposition · 2 how the engine works · 3 what it found (and that it is not price) · 4 primary research and what it changed · 5 the problem defined · 6 why this problem and not the others · 7 the solution and why this shape · 8 the MVP · 9 success metrics · 10 risks and mitigations. The evolution-of-thinking chain runs across slides 1→5 rather than taking one of its own.
+  - *Done when:* ≤10 slides · font 14 · no name anywhere · every title states the slide's key message, not its section name · palette checked for colour-blind readers.
+
+---
+
+## Stage 11 — Compliance and links
+
+- [ ] **11.1 — Share the published results page and verify it logged out**
+  - *Why:* the page is **still private**, and the brief requires a link that works for a reader who is not logged in. **Unblocked — do this early, not at the deadline.**
+  - *Done when:* opened in a private browser window with no account and it loads. Human check.
+
+- [ ] **11.2 — Walk the brief's own compliance checklist**
+  - *Inputs:* `docs/assignment_brief.md` §5.
+  - *Done when:* every box ticks, or has a written reason it does not.
+
+- [ ] **11.3 — Check the banned phrasings**
+  - *Inputs:* `analysis/hypothesis.md` §"What must not be said".
+  - *Done when:* the deck and every new file are clear of: *"X% of users"* · any accuracy claim (no human labelled the validation set) · any severity or damage claim (severity was dropped) · any ranking inside the top four fashion blockers (inseparable at n=191) · any Track B number blended into a Track A count · any percentage at all computed on the 14 survey responses.
+
+- [ ] **11.4 — Final housekeeping**
+  - *Done when:* `README.md` status is true, `docs/open-decisions.md` has no stale OPEN entries, and `python3 scripts/sync_publish.py` reports no drift.
+
+---
+
+## Known debts
+
+Small, deliberate, recorded so they are not mistaken for oversights.
+
+| Debt | Why it stands | When to fix |
+|---|---|---|
+| `analysis/handoff-to-part-3.md` names `research/form-spec.md`, which has moved to `research/survey/form-spec.md` | That file is embedded verbatim in the live published page; editing it makes `sync_publish.py` report drift and forces a republish of Deliverable 1 | Next time the page is republished for another reason |
+| `analysis/` is engine-only but is not named as such on disk | Renaming would break ~37 path citations in the live page and ~15 script paths, days before the deadline | After submission, if at all |
+| `research/interview-guide.md` describes interviews that will not happen | It documents what the survey replaced, which is worth keeping | Never — keep as provenance |

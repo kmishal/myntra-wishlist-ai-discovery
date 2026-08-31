@@ -36,7 +36,12 @@ Kaustubh is a Product Manager working on a NextLeap graduation project about Myn
 ## This project
 
 - This is a NextLeap Product Management graduation case study on Myntra, a fashion e-commerce platform.
-- Work is organized under `research/`, `data/`, `analysis/`, `prototype/` and `docs/`.
+- This is a research programme answering one question: after someone saves a fashion item, what are they still unsure about? The AI discovery engine is one instrument inside it, not the project.
+- Read `ROADMAP.md` first. It is the execution order — work the next unticked step and tick it when done.
+- Folders: `synthesis/` is the thinking (decomposition, problem choice, solution, metrics, risks); `research/` is the evidence instruments (survey, desk research); `analysis/` is the discovery engine's workings; plus `data/`, `docs/`, `prototype/`, `scripts/`.
+- Never blend the three evidence tiers: our counts (always with a denominator), cited research (always with their n), survey answers (always as "N of 14"). No table and no sentence mixes two.
+- The business metric is user-level — "% of users who buy at least one saved item within 30 days" — never per-item conversion.
+- Never move or rename anything under `analysis/`, `data/` or `docs/publish/`: the live published page cites 37 files by exact path and `scripts/sync_publish.py` verifies them.
 - Deliverables are Product Management artefacts for a hiring panel and mentor. Writing quality matters as much as correctness.
 - Never invent data, numbers, sources or user quotes. Cite real numbers; label illustrative numbers `[assumed]`.
 - Flag guesses explicitly rather than presenting them with false confidence.

@@ -2,6 +2,8 @@
 
 A NextLeap Product Management graduation project. Case study on **Myntra**, India's largest fashion e-commerce platform.
 
+> **Start here:** [`ROADMAP.md`](ROADMAP.md) is the execution order — every step from here to submission, in sequence. [`docs/research-programme.md`](docs/research-programme.md) says what this project is: a research programme with four instruments, of which the AI discovery engine is one.
+
 ---
 
 ## The problem
@@ -100,7 +102,7 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 | [`docs/blog/same-rules-same-rows-linkedin.md`](docs/blog/same-rules-same-rows-linkedin.md) | LinkedIn adaptation of the model-comparison case study |
 | [`research/track-b-findings.md`](research/track-b-findings.md) | Phase B — desk-research findings, each with its own sample size |
 | [`research/track-b-plan.md`](research/track-b-plan.md) | Phase B — the desk-research search plan, written before searching |
-| [`research/form-spec.md`](research/form-spec.md) | Part 3 — the Google Form spec: every question, its type, and what the form cannot test |
+| [`research/survey/form-spec.md`](research/survey/form-spec.md) | Part 3 — the Google Form spec: every question, its type, and what the form cannot test |
 | [`research/interview-guide.md`](research/interview-guide.md) | Part 3 — the interview guide the form was derived from. Superseded on time, kept for if time opens up |
 | `.claude/agents/` | Approved Claude Sonnet 5 agents that produce the project evidence |
 | `.codex/agents/` | Codex counterparts for inspection, dry runs and workflow checks; evidence use stays gated |
