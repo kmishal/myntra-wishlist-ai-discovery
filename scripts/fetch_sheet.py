@@ -7,7 +7,7 @@ it only sees sheets that have been explicitly shared with its email address.
 Usage:
     python3 scripts/fetch_sheet.py <sheet-url-or-id>                 # list the tabs
     python3 scripts/fetch_sheet.py <sheet-url-or-id> "Form Responses 1"
-    python3 scripts/fetch_sheet.py <sheet-url-or-id> "Sheet1" -o data/responses.csv
+    python3 scripts/fetch_sheet.py <sheet-url-or-id> "Sheet1" -o data/survey-responses.csv
 
 The key file defaults to ~/.config/myntra/sheets-key.json; override with
 the MYNTRA_SHEETS_KEY environment variable. It is a password in a file — it

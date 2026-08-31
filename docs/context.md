@@ -1,6 +1,6 @@
 # Project Context
 
-The orientation doc. Read this first — it says what the project is, what's already decided, and what's still open.
+The orientation doc — what's already decided and what's still open. **Read [`docs/research-programme.md`](research-programme.md) before this one**: it says what the project *is*, and [`ROADMAP.md`](../ROADMAP.md) says what to do next.
 
 Derived from `docs/discovery-engine-spec.md` and the working rules in `CLAUDE.md`. Anything not traceable to those is flagged.
 
@@ -9,6 +9,8 @@ Derived from `docs/discovery-engine-spec.md` and the working rules in `CLAUDE.md
 ## 1. What this project is
 
 A NextLeap Product Management graduation project — a case study on **Myntra** (Indian fashion e-commerce).
+
+**It is a research programme, not an engine.** One question — *after someone saves a fashion item they want, what are they still unsure about, and which of those uncertainties is worth solving?* — answered by four instruments: the metric decomposition, the AI discovery engine, desk research, and the survey. **The AI discovery engine is one instrument inside that programme, not the project itself.** See [`docs/research-programme.md`](research-programme.md).
 
 **The problem being investigated:** users add fashion products to their wishlist and then don't buy them. The work is to find out *why*, using evidence rather than assumption, and to propose a fix.
 
@@ -104,12 +106,16 @@ Decisions not yet made, or not recorded anywhere in this repo:
 
 | Folder | Contents |
 |---|---|
-| `docs/` | This file, the discovery engine spec, the architecture doc, the glossary |
-| `docs/publish/` | The published results page — Deliverable 1 |
-| `research/` | Probe notes, Track B plan and findings |
+| `ROADMAP.md` | The execution order — every step from here to submission. Start here |
+| `synthesis/` | The thinking — metric decomposition, problem choice, problem definition, solution, metrics, risks |
+| `research/` | The evidence instruments — `survey/` (form spec, responses, findings), Track B plan and findings, probe notes |
+| `analysis/` | Track A's workings — codebook, coded mentions, ranked table, validation, hypotheses, handoff |
 | `data/` | Raw and cleaned corpus, collection notes |
-| `analysis/` | Codebook, coded mentions, ranked table, validation, hypotheses, handoff |
-| `prototype/` | Clickable prototype (not yet created — Part 5) |
+| `docs/` | This file, the programme overview, the discovery engine spec, the architecture doc, the glossary |
+| `docs/publish/` | The published results page — Deliverable 1 |
+| `prototype/` | The MVP (not yet created — Part 5) |
+
+**Never move or rename anything under `analysis/`, `data/` or `docs/publish/`.** The published page embeds 10 method files verbatim and cites ~37 by exact path; `scripts/sync_publish.py` verifies them.
 
 ---
 

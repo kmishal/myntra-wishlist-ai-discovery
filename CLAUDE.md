@@ -40,8 +40,12 @@ Kaustubh is a Product Manager working on a NextLeap graduation project (case stu
 ## This project
 
 - What it is: NextLeap PM graduation project, case study on Myntra (fashion e-commerce).
-- Scope is still forming; expected to include data analysis and a clickable prototype.
-- Folder convention as content arrives: `research/`, `data/`, `analysis/`, `prototype/`, `docs/`.
+- This is a research programme answering one question: after someone saves a fashion item, what are they still unsure about? The AI discovery engine is one instrument inside it, not the project.
+- Read `ROADMAP.md` first. It is the execution order — work the next unticked step and tick it when done.
+- Folders: `synthesis/` is the thinking (decomposition, problem choice, solution, metrics, risks); `research/` is the evidence instruments (survey, desk research); `analysis/` is the discovery engine's workings; plus `data/`, `docs/`, `prototype/`, `scripts/`.
+- Never blend the three evidence tiers: our counts (always with a denominator), cited research (always with their n), survey answers (always as "N of 14"). No table and no sentence mixes two.
+- The business metric is user-level — "% of users who buy at least one saved item within 30 days" — never per-item conversion.
+- Never move or rename anything under `analysis/`, `data/` or `docs/publish/`: the live published page cites 37 files by exact path and `scripts/sync_publish.py` verifies them.
 - Deliverables are PM artefacts for a hiring panel/mentor — writing quality counts as much as correctness.
 - Project context (problem, scope, constraints, open questions) lives in `docs/context.md` — read it before any substantive project work.
 - Plain-English definitions live in `docs/glossary.md` — read it if a term here is unclear.

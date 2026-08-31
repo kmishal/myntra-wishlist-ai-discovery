@@ -1,5 +1,5 @@
 /**
- * Builds the Part 3 form from research/form-spec.md.
+ * Builds the Part 3 form from research/survey/form-spec.md.
  *
  * HOW TO RUN (about 2 minutes, no technical knowledge needed):
  *   1. Go to script.google.com and click "New project".

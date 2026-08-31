@@ -4,7 +4,7 @@
 scraped corpus) and Track B (published research) only. No interviews were conducted.
 
 **Part 3 is being run as a self-completed form instead, on a time constraint — see
-`research/form-spec.md`.** This file is not deleted: if time opens up, four real
+`research/survey/form-spec.md`.** This file is not deleted: if time opens up, four real
 conversations beat forty form responses, and the form cannot ask a follow-up question.
 
 Reads alongside `analysis/handoff-to-part-3.md` (what to test), `analysis/hypothesis.md`
