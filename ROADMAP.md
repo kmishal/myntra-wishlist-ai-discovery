@@ -94,6 +94,7 @@ Written once here so no step has to restate them.
 - [ ] **3.1 — Code the 14 responses**
   - *Why:* it is the only instrument that asked real people directly, and it has never been read.
   - *Inputs:* `research/survey/responses.csv`, `research/survey/form-spec.md` (the coding rules are already fixed there).
+  - *Refreshing the data:* the live sheet is <https://docs.google.com/spreadsheets/d/1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw/edit> — pull it with `scripts/fetch_sheet.py` per `docs/sheets-setup.md` § Using it, then copy into `research/survey/`. Re-check the counts after every pull.
   - *Output:* `research/survey/findings.md`.
   - *Done when:* the free-text answer (Q5, *"why didn't you buy it?"* — the only unprompted evidence) is coded **separately** from the driver checklist (Q10/Q11, which showed people our own answers); every figure reads "N of 14"; no percentage appears anywhere.
 

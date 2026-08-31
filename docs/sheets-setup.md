@@ -8,6 +8,16 @@ We use a **service account**: a robot Google account with its own email address.
 share the sheet with it exactly as you'd share with a colleague, and a small script
 signs in as that robot to read it. Terms used below are also in `docs/glossary.md`.
 
+## The sheet
+
+**The survey responses live here:**
+<https://docs.google.com/spreadsheets/d/1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw/edit>
+
+Spreadsheet ID: `1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw` — one tab, `Form Responses 1`.
+
+Written down so no future session has to ask for it. The script accepts either the full
+URL or the bare ID.
+
 ## Why this way
 
 The robot can only see sheets that have been **explicitly shared with it**. That's the
@@ -81,23 +91,35 @@ python3 -m pip install --user google-auth
 List the tabs in a sheet:
 
 ```bash
-python3 scripts/fetch_sheet.py "<paste the sheet URL>"
+python3 scripts/fetch_sheet.py "1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw"
 ```
 
 Download one tab to `data/`:
 
 ```bash
-python3 scripts/fetch_sheet.py "<sheet URL>" "Form Responses 1"
+python3 scripts/fetch_sheet.py "1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw" "Form Responses 1"
 ```
 
 Choose the output path:
 
 ```bash
-python3 scripts/fetch_sheet.py "<sheet URL>" "Form Responses 1" -o data/survey-responses.csv
+python3 scripts/fetch_sheet.py "1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw" "Form Responses 1" -o data/survey-responses.csv
 ```
 
 It takes a full URL or a bare spreadsheet ID. Re-run it any time to pick up new
 responses; it overwrites the CSV.
+
+**The canonical refresh** — two commands, because the survey is stored twice on purpose
+(`data/` is the raw export, `research/survey/` is the working copy Stage 3 codes against):
+
+```bash
+python3 scripts/fetch_sheet.py "1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw" "Form Responses 1" -o data/survey-responses.csv
+cp data/survey-responses.csv research/survey/responses.csv
+```
+
+Check the row count after every pull. The sheet includes one fully blank row, and one
+respondent answered "No" to Q1, which ends the form — so the number of rows, the number
+of submissions and the number of usable responses are three different figures.
 
 ## When it doesn't work
 
