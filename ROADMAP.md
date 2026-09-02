@@ -25,7 +25,7 @@ Written once here so no step has to restate them.
 | **Part 1** — AI discovery engine | **Done.** 58,453-item corpus → 435 mentions from 237 people → **191 fashion mentions**. Ranked driver table, ten spec questions answered, four rival explanations, eight workarounds |
 | **Desk research** | **Done.** 13 qualifying findings, all non-Indian |
 | **Part 3** — Primary research | **Fielded, uncoded.** 14 usable responses in `research/survey/responses.csv` |
-| **Part 2** — Metric decomposition | **Not started.** Was parked at `open-decisions.md` C3 |
+| **Part 2** — Metric decomposition | **Done, user-level.** Six-term chain U1–U6 in `synthesis/metric-decomposition.md`; all 14 drivers tagged, 148 of 191 fashion mentions land on U4 doubt resolution |
 | **Parts 4–7 and the deck** | **Not started** |
 
 **The finding the whole roadmap has to resolve:** the top four fashion blockers — return safety net unreliable (14.7%), quality & durability doubt (14.7%), size & fit uncertainty (14.1%), fulfilment track record (12.6%) — are **statistically inseparable at n=191**, and severity was dropped, so nothing in the engine breaks the tie. Choosing one is a judgement call the rest of this roadmap has to make defensible. Price is 3.1% of fashion mentions; the expected story was price, and it is not price.
@@ -65,13 +65,13 @@ Written once here so no step has to restate them.
 
 ## Stage 1 — Build the analytical frame *(Part 2)*
 
-- [ ] **1.1 — Decompose the business metric**
+- [x] **1.1 — Decompose the business metric**
   - *Why:* without it, no driver can be tied to the product outcome it blocks, and "14.7% of mentions" never becomes "this is where the leverage is." It is also deck slide 1.
   - *Inputs:* `docs/assignment_brief.md` §1, `analysis/hypothesis.md`.
   - *Output:* `synthesis/metric-decomposition.md`.
   - *Done when:* the tree runs from *"% of users who buy ≥1 saved item in 30 days"* down to named user behaviours, every branch is user-level not item-level, and each branch says what would have to change for it to move.
 
-- [ ] **1.2 — Tag every ranked driver to the branch it blocks**
+- [x] **1.2 — Tag every ranked driver to the branch it blocks**
   - *Why:* this is the join between the engine's counts and the funnel. It tells us how much traffic each blocker actually touches.
   - *Inputs:* `analysis/ranked-table.csv`, step 1.1's output.
   - *Output:* a table inside `synthesis/metric-decomposition.md`.
@@ -227,3 +227,4 @@ Small, deliberate, recorded so they are not mistaken for oversights.
 | `analysis/handoff-to-part-3.md` names `research/form-spec.md`, which has moved to `research/survey/form-spec.md` | That file is embedded verbatim in the live published page; editing it makes `sync_publish.py` report drift and forces a republish of Deliverable 1 | Next time the page is republished for another reason |
 | `analysis/` is engine-only but is not named as such on disk | Renaming would break ~37 path citations in the live page and ~15 script paths, days before the deadline | After submission, if at all |
 | `research/interview-guide.md` describes interviews that will not happen | It documents what the survey replaced, which is worth keeping | Never — keep as provenance |
+| An **item-level** metric decomposition exists on the unmerged branch `worktree-metric-decomposition` (`analysis/metric-decomposition.md`, `analysis/metric-tree.md`, `docs/publish/metric-tree.html`) | It was built before this ROADMAP and uses the opposite unit — *"unit = the saved item, not the user"* — which contradicts Rule 1. Step 1.1 was re-run fresh at user-level instead of merging it | Leave unmerged. Its leaf-level detail may be worth mining for Stage 8 success metrics |
