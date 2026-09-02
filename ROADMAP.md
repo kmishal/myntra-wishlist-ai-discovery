@@ -184,7 +184,7 @@ Written once here so no step has to restate them.
 
 - [ ] **9.1 — Write risks specific to this solution**
   - *Output:* `synthesis/risks.md`.
-  - *Done when:* each risk is paired with a mitigation, and the honest methodological ones are included — 14 self-selected respondents from a personal network, no interviews, a segment field the engine itself rates as its weakest output, and a corpus where the topic screen kept proportionally less Reddit than app-store text.
+  - *Done when:* each risk is paired with a mitigation, and the honest methodological ones are included — 19 self-selected respondents from a personal network (17 with a free-text story), no interviews, a segment field the engine itself rates as its weakest output, and a corpus where the topic screen kept proportionally less Reddit than app-store text.
 
 ---
 
