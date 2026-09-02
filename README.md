@@ -124,6 +124,8 @@ The engine has worked if it hands the interview phase **a specific hypothesis to
 
 ## Status
 
+**Part 2 — the metric decomposition — is done, and it is user-level.** `synthesis/metric-decomposition.md` breaks *"% of users who buy at least one saved item within 30 days"* into six conditional user rates — intent presence, return, viable candidate, doubt resolution, chosen here, checkout — and tags all 14 engine drivers onto them. **148 of 191 fashion mentions land on doubt resolution (77.5%); checkout carries none.** Two assignments are flagged as contested and only Stage 3 can settle them: returns (28) and fulfilment (24) sit at doubt resolution but may belong at *chosen here* if the platform-trust explanation holds. Three of the six terms cannot be measured at all today, which is itself a finding for the success-metrics work. `ROADMAP.md` is the execution order from here.
+
 **The corpus exists, and it was re-collected once.** 60,820 cleaned items from Reddit (76.9%), Google Play (15.6%) and the Apple App Store (7.5%), every one traceable to a working source URL. After the Phase 2 gate found Reddit volume was the binding constraint, Reddit was re-pulled from additional subreddits and the cleaner re-run — the figures here are the post-re-collection ones, and the first run's numbers are kept in `data/collection-notes.md` §6. YouTube was dropped for want of an API key and is declared as a limitation.
 
 **Two numbers matter downstream.** The corpus denominator is **58,453**, not 60,820 — 2,367 bot and moderator rows are excluded (see below). The analysis denominator is **435 mentions from 237 distinct people** — every driver percentage sits on that, never on 58,453.
