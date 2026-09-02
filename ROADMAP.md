@@ -28,7 +28,8 @@ Written once here so no step has to restate them.
 | **Part 2** — Metric decomposition | **Done, user-level.** Six-term chain U1–U6 in `synthesis/metric-decomposition.md`; all 14 drivers tagged, 148 of 191 fashion mentions land on U4 doubt resolution |
 | **Stage 2** — Selection rule | **Done, pre-survey.** Two gates, five criteria, tiered scoring in `synthesis/problem-selection.md`; 12 of 14 drivers carried forward |
 | **Stage 4** — the choice | **Done.** `synthesis/problem-selection.md` §7. Fourteen candidates scored (twelve drivers + two the free text raised). Chosen: **fit and appearance-on-me confidence** — the shopper cannot tell from the listing how it will fit or look on a body like theirs. Decided at C3, buildability. Every runner-up has a written losing criterion |
-| **Parts 4–7 and the deck** | **Not started** |
+| **Stage 5** — the problem defined *(Part 4)* | **Done.** `synthesis/problem-definition.md`. All six required elements evidenced, the segment settled as a **behaviour** (savers who verify) with the reason no demographic is named, and the five-stage evolution-of-thinking chain |
+| **Parts 5–7 and the deck** | **Not started** |
 
 **The finding the whole roadmap has to resolve:** the top four fashion blockers — return safety net unreliable (14.7%), quality & durability doubt (14.7%), size & fit uncertainty (14.1%), fulfilment track record (12.6%) — are **statistically inseparable at n=191**, and severity was dropped, so nothing in the engine breaks the tie. Choosing one is a judgement call the rest of this roadmap has to make defensible. Price is 3.1% of fashion mentions; the expected story was price, and it is not price.
 
@@ -127,17 +128,17 @@ Written once here so no step has to restate them.
 
 ## Stage 5 — Define the problem *(Part 4)*
 
-- [ ] **5.1 — Write the problem definition**
+- [x] **5.1 — Write the problem definition**
   - *Inputs:* `synthesis/problem-selection.md`, `analysis/workaround-themes.md` (the eight workarounds are already evidenced with quotes — the brief asks for them by name).
   - *Output:* `synthesis/problem-definition.md`.
   - *Done when:* all six required elements are present and each is evidenced rather than asserted — target user segment · the product outcome to influence · the root cause · existing user workarounds · why solving it creates user value · why it makes business sense.
 
-- [ ] **5.2 — Settle the segment question honestly**
+- [x] **5.2 — Settle the segment question honestly**
   - *Why:* the brief demands a named segment, and the segment field is the weakest thing the engine produced — 50.8% of fashion mentions carry no segment, and two models agreed on it only 60% of the time.
   - *Output:* a section in `synthesis/problem-definition.md`.
   - *Done when:* either a segment is named with what supports it, or it is stated plainly that this is a behaviour rather than a demographic, with the reason. Not left vague.
 
-- [ ] **5.3 — Write the evolution-of-thinking chain**
+- [x] **5.3 — Write the evolution-of-thinking chain**
   - *Why:* the brief asks for it explicitly: Business Metric → Product Outcomes → AI Discovery → Primary Research → Problem Definition.
   - *Done when:* all five stages appear in order, each pointing at the file that produced it. It should fall out of Stages 1–5 rather than being reconstructed.
 
