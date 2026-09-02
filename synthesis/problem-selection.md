@@ -272,11 +272,222 @@ out of ten would not be.
 
 ---
 
-## 7. The scoring *(Stage 4 — deliberately empty)*
+## 7. The scoring *(Stage 4 — ROADMAP step 4.1)*
 
-Filled in at ROADMAP step 4.1, after `research/survey/findings.md` exists. Nothing above
-this line may be edited once Stage 3 begins; if a criterion turns out to be wrong, the fix is
-to **add a dated note here saying so and why**, leaving the original visible.
+**Written 3 September 2026**, after `research/survey/findings.md` existed and had been read.
+Nothing above this line has been edited. Where an assumption in §1–§6 turned out to be wrong,
+§7.1 records it as a dated note and the original stays visible.
+
+### 7.0 The data underneath this scoring
+
+The live sheet was pulled again immediately before scoring (`scripts/fetch_sheet.py`, per
+`docs/sheets-setup.md`). It returned **20 submissions, byte-identical** to
+`research/survey/responses.csv`, most recent dated 28 August 2026. **No responses have
+arrived since Stage 3 coded them.** The bases are unchanged, and every survey count below
+reads against them: **20 submissions · 19 qualifying · 17 savers.**
+
+### 7.1 What the rule flagged in advance, and whether it fired
+
+Three things were written into §1–§6 before the survey was opened. Recording what each one
+did is the whole point of having written them first.
+
+| Flagged in advance | What actually happened |
+|---|---|
+| §4 — *anything Q5's free text raises that the engine did not find enters this list as a full candidate* | **Fired.** Two new candidates entered and are gated in §7.2 |
+| §4 — *if Stage 3 supports H4, return safety net and fulfilment track record move from U4 to U5* | **Did not fire.** H4 came back **not reachable by this method** (`findings.md` §3). The 52 fashion mentions stay at U4. Both candidates lose anyway, for reasons that do not depend on which branch they sit on |
+| §3 C3 — *the two account-scoped blockers C1 is most likely to favour are exactly the two most likely to fail C3* | **Anticipated a clash that never arose.** Both failed **C1** first, on the survey's evidence. The rule expected a fight between size-of-problem and buildability; the evidence settled it one criterion earlier |
+
+> **Dated note, 3 September 2026 — one assumption in §3 was wrong.** C2's counting rule
+> assumed each instrument would either speak to a candidate or stay silent on it. On value
+> doubt the survey does **both**: it is the loudest answer when people write freely (6 of 17
+> savers) and nearly the quietest when the same people are made to rank (1 of 19 qualifying).
+> That is one instrument contradicting *itself*, which §3 has no band for. It is scored as a
+> Moderate with the split written out rather than forced. No criterion is rewritten.
+
+### 7.2 The candidate list at Stage 4 — fourteen, not twelve
+
+§4 left the list locked against removal and open to addition, and required that anything the
+unprompted free text raised without a home in the codebook enter as a **full candidate**,
+with its absence from the engine recorded as an instrument failure rather than as evidence
+it is rare. Two codes cleared `form-spec.md` §8's three-mention threshold. Both are gated
+here on exactly the terms §2 sets out.
+
+| New candidate | Survey base | Gate A — post-desire | Gate B — movable without money | Carried? |
+|---|---|---|---|---|
+| **`new-1` — the saved item lost to a better option found elsewhere** | 5 of 17 savers named it unprompted; 8 of 17 completed the purchase somewhere else (Q7) | **Pass.** Desire was intact — they bought the thing, elsewhere | **Partial.** Two of the five described a better *deal* (out of bounds); three described a better *option*, better quality, or more variety (in bounds) | **Yes**, on the non-price half only — the same split Gate B already forces between drivers 7 and 8 |
+| **`new-2` — the occasion or need has not arrived yet** | 3 of 17 savers | **Pass**, and this is the distinction that matters: it is **not** driver 14. The wanting is intact and correctly parked; driver 14 is desire that has gone | **Pass.** The lever is a trigger at the right moment, not a discount | **Yes** |
+
+**Fourteen candidates go into the scoring.** Twelve from §4, plus these two.
+
+### 7.3 Step one — C1, leverage on the user-level 30-day metric
+
+§6 says compare on C1 first and drop to C2 only where candidates are genuinely level.
+
+> **One scoring decision declared before the table, because it would otherwise look like a
+> convenience.** Drivers 1 (size & fit uncertainty) and 2 (appearance-on-me uncertainty) are
+> scored **jointly**. They pass the gates individually and the engine counts them separately
+> (27 and 5 fashion mentions of 191). They are scored together because a single artefact —
+> photographs and fit reports from real buyers whose own measurements are stated — answers
+> both questions at once, and because 14 of 19 qualifying respondents already go hunting for
+> exactly that artefact. **This is not a volume claim and the two counts are never added to
+> outrank anything.** Adding 27 and 5 to beat quality's 28 would be precisely the ranking §8
+> forbids, and it is not done anywhere below.
+
+| Candidate | Branch | C1 | Why, in one sentence | Source |
+|---|---|---|---|---|
+| **Size & fit + appearance-on-me** | U4 · 4a, 4b-ii | **Strong** | The single most often *decisive* blocker for the people who were made to choose — 8 of 19 qualifying picked one of the two as the one that mattered most, against 3 for the next option — and its fixes resolve doubt inside one session, which the 30-day clock rewards | `findings.md` §2 (Q11); `metric-decomposition.md` §3 U4, §6c |
+| **`new-1` — lost to a better option elsewhere** | U5 · 5a, 5b | **Strong** | It is the business metric failing by definition: 8 of 17 savers completed the purchase somewhere else, so the demand converted and Myntra did not capture it | `findings.md` §1, §8.2 |
+| Quality & durability doubt | U4 · 4b | Moderate | Present almost everywhere and decisive almost nowhere — 10 of 19 ticked it, 2 of 19 named it the one that mattered most; a doubt that is widely carried but rarely the thing that stops the purchase moves fewer users over the line | `findings.md` §2 (Q10, Q11) |
+| Availability gap | U3 · 3a–3c *(hard gate)* | Moderate | Structurally the strongest position in the tree — nothing downstream can rescue a user whose whole wishlist is dead — and real in the responses (8 of 19 ticked sold-out, 3 of 19 decisive, 3 of the 8 who waited lost the item to stock), but the leaves that would move it are size-curve depth and restock lead time, which are supply, not doubt | `metric-decomposition.md` §3 U3; `findings.md` §2, §5 |
+| Value doubt | U4 · 4e | Moderate | The loudest unprompted answer in the form (6 of 17 savers) and nearly the quietest when the same people rank (1 of 19) — see the dated note in §7.1; the in-bounds half is real but the instrument contradicts itself on how much it decides | `findings.md` §1, §2 |
+| Listing can't be trusted | U4 · 4b-i | Weak | 6 of 19 ticked that the photos didn't feel trustworthy and 0 of 19 made it their top blocker; it describes the same evidence gap as the leading candidate rather than a separate one to solve | `findings.md` §2 |
+| Not enough trustworthy information | U4 · 4c | Weak | It is the *mechanism* the other U4 drivers share, not a distinct blocker — H3 is only partly supported and does not absorb the money answers, so promoting it would be choosing a category rather than a problem | `findings.md` §3 (H3) |
+| Return safety net unreliable | U4 · 4d | Weak | 0 of 17 savers named it unprompted and 1 of 19 made it their top blocker; on this sample the underwriting is *working*, which makes it the thing that lets people buy despite doubt rather than the doubt to fix | `findings.md` §2, §3 (H1) |
+| Fulfilment track record | U4 · 4d | Weak | 0 of 17 unprompted and no clean checklist proxy — Q9's 16 of 19 is a lifetime-experience question and cannot be tied to a specific non-purchase, so no instrument can attach it to a lost sale | `findings.md` §2, §7 |
+| Assortment mismatch | U5 · 5b | Weak | Only the post-save half is in scope at all, and that half is the same leak `new-1` describes with better evidence behind it | `metric-decomposition.md` §4 |
+| Authenticity doubt | U4 · 4d-v | Weak | 2 of 19 ticked it, 0 of 19 decisive, 0 of 17 unprompted — the smallest signal any instrument gives it | `findings.md` §2 |
+| **`new-2` — occasion / need not arrived** | U2 · 2b | Weak | 3 of 17 savers, and the save is *correctly* parked — the purchase is deferred, not lost, so the 30-day window scores it a failure by construction and a product change can bring the moment forward but cannot create the occasion | `findings.md` §4; `metric-decomposition.md` §6c |
+| Price — waiting for a sale / can't afford | — | *Gated out at §4* | Fails Gate B | §4 |
+| Desire faded / wrong moment | — | *Gated out at §4* | Fails Gate A | §4 |
+
+**Two candidates come out Strong.** Everything else is Moderate or Weak on the criterion the
+rule ranks first, so §6 requires the comparison to continue between those two alone.
+
+### 7.4 Step two — C2, triangulation strength
+
+Both survivors go to C2. The counting rule from §3 applies: instruments are not tallied, and
+a silence is read for *why* it is silent.
+
+| | **Size & fit + appearance-on-me** | **`new-1` — lost to a better option elsewhere** |
+|---|---|---|
+| **Metric decomposition** | Speaks. Sits at 4a and 4b-ii, inside the branch that carries 148 of 191 fashion mentions | Speaks. Sits at 5a/5b, and §6a argues the user-level metric makes capturing *one* item matter more than improving all of them |
+| **Track A — the engine** | Speaks. 27 and 5 fashion mentions of 191, reported separately | **Near-silent.** The nearest code, assortment mismatch, is 12 of 191 and is not the same thing — the codebook has no code for losing the sale to a rival listing. §4's clause makes this an instrument gap, not evidence of absence |
+| **Track B — desk research** | **Silent, and the silence is about our scoping.** The plan's six questions (Q1, Q2, Q4, Q5, Q8, Q9) never asked about fit; the one on-topic paper found, Hong & Pavlou (2014) on product fit uncertainty, was logged as an unverified lead because its stated effects are post-purchase | **Speaks, weakly.** Four qualifying Q5 findings on how shoppers compare alternatives, and a Q4 finding that more attractive alternatives raise the odds of postponing. None is India-specific or fashion-specific |
+| **The survey** | Speaks loudest. 8 of 19 decisive; 13 of 19 perform at least one fit-evidence workaround by hand; **19 of 19 perform at least one evidence-assembly workaround** | Speaks. 5 of 17 unprompted; 8 of 17 bought elsewhere |
+| **The hole, stated** | Nearly absent unprompted (2 of 17), and the ranked result is **primed** — Q10/Q11 showed people eleven of our own drivers, so it measures recognition, not salience | Rests on one instrument for its size. Two of its five unprompted mentions are price, which Gate B removes |
+| **Band** | **Strong** | **Strong** |
+
+**Still level.** Track B cannot separate them — it has no finding tying postponement to any
+of the specific blockers this project identified, so its near-silence is neutral across the
+whole candidate set rather than evidence against either. §6 requires the drop to C3.
+
+### 7.5 Step three — C3, actionability by a product change *(the criterion that decides)*
+
+| | **Size & fit + appearance-on-me** | **`new-1` — lost to a better option elsewhere** |
+|---|---|---|
+| **Leaves that move it** | 4a-i size-chart completeness (**Fast**), 4a-iii one-tap fit feedback after delivery (**Fast**), 4b-ii customer-photo coverage (**Fast**) | 5a-i competitor price-check (Medium, and the price half is out on Gate B), 5a-ii offline try-on (**Slow**), 5b substitute capture (Medium) |
+| **What people already do by hand** | Three of the eight recorded workarounds: building a private per-brand fit map, ordering two sizes as a fitting room, going to a shop to try on. A workaround performed by hand is close to a free specification | One of the eight: price-checking a competitor — and the strongest lever against it is closing the reason to leave, which is the other candidate's fix |
+| **Where the 8 who bought elsewhere went** | — | **5 went to a physical shop, 3 to another app.** The shop route is 5a-ii, the slowest leaf in the tree, and R16's own chain reads *"Didn't think it would fit right"* → *"Maybe if I tried that brand in the store once"* → bought in a shop |
+| **Band** | **Strong** | **Weak** |
+
+**The choice is made at C3.** `new-1` describes a real and under-measured loss, and the
+honest reading of its own evidence is that a large part of it is the *consequence* of
+unresolved fit doubt rather than an independent problem: the most common escape route is a
+changing room. Naming it as the problem would mean building against a symptom.
+
+**The C3 floor is satisfied.** §6.3 requires both outcomes to be written if the C1 winner
+scores Weak on C3 — the winner scores Strong, so no bigger-but-unbuildable answer is being
+suppressed. The one candidate that would have forced that write-up, fulfilment track record,
+did not reach the floor: it failed C1 first.
+
+### 7.6 The choice
+
+> **The problem this project will solve:**
+>
+> **After saving a fashion item they already want, the shopper still cannot tell from the
+> listing how it will fit or how it will look on a body like theirs — so they either
+> assemble that evidence themselves, off the platform, or the save simply sits there.**
+
+Named against the candidate list: **drivers 1 and 2 — size & fit uncertainty and
+appearance-on-me uncertainty**, scored jointly on the terms declared in §7.3, sitting at
+**U4 · 4a and 4b-ii** of the metric decomposition.
+
+**The four things holding it up, each from a different instrument:**
+
+1. **It is the most often decisive blocker.** Of 19 qualifying respondents, 8 chose fit or
+   look-on-me as the one that mattered most — more than double the next option. H2 was
+   supported, which means there is no shared hierarchy of blockers across people; the survey's
+   own conclusion is that Stage 4 must therefore choose the blocker that is most often
+   *someone's top one*, not the one with the largest total volume. This does.
+2. **It is already being solved by hand, by everyone.** 13 of 19 perform at least one
+   fit-evidence workaround, 14 of 19 hunt photographs from real buyers rather than the
+   brand's — the single most-ticked behaviour in the entire form — and 19 of 19 do at least
+   one evidence-assembly workaround. The engine's workaround themes 1, 4 and 5 are the same
+   behaviour, written unprompted by different people.
+3. **It resolves inside one session.** Three of its leaves are Fast, and
+   `metric-decomposition.md` §6c makes speed a design constraint rather than a nicety: a fix
+   that lands in three weeks produces the purchase after the 30-day window has already scored
+   it a failure.
+4. **It is where the off-platform leak goes.** 5 of 17 savers bought the item in a physical
+   shop. Going to a changing room is the most expensive possible version of the workaround,
+   and it is the only one the platform cannot follow them into.
+
+### 7.7 C4 and C5, recorded for completeness
+
+The choice was decided at C3, so neither of these changed it. Both are stated because §6
+scores every criterion and because C4's answer shapes Stage 6.
+
+- **C4 — solution-space crowding: Moderate, and the useful half is the uncrowded half.**
+  Size charts and size recommenders are thoroughly crowded; every large fashion platform
+  ships them, and the blocker persists anyway, which by §3's own test means the diagnosis
+  behind those features is incomplete. What 14 of 19 actually go looking for — other buyers'
+  bodies, in photographs, with the size they took — is not what the platform surfaces first.
+  `docs/context.md` §3 names off-platform information seeking as the least crowded space and
+  therefore the most defensible place to intervene, and that is exactly this behaviour.
+- **C5 — segment reachability: Moderate, as a behaviour rather than a demographic.** The
+  reachable group is *people who save fashion items without buying and already assemble fit
+  evidence by hand* — 13 of 19 qualifying respondents. The engine's segment field adds
+  nothing here and is not used: 50.8% of fashion mentions carry no segment and two models
+  agreed only 60% of the time. Q8's self-reported segments are a different measurement and
+  are not pooled with it. Step 5.2 inherits this and must not upgrade it into a demographic.
+
+### 7.8 Why each runner-up lost
+
+Every candidate, with the criterion it lost on. A reader asking *"why not X"* finds a
+sentence.
+
+| Runner-up | Lost on | The reason |
+|---|---|---|
+| **`new-1` — lost to a better option elsewhere** | **C3** | The strongest rival, and the biggest thing both instruments nearly missed — but its most common escape route is a physical changing room (5 of the 8 who bought elsewhere), which is the slowest leaf in the tree, and the price half of it is out on Gate B. Carried into Stage 6 as a **design constraint**, not dropped: the fix has to resolve the doubt *here*, in one session, or the shopper leaves to resolve it |
+| **Quality & durability doubt** | **C1** | Widely carried and rarely decisive — 10 of 19 ticked it, 2 of 19 chose it as the one that mattered most. It does **not** lose on buildability (4b-iii, required fabric and spec fields, is Fast). Carried into Stage 6 as the adjacent facet: `findings.md` §4 shows two respondents raising **fabric and feel** spontaneously where nothing asked them, and fabric is what "quality" means to them |
+| **Return safety net unreliable** | **C1** | Joint-largest in the engine and it collapses as a blocker the moment humans are asked: 0 of 17 unprompted, 1 of 19 decisive. It survives as a **pre-purchase decision aid** — 10 of 19 read the return policy before deciding to buy — which is H1's mechanism working rather than failing. It would also have failed C3's floor on refund cycle time and refund failure rate, but C1 settled it first. **Stage 6 constraint: the chosen solution must not weaken it**, because it is what makes the fit gamble attemptable |
+| **Fulfilment track record** | **C1** | Not reachable by any instrument that can tie it to a lost sale: 0 of 17 unprompted, no clean checklist proxy, and Q9's 16 of 19 measures lifetime experience rather than one non-purchase. Every leaf under it is Slow and operational — courier accuracy, refund speed. It is a real problem and it is someone else's to fix; `docs/research-programme.md` §5 predicted this candidate would end here |
+| **Availability gap** | **C4**, after a Moderate on C1 | The only hard gate in the tree and genuinely present (8 of 19 ticked sold-out, 3 of 19 decisive, 3 of the 8 who waited lost the item to stock while waiting). It loses because its product half — a back-in-stock alert — is a standard shipped feature across the category, and the rest is size-curve depth and restock lead time, which is buying and supply. **Named as the cheapest adjacent win** rather than the problem: `metric-decomposition.md` §3 calls it the cheapest fix in the tree, and it costs nothing to state that separately |
+| **Value doubt** | **C2** | The instrument contradicts itself — loudest unprompted (6 of 17), nearly quietest when ranked (1 of 19) — and §7.1's dated note refuses to resolve that in either direction. It is **not** dismissed: "I can't tell if it's worth ₹6,000" is answered by evidence, not by a discount, and the same buyer photographs and fit reports that answer the chosen problem answer part of this one too. R15's *"It's costs 6000, not sure if it's worth it"* is a worth-the-money question, not an affordability one |
+| **Listing can't be trusted** | **C1** | 6 of 19 ticked untrustworthy photos, 0 of 19 chose it as decisive. It names the same evidence gap as the chosen problem from the platform's side rather than a separate blocker, and 4b-i (photo standards) is inside the chosen problem's fix |
+| **Not enough trustworthy information** | **C1** | It is the mechanism the U4 drivers share, not a distinct problem. H3 came back only *partly* supported and does not absorb the money answers, so choosing it would be choosing a category and calling it a decision |
+| **Assortment mismatch** | **C1** | Only its post-save half is in scope, and that half is the leak `new-1` describes with better evidence behind it |
+| **Authenticity doubt** | **C1** | The smallest signal any instrument gives it: 2 of 19 ticked, 0 of 19 decisive, 0 of 17 unprompted |
+| **`new-2` — occasion / need not arrived** | **C1** | A **confirmed instrument failure** (3 of 17 savers against 1 mention in 191) and it stays a finding about our method, but it is a poor problem to build against: the save is correctly parked, so the purchase is deferred rather than lost, and the 30-day window scores a rational wait as a failure. A trigger can bring the moment forward; it cannot create winter. Carried to Stage 8 as a **measurement** point — the metric penalises correct behaviour |
+| **Price — waiting for a sale / can't afford** | **Gate B**, at §4 | The lever is a discount, which the brief excludes |
+| **Desire faded / wrong moment** | **Gate A**, at §4 | Desire is gone, so it is not a post-desire blocker |
+
+### 7.9 What this section does not claim
+
+Inherits §8 in full, and adds three.
+
+- ❌ **That size & fit is bigger than quality, returns or fulfilment.** The engine cannot
+  separate the top four at 191 fashion mentions and nothing here says otherwise. The choice
+  rests on a *different measurement from a different instrument* — which blocker 19 people
+  named as decisive when made to choose one — and on the branch of the tree each sits on.
+- ❌ **That the 8 of 19 ranked result is unprimed.** Q10 and Q11 showed respondents eleven of
+  our own fourteen drivers. It measures recognition, and the choice is made knowing that.
+  The unprimed evidence points at money; §7.8 keeps the in-bounds half of it live rather
+  than burying it.
+- ❌ **That the survey's counts generalise.** 19 self-selected people from one personal
+  network. No percentage is computed on them anywhere in this file.
+
+### 7.10 What Stage 5 inherits
+
+| Carried forward | Why |
+|---|---|
+| The problem statement in §7.6, and its four supports | Step 5.1's root cause and target outcome |
+| **Behaviour, not demographic** — savers who already assemble fit evidence by hand (13 of 19) | Step 5.2 must state this plainly rather than upgrading it into a demographic |
+| Workaround themes 1, 2, 4, 5 and 7 | Step 5.1 asks for existing workarounds by name, and these five are the same behaviour |
+| **Constraint — do not weaken the return safety net** | 10 of 19 use it as the thing that makes an uncertain purchase attemptable. Breaking it to solve fit would trade one blocker for a worse one |
+| **Constraint — resolve it in one session** | 5 of 17 left the platform for a changing room; `metric-decomposition.md` §6c makes speed structural, not cosmetic |
+| **Adjacent facet — fabric and feel** | If the solution can carry a second signal cheaply, this is the one the responses ask for unprompted |
+| **Cheapest adjacent win — a back-in-stock alert** | Not the chosen problem, and worth naming separately so it is not lost |
 
 ---
 

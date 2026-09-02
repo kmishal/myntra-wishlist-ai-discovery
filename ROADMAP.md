@@ -27,6 +27,7 @@ Written once here so no step has to restate them.
 | **Part 3** — Primary research | **Coded.** 20 submissions → 19 qualifying → 17 savers, in `research/survey/responses.csv`; findings in `research/survey/findings.md` |
 | **Part 2** — Metric decomposition | **Done, user-level.** Six-term chain U1–U6 in `synthesis/metric-decomposition.md`; all 14 drivers tagged, 148 of 191 fashion mentions land on U4 doubt resolution |
 | **Stage 2** — Selection rule | **Done, pre-survey.** Two gates, five criteria, tiered scoring in `synthesis/problem-selection.md`; 12 of 14 drivers carried forward |
+| **Stage 4** — the choice | **Done.** `synthesis/problem-selection.md` §7. Fourteen candidates scored (twelve drivers + two the free text raised). Chosen: **fit and appearance-on-me confidence** — the shopper cannot tell from the listing how it will fit or look on a body like theirs. Decided at C3, buildability. Every runner-up has a written losing criterion |
 | **Parts 4–7 and the deck** | **Not started** |
 
 **The finding the whole roadmap has to resolve:** the top four fashion blockers — return safety net unreliable (14.7%), quality & durability doubt (14.7%), size & fit uncertainty (14.1%), fulfilment track record (12.6%) — are **statistically inseparable at n=191**, and severity was dropped, so nothing in the engine breaks the tie. Choosing one is a judgement call the rest of this roadmap has to make defensible. Price is 3.1% of fashion mentions; the expected story was price, and it is not price.
@@ -115,7 +116,7 @@ Written once here so no step has to restate them.
 
 ## Stage 4 — Converge on one problem
 
-- [ ] **4.1 — Triangulate and choose**
+- [x] **4.1 — Triangulate and choose**
   - *Why:* four instruments do not vote — they corroborate, contradict or stay silent, and each means something different. This is where the four-way tie gets broken.
   - *Inputs:* `analysis/ranked-table.csv`, `research/track-b-findings.md`, `research/survey/findings.md`, `synthesis/metric-decomposition.md`, the rule from step 2.1.
   - *Output:* `synthesis/problem-selection.md`.
