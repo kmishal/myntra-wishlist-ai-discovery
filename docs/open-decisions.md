@@ -16,7 +16,7 @@ These five were decided together when the work was reframed as a research progra
 
 | # | Decision | LOCKED |
 |---|---|---|
-| **E1** | **No live interviews.** The 14 usable survey responses in `research/survey/responses.csv` are the primary-research source of truth. Supersedes A2. The downgrade from the brief's "5–6 interviews" is declared as a stated limitation, never disguised — `research/survey/form-spec.md` §1 already sets out which hypotheses a form can and cannot reach | 31 Aug 2026 |
+| **E1** | **No live interviews.** The survey responses in `research/survey/responses.csv` (20 submissions, 19 qualifying, 17 savers) are the primary-research source of truth. Supersedes A2. The downgrade from the brief's "5–6 interviews" is declared as a stated limitation, never disguised — `research/survey/form-spec.md` §1 already sets out which hypotheses a form can and cannot reach | 31 Aug 2026 |
 | **E2** | **A price-drop alert counts as a nudge, not a monetary incentive** — allowed in solution space. It changes *when* the user is told something, not *what they pay*. Related to C7. The final wording in the deck should make that distinction explicitly, since a reader may not grant it | 31 Aug 2026 |
 | **E3** | **MVP shape decided at ROADMAP Stage 7**, once the problem is chosen — not before. Unparks D2 to a scheduled step rather than an open question | 31 Aug 2026 |
 | **E4** | **Deck tool is the assistant's call.** Closes D3. Constraints unchanged: ≤10 slides, font 14, no name, message-style titles, colour-blind-safe, every link openable logged out | 31 Aug 2026 |

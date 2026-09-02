@@ -26,7 +26,7 @@ Each answers something the others cannot. Each is blind where another can see. T
 | **The analytical frame** — metric decomposition | The tree from *"% of users who buy ≥1 saved item in 30 days"* down to product outcomes and behaviours | Says *where in the funnel* a blocker sits, and therefore how much traffic it touches | Holds no evidence at all — it is structure, not data | Not started (Stage 1) |
 | **Track A** — the AI discovery engine | 58,453 cleaned public items → 435 mentions from 237 people → **191 fashion mentions**, coded against a frozen codebook | Counts. Comparison. Ranking. The only instrument that can say *"this is bigger than that"* | People post to complain. Nobody narrates saving something, or asking a friend before buying | Done |
 | **Track B** — desk research | 13 qualifying published findings | External validity — is this true beyond our corpus? Answers questions public talk is silent on | Every finding is non-Indian. Never contributes a number to our table | Done |
-| **Primary research** — the survey | 14 usable responses, fielded 27 Aug 2026 | Asks real people directly, including about things Track A cannot reach | 14 self-selected people from a personal network. Never carries a percentage | Fielded, uncoded |
+| **Primary research** — the survey | 20 submissions → 19 qualifying → 17 savers, fielded Aug 2026 | Asks real people directly, including about things Track A cannot reach | 19 self-selected people from a personal network. Never carries a percentage | Coded — `research/survey/findings.md` |
 
 **Why the survey and not interviews.** The brief asked for 5–6 interviews. A self-completed form replaced them on a time constraint. That is a real downgrade, declared rather than disguised: a form has no follow-up question, so it gets first answers, and first answers are the socially easy ones. `research/survey/form-spec.md` §1 sets out exactly which hypotheses survive the change of method.
 
@@ -38,7 +38,7 @@ Each answers something the others cannot. Each is blind where another can see. T
 |---|---|---|
 | **Quantified** — ours | Always with a denominator | *"14.7% of 191 fashion mentions"* |
 | **Cited** — theirs | Always with *their* sample size | *"UK study, n=1,200"* |
-| **Qualitative** — the survey | Always as a count out of 14 | *"6 of 14 respondents"* |
+| **Qualitative** — the survey | Always as a count against a named base | *"9 of 17 savers"* · *"11 of 19 qualifying"* |
 
 No table holds two tiers. No sentence blends two. The moment a borrowed industry statistic is averaged into our counts, no figure in the project has a defensible denominator any more. The cost is that the output carries two visibly different strengths of claim instead of one tidy table — accepted, because a reader who can see which claims are ours will trust the ones that are.
 
