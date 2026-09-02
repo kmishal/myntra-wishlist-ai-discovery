@@ -26,6 +26,7 @@ Written once here so no step has to restate them.
 | **Desk research** | **Done.** 13 qualifying findings, all non-Indian |
 | **Part 3** — Primary research | **Fielded, uncoded.** 14 usable responses in `research/survey/responses.csv` |
 | **Part 2** — Metric decomposition | **Done, user-level.** Six-term chain U1–U6 in `synthesis/metric-decomposition.md`; all 14 drivers tagged, 148 of 191 fashion mentions land on U4 doubt resolution |
+| **Stage 2** — Selection rule | **Done, pre-survey.** Two gates, five criteria, tiered scoring in `synthesis/problem-selection.md`; 12 of 14 drivers carried forward |
 | **Parts 4–7 and the deck** | **Not started** |
 
 **The finding the whole roadmap has to resolve:** the top four fashion blockers — return safety net unreliable (14.7%), quality & durability doubt (14.7%), size & fit uncertainty (14.1%), fulfilment track record (12.6%) — are **statistically inseparable at n=191**, and severity was dropped, so nothing in the engine breaks the tie. Choosing one is a judgement call the rest of this roadmap has to make defensible. Price is 3.1% of fashion mentions; the expected story was price, and it is not price.
@@ -81,7 +82,7 @@ Written once here so no step has to restate them.
 
 ## Stage 2 — Write the selection rule *(before the survey is read)*
 
-- [ ] **2.1 — Write the rule for choosing one problem**
+- [x] **2.1 — Write the rule for choosing one problem**
   - *Why:* the programme's credibility rests on saying in advance what would count as disconfirmation. Reading 14 responses and *then* setting the criteria is post-hoc, and a sharp reader sees it.
   - *Inputs:* step 1.1's output, `docs/context.md` §3.
   - *Output:* the rule section of `synthesis/problem-selection.md`.
