@@ -190,6 +190,26 @@ boundaries and the engine's own `constraint_flag`; they are re-checkable at Stag
 
 **Twelve candidates carried forward.** Two fail a gate; one is a residual bucket.
 
+**The list is locked against removal, and open to addition.** Those are two different things
+and only the first was protected above.
+
+Every candidate here comes from one instrument — the discovery engine. That is the right
+seed, because it is the widest net we have (191 fashion mentions written unprompted) and
+because the survey's checklist questions (Q10/Q11) showed respondents *our own* driver list,
+so they can corroborate or contradict a candidate but cannot generate one. Only Q5, the
+free-text *"why didn't you buy it?"*, is unprompted.
+
+So: **anything Q5's free text raises that the engine did not find enters this list as a
+full candidate**, gated and scored exactly like the twelve above. Its absence from the
+engine is recorded as an **instrument failure**, not as evidence the blocker is rare — a
+driver our extraction never had a code for could not have been counted however often people
+said it.
+
+This is not hypothetical. Across 191 fashion mentions the engine found **1** mention of
+occasion and **0** of social validation — two factors the brief names explicitly. ROADMAP
+step 3.3 is the check; this clause is the door that check needs, and without it a late
+addition would look like the list being reshaped to fit the answer.
+
 **One reversal is possible and is flagged in advance.** `analysis/hypothesis.md` carries H4
 ("it is platform trust, not product doubt") unresolved. If Stage 3 supports H4, the return
 safety net and fulfilment track record move from U4 to U5 — 52 fashion mentions change
@@ -270,6 +290,8 @@ to **add a dated note here saying so and why**, leaving the original visible.
 - ❌ That the gates in §2 were derived from evidence. They come from the brief's boundaries.
 - ❌ That twelve candidates surviving the gates means twelve viable problems. It means
   twelve were not excluded *on the brief's boundaries alone*.
+- ❌ That the engine's silence on a blocker means the blocker is small. Where the survey's
+  free text raises something the engine missed, that is a finding about the instrument.
 
 ---
 
