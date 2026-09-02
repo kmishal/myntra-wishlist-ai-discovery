@@ -63,9 +63,10 @@ reads *"for at least one item"*, never *"for every item"*. A user does not have 
 U3 and U4 on all forty saves. They have to clear them once, on one item. That single word
 — *one* — is what §6 is about.
 
----
+Section 3 takes each of these six links two levels further down, to the 36 leaves a product
+change would actually touch.
 
-## 3. What each term means, and what would have to change
+### What each link means, and what would have to change
 
 | # | Term | The user behaviour underneath it | What would have to change for it to rise |
 |---|---|---|---|
@@ -75,6 +76,184 @@ U3 and U4 on all forty saves. They have to clear them once, on one item. That si
 | **U4** | Doubt resolution | The person settles what they are still unsure about — fit, quality, what will actually arrive, whether returning it will work | Hand the shopper the evidence they currently go and assemble themselves. **This is where the engine's findings concentrate** |
 | **U5** | Chosen here | Having decided to buy, they buy it on Myntra rather than at a competitor or in a shop | Platform trust, and closing off the reasons to go and verify somewhere else before committing |
 | **U6** | Checkout completion | Payment, address and delivery complete | Ordinary checkout-funnel work. Nothing in the engine's evidence touches it |
+
+---
+
+## 3. The tree — three levels down, 36 leaves
+
+Level 1 is the six links above. Level 2 splits each link into the *kinds* of thing that
+break it. Level 3 is the leaf: the specific thing a product change would touch.
+
+**Every node inherits "for at least one item".** U3 is not *"are their saves in stock"* — it
+is *"is **any one** of their saves still buyable". That propagates all the way to the leaves,
+and §6 is what it does to the strategy.
+
+**Team ownership is deliberately not assigned.** We have no visibility into how Myntra's
+organisation is actually divided, and inventing an org chart would put 36 fabricated facts
+into a deliverable. Speed is estimated: **Fast** (within a quarter) · **Medium** (1–2
+quarters) · **Slow** (2+ quarters, usually because it is operations rather than product).
+
+```
+% of users who buy ≥1 saved item within 30 days of saving it
+│
+├── U1  INTENT PRESENCE ................ ≥1 save was meant to become a purchase
+│    ├── 1a  Save-motive legibility
+│    │    ├── 1a-i   Motive captured at save time
+│    │    └── 1a-ii  Buy-intent saves per user
+│    ├── 1b  Inspiration-only users ..... never convertible on this metric
+│    └── 1c  Gift savers ................ a different clock entirely
+│
+├── U2  RETURN ........................ comes back to ≥1 saved item in-window
+│    ├── 2a  Self-initiated
+│    │    ├── 2a-i   Wishlist open rate per user
+│    │    └── 2a-ii  In-list findability .......... degrades as the list grows
+│    ├── 2b  Notified
+│    │    ├── 2b-i   Non-price trigger coverage ... share of users with any live trigger
+│    │    └── 2b-ii  Notification → saved item
+│    └── 2c  Organic re-encounter ....... meets a saved item again in browse or search
+│
+├── U3  VIABLE CANDIDATE .............. ≥1 saved item still buyable   ⟵ HARD GATE
+│    ├── 3a  ≥1 saved item still listed
+│    ├── 3b  ≥1 in their size or variant
+│    └── 3c  ≥1 deliverable to their pincode
+│
+├── U4  DOUBT RESOLUTION .............. settles doubt on ≥1 viable item
+│    ├── 4a  Fit confidence ................ [item-scoped]   27 · 14.1%
+│    │    ├── 4a-i    Size-chart completeness
+│    │    ├── 4a-ii   Per-brand size consistency
+│    │    ├── 4a-iii  Fit-feedback coverage
+│    │    └── 4a-iv   Size-recommendation accuracy
+│    ├── 4b  Product-truth confidence ...... [item-scoped]   42 · 22.0%
+│    │    ├── 4b-i    Photo fidelity
+│    │    ├── 4b-ii   Customer-photo coverage
+│    │    └── 4b-iii  Material / spec completeness
+│    ├── 4c  Evidence sufficiency .......... [item-scoped]    7 ·  3.7%
+│    │    ├── 4c-i    Review coverage
+│    │    └── 4c-ii   Review trustworthiness
+│    ├── 4d  Service confidence ............ [ACCOUNT-SCOPED] 61 · 31.9%  ⟵ contested, may sit at U5
+│    │    ├── 4d-i    Return-policy clarity at the moment of doubt
+│    │    ├── 4d-ii   Refund cycle time
+│    │    ├── 4d-iii  Refund failure rate
+│    │    ├── 4d-iv   Delivery accuracy
+│    │    └── 4d-v    Authenticity assurance
+│    └── 4e  Value confidence .............. [item-scoped]   11 ·  5.8%
+│         ├── 4e-i    Price-vs-quality evidence
+│         └── 4e-ii   Comparable-item context, on Myntra
+│
+├── U5  CHOSEN HERE ................... buys it, and buys it here
+│    ├── 5a  Off-platform verification leak
+│    │    ├── 5a-i    Competitor price-check
+│    │    ├── 5a-ii   Offline try-on
+│    │    └── 5a-iii  Return-after-leaving ........ decides whether 5a is a leak or a detour
+│    ├── 5b  Substitute capture ............ 12 · 6.3%
+│    └── 5c  Price competitiveness .......... OUT OF BOUNDS — cannot move without money
+│
+└── U6  CHECKOUT COMPLETION ........... payment and delivery details go through
+     ├── 6a  Cart → payment start
+     ├── 6b  Payment success rate
+     └── 6c  Address / serviceability pass
+```
+
+**Two structural notes.**
+
+- **U3 is the only hard gate.** If nothing in the wishlist is still buyable, every leaf
+  downstream is multiplied by zero, however good the fit evidence is.
+- **Within U4 the sub-branches are additive over mentions but multiplicative over a person.**
+  One shopper needs fit confidence *and* service confidence on the same item. Reading 4a–4e
+  as five independent fixes is the mistake this tree exists to prevent.
+
+### How to read the counts on level 2
+
+The figures beside 4a–4e and 5b are the **same 191 fashion mentions, regrouped** — not new
+evidence. 27 + 42 + 7 + 61 + 11 = 148, which is U4's total. The grouping is a judgement:
+4b bundles quality doubt (28), listing can't be trusted (9) and appearance-on-me (5); 4d
+bundles return safety net (28), fulfilment track record (24) and authenticity doubt (9).
+
+**This regrouping must not be used to rank the top four blockers against each other.** They
+are inseparable at n=191. A larger level-2 bucket means more drivers were grouped into it,
+not that any one of them beats any other.
+
+### U1 — Intent presence
+
+| Leaf | Speed | What moves it |
+|---|---|---|
+| 1a-i Motive captured at save time | Medium | A one-tap "why" at the moment of saving. **Nothing else on this branch can move until this exists** |
+| 1a-ii Buy-intent saves per user | Medium | Same instrumentation. Once visible, the four motives become four separate funnels rather than one blurred pool |
+| 1b Inspiration-only users | Medium | Give browsing its own surface — a board, a collection — so it stops diluting the buy-intent denominator |
+| 1c Gift savers | Medium | A separate list type. A 30-day window is the wrong clock for gifting and scores those users as failures |
+
+> **U1 is a measurement problem before it is a product problem.** Every figure further down
+> this tree sits on a denominator that mixes four different intentions.
+
+### U2 — Return
+
+| Leaf | Speed | What moves it |
+|---|---|---|
+| 2a-i Wishlist open rate | Fast | Entry-point prominence, and a reason to open the list that is not a sale |
+| 2a-ii In-list findability | Fast | Sort, filter, folders, search-within-list. Matters more the longer the list gets — and long lists are exactly where the user-level metric has the most spare attempts |
+| 2b-i Non-price trigger coverage | Fast | Back-in-stock · size restocked · low stock · a new review or customer photo on a saved item. **All in bounds** — none is a discount |
+| 2b-ii Notification → saved item | Fast | Say what changed about *that item*, not that a sale exists. Frequency caps |
+| 2c Organic re-encounter | Medium | Resurface saved items in browse and search, marked as already saved |
+
+> **The engine is nearly blind here by construction.** Only 5 of 191 fashion mentions come
+> from items that name a wishlist at all. Nobody narrates coming back to a saved item. U2 is
+> reachable by telemetry or by asking people — not by reading public text.
+
+### U3 — Viable candidate *(hard gate)*
+
+| Leaf | Speed | What moves it |
+|---|---|---|
+| 3a ≥1 saved item still listed | Medium | Delisting rules that account for how many people saved the item; keep a page alive with a near-match rather than a dead end |
+| 3b ≥1 in their size or variant | Slow | Size-curve depth on heavily-saved items; restock lead time. **Use save counts as a demand signal to buying** |
+| 3c ≥1 deliverable to their pincode | Slow | Serviceability expansion. Mostly outside product's control |
+
+> **The cheapest fix in this tree lives here.** Saved items going out of stock and staying
+> there — the wishlist decaying into a graveyard — is small by volume (13 of 191) and a hard
+> gate by structure. A restock alert costs little and is not a discount.
+
+### U4 — Doubt resolution
+
+| Leaf | Scope | Speed | What moves it |
+|---|---|---|---|
+| 4a-i Size-chart completeness | item | Fast | Require real garment measurements per item; block listings without them |
+| 4a-ii Per-brand size consistency | item | Slow | Brand-level size audits. Shoppers already build this map by hand — it is one of the eight recorded workarounds |
+| 4a-iii Fit-feedback coverage | item | **Fast** | A one-tap runs-small / true / runs-large prompt after delivery. Cheap, and it produces exactly the signal shoppers go hunting for |
+| 4a-iv Size-recommendation accuracy | item | Medium | Train on kept-versus-returned outcomes, and **publish the accuracy** rather than asserting confidence |
+| 4b-i Photo fidelity | item | Medium | Photo standards: consistent lighting, on-model plus flat-lay, no colour post-processing |
+| 4b-ii Customer-photo coverage | item | **Fast** | Prompt for a photo at review time; surface buyer photos above product photos. Shoppers are already doing this manually |
+| 4b-iii Material / spec completeness | item | Fast | Required fabric, weight, lining, stretch, opacity fields. Quality doubt is 28 of 191 — joint-largest |
+| 4c-i Review coverage | item | Medium | Post-delivery review prompts; seed coverage on new listings |
+| 4c-ii Review trustworthiness | item | Medium | Verified-purchase labelling, incentivised-review detection |
+| 4d-i Return-policy clarity | **account** | **Fast** | State the return terms **on the listing, at the moment of doubt** — a recorded workaround shows people checking the policy to decide whether to buy at all |
+| 4d-ii Refund cycle time | **account** | Slow | Actual operational speed. Product can only show it honestly |
+| 4d-iii Refund failure rate | **account** | Slow | Dispute handling, quality-check rejections |
+| 4d-iv Delivery accuracy | **account** | Slow | Right item, right size, undamaged |
+| 4d-v Authenticity assurance | **account** | Medium | Seller verification, and the guarantee shown on the listing |
+| 4e-i Price-vs-quality evidence | item | Fast | What justifies this number — fabric, construction, brand standard. **In bounds: an evidence fix, not a price fix** |
+| 4e-ii Comparable-item context | item | Medium | Show what else this money buys **on Myntra**, so the comparison happens here rather than at a competitor |
+
+### U5 — Chosen here
+
+| Leaf | Speed | What moves it |
+|---|---|---|
+| 5a-i Competitor price-check | Medium | Unreachable from public text — it is a behaviour, not a complaint. The workaround themes show it happening |
+| 5a-ii Offline try-on | Slow | Note that the purchase often still happens online afterwards. A workaround, not automatically a lost sale |
+| 5a-iii Return-after-leaving | Medium | The number that decides whether 5a is a leak or a detour. Currently unknown |
+| 5b Substitute capture | Medium | When the saved item is gone, offer the near-match *here*. Shoppers do accept substitutes — sometimes elsewhere |
+| 5c Price competitiveness | — | **Out of bounds.** Cannot be moved without money, which the brief excludes |
+
+### U6 — Checkout completion
+
+| Leaf | Speed | What moves it |
+|---|---|---|
+| 6a Cart → payment start | Fast | Ordinary funnel work |
+| 6b Payment success rate | Medium | Gateway retries, method coverage, UPI reliability |
+| 6c Address / serviceability pass | Medium | Address quality, cash-on-delivery availability |
+
+> **U6's zero is the instrument, not the truth.** The engine's relevance filter screens for
+> *pre-purchase hesitation*, so a checkout failure could not have surfaced even if it were
+> rampant. U6 is **unmeasured, not healthy.** Anyone with funnel access should fill it in
+> before trusting this tree.
 
 ---
 
@@ -198,6 +377,10 @@ in three weeks.
   n=191. §6b describes a structural *property*, which is not a ranking.
 - ❌ **Any Track B (published research) number mixed into these counts.** Nothing in this
   file comes from Track B.
+- ❌ **That a larger level-2 bucket in §3 beats a smaller one.** A bucket is large because
+  more drivers were grouped into it, not because any one of them outranks any other.
+- ❌ **That U6's zero means checkout is healthy.** The engine's filter screens for
+  pre-purchase hesitation, so a checkout failure could not have surfaced. Unmeasured, not fine.
 - ❌ **That U4's 77.5% means 77.5% of lost conversions sit at U4.** It means 77.5% of what
   shoppers talked about maps to U4.
 
