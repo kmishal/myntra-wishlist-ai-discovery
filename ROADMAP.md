@@ -12,7 +12,7 @@ Written once here so no step has to restate them.
 
 1. **The business metric is user-level, not item-level.** The brief's goal is *"% of **users** who purchase at least one item from their wishlist within 30 days of adding it."* A change that nudges conversion slightly on every saved item is worth less than one that gets each user over the line on their single most-likely item inside the window. This decides which problem is worth solving, so it is not a footnote.
 
-2. **Three evidence tiers, never mixed.** Quantified (ours — always with a denominator), cited (published research — always with *their* n), qualitative (the survey — always as "N of 14"). No table holds two tiers. No sentence blends two.
+2. **Three evidence tiers, never mixed.** Quantified (ours — always with a denominator), cited (published research — always with *their* n), qualitative (the survey — always as a count against a named base: **20 submissions · 19 qualifying · 17 savers**). No table holds two tiers. No sentence blends two.
 
 3. **Never move or rename anything under `analysis/`, `data/` or `docs/publish/`.** The live published page embeds 10 method files verbatim and cites ~37 by exact path; `scripts/sync_publish.py` verifies them. Run that script before any republish.
 
@@ -24,7 +24,7 @@ Written once here so no step has to restate them.
 |---|---|
 | **Part 1** — AI discovery engine | **Done.** 58,453-item corpus → 435 mentions from 237 people → **191 fashion mentions**. Ranked driver table, ten spec questions answered, four rival explanations, eight workarounds |
 | **Desk research** | **Done.** 13 qualifying findings, all non-Indian |
-| **Part 3** — Primary research | **Fielded, uncoded.** 14 usable responses in `research/survey/responses.csv` |
+| **Part 3** — Primary research | **Coded.** 20 submissions → 19 qualifying → 17 savers, in `research/survey/responses.csv`; findings in `research/survey/findings.md` |
 | **Part 2** — Metric decomposition | **Done, user-level.** Six-term chain U1–U6 in `synthesis/metric-decomposition.md`; all 14 drivers tagged, 148 of 191 fashion mentions land on U4 doubt resolution |
 | **Stage 2** — Selection rule | **Done, pre-survey.** Two gates, five criteria, tiered scoring in `synthesis/problem-selection.md`; 12 of 14 drivers carried forward |
 | **Parts 4–7 and the deck** | **Not started** |
@@ -35,7 +35,7 @@ Written once here so no step has to restate them.
 
 | Decision | Date |
 |---|---|
-| No live interviews. The 14 survey responses are the primary-research source of truth | 31 Aug 2026 |
+| No live interviews. The survey responses (19 qualifying) are the primary-research source of truth | 31 Aug 2026 |
 | A price-drop alert counts as a nudge, not a monetary incentive — allowed in solution space | 31 Aug 2026 |
 | MVP shape decided at Stage 7, not before | 31 Aug 2026 |
 | Deck tool is the assistant's call | 31 Aug 2026 |
@@ -83,7 +83,7 @@ Written once here so no step has to restate them.
 ## Stage 2 — Write the selection rule *(before the survey is read)*
 
 - [x] **2.1 — Write the rule for choosing one problem**
-  - *Why:* the programme's credibility rests on saying in advance what would count as disconfirmation. Reading 14 responses and *then* setting the criteria is post-hoc, and a sharp reader sees it.
+  - *Why:* the programme's credibility rests on saying in advance what would count as disconfirmation. Reading the responses and *then* setting the criteria is post-hoc, and a sharp reader sees it.
   - *Inputs:* step 1.1's output, `docs/context.md` §3.
   - *Output:* the rule section of `synthesis/problem-selection.md`.
   - *Done when:* the criteria and their priority order are written, and the file is committed **before** Stage 3 starts. Proposed criteria: triangulation strength across instruments · leverage on the user-level 30-day metric · actionability by a product change · solution-space crowding · segment reachability.
@@ -92,20 +92,20 @@ Written once here so no step has to restate them.
 
 ## Stage 3 — Code the primary research *(Part 3)*
 
-- [ ] **3.1 — Code the 14 responses**
+- [x] **3.1 — Code the responses**
   - *Why:* it is the only instrument that asked real people directly, and it has never been read.
   - *Inputs:* `research/survey/responses.csv`, `research/survey/form-spec.md` (the coding rules are already fixed there).
   - *Refreshing the data:* the live sheet is <https://docs.google.com/spreadsheets/d/1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw/edit> — pull it with `scripts/fetch_sheet.py` per `docs/sheets-setup.md` § Using it, then copy into `research/survey/`. Re-check the counts after every pull.
   - *Output:* `research/survey/findings.md`.
-  - *Done when:* the free-text answer (Q5, *"why didn't you buy it?"* — the only unprompted evidence) is coded **separately** from the driver checklist (Q10/Q11, which showed people our own answers); every figure reads "N of 14"; no percentage appears anywhere.
+  - *Done when:* the free-text answer (Q5, *"why didn't you buy it?"* — the only unprompted evidence) is coded **separately** from the driver checklist (Q10/Q11, which showed people our own answers); every figure names its base (17 savers for the open box, 19 qualifying for the checklist); no percentage appears anywhere.
 
-- [ ] **3.2 — Verdict on the four rival explanations**
+- [x] **3.2 — Verdict on the four rival explanations**
   - *Why:* the engine deliberately refused to choose between them. This is the only instrument that can move them.
   - *Inputs:* step 3.1's output, `analysis/hypothesis.md` §Four rival explanations, `research/survey/form-spec.md` §1.
   - *Output:* a section in `research/survey/findings.md`.
   - *Done when:* each of H1 (returns underwrite everything), H2 (the blockers are independent), H3 (it is an information problem) and H4 (it is platform trust, not product doubt) is marked supported / contradicted / **not reachable by this method** — form-spec.md §1 already concedes H1 and H3 are weakly testable and H4 barely at all, so expect a partial verdict and say so.
 
-- [ ] **3.3 — The instrument-failure check**
+- [x] **3.3 — The instrument-failure check**
   - *Why:* Track A found **1** mention of occasion and **0** of social validation across 191 fashion mentions — two factors the brief asks about by name. If humans raise them unprompted, our instrument was wrong, and that is a finding rather than an embarrassment.
   - *Inputs:* the free-text columns of `research/survey/responses.csv`.
   - *Output:* a section in `research/survey/findings.md`.
@@ -212,7 +212,7 @@ Written once here so no step has to restate them.
 
 - [ ] **11.3 — Check the banned phrasings**
   - *Inputs:* `analysis/hypothesis.md` §"What must not be said".
-  - *Done when:* the deck and every new file are clear of: *"X% of users"* · any accuracy claim (no human labelled the validation set) · any severity or damage claim (severity was dropped) · any ranking inside the top four fashion blockers (inseparable at n=191) · any Track B number blended into a Track A count · any percentage at all computed on the 14 survey responses.
+  - *Done when:* the deck and every new file are clear of: *"X% of users"* · any accuracy claim (no human labelled the validation set) · any severity or damage claim (severity was dropped) · any ranking inside the top four fashion blockers (inseparable at n=191) · any Track B number blended into a Track A count · any percentage at all computed on the survey responses.
 
 - [ ] **11.4 — Final housekeeping**
   - *Done when:* `README.md` status is true, `docs/open-decisions.md` has no stale OPEN entries, and `python3 scripts/sync_publish.py` reports no drift.

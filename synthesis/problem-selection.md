@@ -107,9 +107,10 @@ silence there is a property of the method, not evidence of absence.
 
 **The tier rule holds absolutely.** Engine counts, desk-research figures and survey answers
 never appear in the same table or the same sentence. Survey findings are written as "N of
-the usable responses" — the usable count is re-established at Stage 3 and **is not assumed
-to be 14**; the file on disk currently holds 21 rows and the "14 usable" figure in older
-docs predates the last pull.
+the usable responses" — the usable count was re-established at Stage 3 and is **not 14**.
+The sheet holds **20 submissions**, of which **19 qualify** (one had not bought clothes
+online in six months) and **17 are savers** with a free-text story. The open box is reported
+out of 17, the checklist out of 19.
 
 ### C3 — Actionability by a product change
 
