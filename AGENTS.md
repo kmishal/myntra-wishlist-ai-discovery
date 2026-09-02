@@ -8,6 +8,7 @@ Kaustubh is a Product Manager working on a NextLeap graduation project about Myn
 - Read `docs/glossary.md` when a project or technical term is unclear.
 - Treat `AGENTS.md` as the Codex entry point and `CLAUDE.md` as the Claude Code entry point. The two must express the same project-wide working agreements.
 - Existing data, research findings, analysis outputs and reviewed artefacts belong to Kaustubh. Preserve them unless he explicitly approves deletion or replacement.
+- Start each new stage in a fresh worktree branched from `origin/main` — run `git fetch origin` first, since local `main` stays stale after a GitHub merge.
 
 ## How to talk to me
 
