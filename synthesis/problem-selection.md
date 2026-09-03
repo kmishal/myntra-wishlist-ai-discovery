@@ -422,6 +422,24 @@ appearance-on-me uncertainty**, scored jointly on the terms declared in §7.3, s
    shop. Going to a changing room is the most expensive possible version of the workaround,
    and it is the only one the platform cannot follow them into.
 
+### 7.6a The top three problems, and the one carried forward
+
+`docs/open-decisions.md` **F1, locked 3 September 2026**, requires the problem section to
+present **three** problems and then narrow to one. The three are grouped by the question the
+shopper is left holding after the save. **This is a grouping, not a re-ranking.** The scoring
+in §7.3–§7.5 is unchanged, and nothing that lost is promoted here.
+
+| # | The question the shopper is left with | Against the candidate list | Where it stands |
+|---|---|---|---|
+| **1** | ***Will it fit, and will it look right on me?*** | Drivers 1 and 2 — size & fit uncertainty and appearance-on-me uncertainty, at U4 · 4a and 4b-ii | **Strong on C1 and Strong on C3 — the one carried into Stage 6 and the MVP.** 8 of 19 qualifying named one of the two as the blocker that mattered most; 13 of 19 already assemble fit evidence by hand |
+| **2** | ***Is this worth the money?*** | Value doubt at U4 · 4e, read as an evidence question and grouped with quality & durability doubt at U4 · 4b — the reframing is recorded in §7.11 | Lost on **C2**: loudest answer when people write freely (6 of 17 savers), nearly the quietest when the same people are made to rank (1 of 19 qualifying). Carried as a **secondary benefit** of problem 1's fix — a photograph of worn cloth is evidence about cloth — not as a second thing to build |
+| **3** | ***Can I risk it here, or should I check elsewhere?*** | The return safety net at U4 · 4d, and `new-1` — the saved item lost to a better option found elsewhere, at U5 · 5a and 5b | `new-1` lost on **C3**: 5 of the 8 savers who bought elsewhere went to a physical changing room, which makes most of it a *consequence* of problem 1 rather than a separate problem. The safety net is working rather than failing — 10 of 19 read the return policy before deciding to buy. Carried as two **constraints**: resolve the doubt inside one session, and do not weaken the return safety net |
+
+**What this framing is, and what it is not.** F1 states it plainly: *the three-problem view is
+presentation, not scope*. It shows a reader the shape of post-save hesitation without
+pretending three things are being built. Problems 2 and 3 are carried as one secondary benefit
+and two design constraints — all three already listed in §7.10 — and neither is re-scored.
+
 ### 7.7 C4 and C5, recorded for completeness
 
 The choice was decided at C3, so neither of these changed it. Both are stated because §6

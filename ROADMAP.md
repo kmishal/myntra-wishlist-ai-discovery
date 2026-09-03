@@ -122,6 +122,7 @@ Written once here so no step has to restate them.
   - *Inputs:* `analysis/ranked-table.csv`, `research/track-b-findings.md`, `research/survey/findings.md`, `synthesis/metric-decomposition.md`, the rule from step 2.1.
   - *Output:* `synthesis/problem-selection.md`.
   - *Done when:* every candidate is scored against the rule, one is chosen, and **each runner-up has a written reason it lost**. A reader asking *"why not size & fit?"* finds an answer, not a shrug.
+  - *Also done when:* the **top three problems are presented and then narrowed to one**, as `docs/open-decisions.md` **F1** requires — the table is `synthesis/problem-selection.md` §7.6a. The three-problem view is presentation, not scope: one problem is built, and the other two are carried as a secondary benefit and as design constraints.
   - *Reading the patterns:* engine-large **and** survey-corroborated **and** on a high-traffic branch → strong candidate. Engine-large, survey-silent → possibly a complaint artefact, discount it. Engine-silent, survey-vocal → our instrument failed. Everything agrees but it is not fixable by a product change → name it and set it aside with a reason (fulfilment reliability is the likely case).
 
 ---
@@ -197,7 +198,7 @@ Written once here so no step has to restate them.
 
 - [ ] **10.2 — Build the 10 slides**
   - *Inputs:* every `synthesis/` file plus `analysis/ranked-table.csv` and `research/survey/findings.md`.
-  - *Proposed allocation:* 1 metric decomposition · 2 how the engine works · 3 what it found (and that it is not price) · 4 primary research and what it changed · 5 the problem defined · 6 why this problem and not the others · 7 the solution and why this shape · 8 the MVP · 9 success metrics · 10 risks and mitigations. The evolution-of-thinking chain runs across slides 1→5 rather than taking one of its own.
+  - *Proposed allocation:* 1 metric decomposition · 2 how the engine works · 3 what it found (and that it is not price) · 4 primary research and what it changed · 5 the top three problems, narrowed to the one defined · 6 why this problem and not the other two · 7 the solution and why this shape · 8 the MVP · 9 success metrics · 10 risks and mitigations. The evolution-of-thinking chain runs across slides 1→5 rather than taking one of its own.
   - *Done when:* ≤10 slides · font 14 · no name anywhere · every title states the slide's key message, not its section name · palette checked for colour-blind readers.
 
 ---

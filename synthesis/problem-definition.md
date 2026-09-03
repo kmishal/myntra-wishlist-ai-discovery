@@ -24,6 +24,13 @@ ever computed on the survey.
 Against the candidate list: **drivers 1 and 2 — size & fit uncertainty and appearance-on-me
 uncertainty**, sitting at **U4 · 4a and 4b-ii** of the metric decomposition.
 
+**One of three, and the only one being built.** `docs/open-decisions.md` **F1** requires the
+problem section to present three problems and then narrow to one — *will it fit and look right
+on me* · *is this worth the money* · *can I risk it here, or should I check elsewhere*. The
+statement above is that one. The other two are carried into Stage 6 as a secondary benefit of
+its fix and as two design constraints, not as further things to build. The grouping, and the
+criterion each of the other two lost on, are in `synthesis/problem-selection.md` §7.6a.
+
 Everything below is one of the brief's six required elements, in its order.
 
 ---
