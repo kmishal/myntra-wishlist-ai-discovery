@@ -491,6 +491,35 @@ Inherits §8 in full, and adds three.
 
 ---
 
+### 7.11 Dated note, 3 September 2026 — value doubt, revisited
+
+**§7.8 recorded value doubt as losing on C2, and that stands.** This note does not overturn
+it; it records a reframing that came out of presenting the findings, and says what changed
+and what did not.
+
+**What changed.** Read as *"I can't afford it"*, value doubt is a price problem and Gate B
+removes it. Read as *"I can't tell whether this cloth is worth this price"*, it is an
+**evidence** problem, and it is the same question the engine's largest code — quality &
+durability doubt (28 of 191) — asks from the other end. Grouped that way, it is one of the
+three problems the Stage 4–5 review report presents to a reader, under the heading *is this
+worth the money*.
+
+**What did not change.** The instrument still contradicts itself: loudest unprompted (6 of 17
+savers phrased it as *worth*), nearly quietest when the same people rank (1 of 19). That is
+why it lost C2 and why it is not the chosen problem. Nothing here promotes it.
+
+**The practical consequence, and it is small.** The chosen problem's fix — buyer photographs
+with the wearer's size stated, plus required fabric and spec fields — already answers part of
+this one, because a photograph of worn cloth is evidence about cloth. So value doubt is
+carried into Stage 6 as a **secondary benefit of the chosen solution**, not as a second
+problem to build against. `synthesis/problem-definition.md` §6 already says this; this note
+makes the link explicit from the selection side.
+
+**What must not be read into this note:** that value doubt was re-scored, that C2 was
+re-applied, or that the choice at §7.6 is any less settled. The ranking above is unchanged.
+
+---
+
 ## 8. What must not be claimed from this file
 
 - ❌ That any of the top four fashion blockers outranks another. They are inseparable at 191

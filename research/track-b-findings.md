@@ -175,3 +175,79 @@ Two peer-reviewed academic papers directly answer Q8 but could not be verified a
 **Q5** now has four qualifying sources (Baymard 2022 usability testing, Scheibehenne et al. 2010 meta-analysis, Long et al. 2024 Alibaba field experiment, Vijayasarathy & Jones 2001 lab experiment), meeting the plan's stopping rule (2+ sources, at least one 2020+). Coverage is real but uneven: the two strongest and most current sources (Baymard, Long et al.) describe *whether and how much* people compare, not the step-by-step mechanics of comparing a personal shortlist (switching between saved items, weighing them against each other) that the question actually asks about — nobody found describes that specific behaviour directly. The one paper built exactly for that gap, Häubl & Trifts (2000), is the field's most-cited work on comparison matrices and could not be fully verified (sample size unconfirmed after extensive search) — it's logged as a lead, not a finding. **No source found is India- or fashion-specific**; the Long et al. (Alibaba) study is the closest geographic/platform analogue, and even that doesn't disclose product category. Treat Q5 as "answered at the mechanism level, not at the specific-behaviour level" — this project cannot currently cite research on *how* an Indian fashion shopper compares two or three shortlisted kurtas; it can only cite research on the general dynamics of option volume, comparison-tool usage, and consideration-set narrowing that plausibly apply.
 
 **Q4** (postponement beyond price) now has four direct sources (Baymard 2026 cart-abandonment survey, Route 2026 survey — adjacent fit, flagged as such, Xue & Jo 2023/24 hotel-booking study, Wei et al. 2021 choice-deferral lab experiment), plus two cross-listed from Q5 (Long et al. 2024, Scheibehenne et al. 2010). This meets the stopping rule on paper, but the honest read is weaker than the count suggests: **none of these sources studies fashion e-commerce, and none studies India.** The two academic sources (Xue & Jo; Wei et al.) are travel-booking and an artificial lab task respectively — both genuinely about deferral mechanics, both a real stretch from "why does an Indian shopper leave a kurta in the Myntra cart." The Baymard finding is the most directly relevant (a large, named, non-price "not ready to buy" category exists and dominates over friction-driven reasons) but it's a catch-all that can't be decomposed into our project's specific blockers (return-policy trust, quality doubt, fit uncertainty, fulfilment reliability). **No source found ties postponement directly to any of those four specific blockers our own data identified** — that connection remains this project's own inference, not something the literature confirms.
+
+---
+
+# Q-fit — Can shoppers resolve size and fit from a listing?
+
+**Added 3 September 2026, after the fact, and the reason is worth stating.** This was never
+one of the plan's six questions (§2 above covers Q1, Q2, Q4, Q5, Q8, Q9). Stage 4 then chose
+**fit and appearance-on-me confidence** as the problem, and the chosen problem had no desk
+research behind it at all — not because the literature disagreed, but because we never asked
+it to look. This pass closes that gap. Same qualification bar as everything above.
+
+---
+
+### [Q-fit] Fit uncertainty is an *information* problem, distinct from quality doubt — and it drives returns harder than quality doubt does
+
+- **Source:** Hong, Y., & Pavlou, P. A. — ["Product Fit Uncertainty in Online Markets: Nature, Effects, and Antecedents"](https://pubsonline.informs.org/doi/10.1287/isre.2014.0520), *Information Systems Research*, 25(2), 328–344
+- **Sample & method:** 160 respondents, quota sampling of online shoppers. **Note on provenance:** the sample figure is carried over from this file's earlier pass, where it was established while the paper was logged as a lead; the full text was again inaccessible in this pass (paywalled), so the finding below rests on the published abstract plus that earlier note.
+- **Date:** June 2014
+- **Finding:** Product fit uncertainty is defined as the degree to which a consumer cannot assess whether a product's attributes match their preference. It is theorised and tested as **distinct from product quality uncertainty**, and exerts **stronger positive effects on product returns**. The paper proposes two mechanisms that attenuate it: **website media (visualisation systems)** and **online product forums (collaborative shopping systems)** — and finds online product forums moderate the effect for experience goods.
+- **Transfer note:** US-centric, 2014, not fashion-specific and not India. What transfers is the *structure* of the claim — fit doubt is an information problem, and the two things that reduce it are seeing the product properly and hearing from other buyers. That is the same conclusion Track A and the survey reached independently, which is why it is recorded despite its age.
+- **Answers:** Q-fit; supports Q3 (residual uncertainty) and H3 (the information hypothesis)
+
+### [Q-fit] A size-finder tool did **not** reduce returns — its users returned slightly *more*, and the tool ranked among the least useful predictors of a return
+
+- **Source:** Patel, P. C., Karlsson, S., & Oghazi, P. — ["Fits like a glove? Knowledge and use of size finders and high-end fashion retail returns"](https://www.sciencedirect.com/science/article/pii/S2444569X25001246), *Journal of Innovation & Knowledge*, 10(5)
+- **Sample & method:** **496,365 items ordered by 75,707 customers from 113 countries, July 2015 – April 2022**, using confidential data from a Sweden-based high-end fashion e-commerce platform that introduced a size finder based on customer-supplied weight, build, hips, waist, shoulders, leg-to-torso length and body shape. Analysed with a control-function approach (country of origin as instrument) and gradient-boosted trees.
+- **Date:** September–October 2025
+- **Finding:** Customers using the size finder were **0.65% *more* likely to return an item**, not less. Machine-learning analysis ranked the size finder **among the least important features** for predicting returns. Separately, for repeat customers, each unit quarterly increase in size-finder use was associated with **+7.51% customer value the following quarter and +5.53% the quarter after**.
+- **Transfer note:** Not India, and high-end fashion specifically — a segment with different price points and return norms from Myntra's. The authors flag endogeneity (the odds ratio rises to 2.991 under the control-function approach), and the obvious confound is selection: the shoppers who reach for a size finder are the uncertain ones, who would return more anyway. **Read it as a warning about the naive fix, not as proof that fit tools fail.**
+- **Answers:** Q-fit — and it is the only source found that *disconfirms* an obvious solution, which is why it is recorded prominently rather than buried.
+
+---
+
+## The contradiction, stated rather than resolved
+
+The two sources below point in opposite directions on whether fit tooling reduces returns, and
+this file does not pick a winner:
+
+| | Direction |
+|---|---|
+| **Patel et al. (2025)**, 496,365 items — *recorded above* | Size-finder users returned **more** |
+| **Gallino & Moreno (2018)** — *lead, not recorded; see below* | Virtual fit information **reduced** returns |
+
+Three explanations are available and none is testable from here: they measure **different
+tools** (a measurement-input size finder versus a virtual fitting room), **different
+populations** (high-end versus general apparel), and one is **observational** while the other
+is **randomised**. The randomised design is the stronger evidence in principle — but its
+sample could not be established, so under this file's own bar it stays a lead.
+
+**What this means for Stage 6:** do not promise a returns reduction from a fit feature. The
+published evidence is genuinely split, and Stage 8 must instrument it rather than assume it.
+
+---
+
+## Leads found but not recorded — sample or method unverifiable
+
+- **Gallino, S., & Moreno, A. (2018).** "The Value of Fit Information in Online Retail: Evidence from a Randomized Field Experiment," *Manufacturing & Service Operations Management*, 20(4), 767–787. Customers randomly assigned to a treatment where virtual fit information is available or a control where it is not. Reported findings: offering virtual fit information **increases conversion, basket size, average price of purchased products and revisits**, while **reducing fulfilment costs from returns and home try-on** (customers ordering multiple sizes of the same product); effects stronger for more expensive products and those with more sizes available. **This is the single most on-point study found for our chosen problem** — a randomised field experiment on exactly the intervention we are considering. Excluded only because the participant/session count could not be established: INFORMS, SSRN and the HBS faculty page all returned 403 in this pass. **Chase this first if institutional access appears.**
+
+- **Kaushik, Kumar, Gupta & Dixit (2020).** "Modelling and prioritizing the factors for online apparel return using BWM approach," *Electronic Commerce Research* (Springer). **India-specific** — 34 factors identified through literature review and discussion with fashion-domain experts, prioritised using the Best–Worst Method with sensitivity analysis. Reported crucial factors: **fit and size variation, defects, "found a better product" (wisdom of purchase), wrong product delivery, lenient return policy, and value for money.** Excluded because the number of experts consulted could not be established from any accessible source. **Worth flagging loudly anyway: this would be the first India-based source in the entire desk research, and its top factors map almost exactly onto our own three — fit, worth-the-money, and losing the sale to a better option elsewhere.**
+
+- **Baymard Institute — apparel sizing benchmark.** Reports that **83% of desktop and 87% of mobile apparel sites fail to provide sufficient sizing information**, and states that in their apparel usability testing "uncertainty around sizing was a common cause for abandoning a product." Excluded because the accessible article does not state how many sites the apparel benchmark covers, nor the participant count behind the testing — and unlike the Baymard sources already recorded above (where the "top 60 sites" base was establishable), it could not be pinned down here. A pointer, not a citation.
+
+- **"Beyond Aesthetics: Functional Categorization and the Impact of Review Image Composition on Purchase Decisions,"** *Journal of Theoretical and Applied Electronic Commerce Research*. Observational sample **is** stated — over 240,000 images across 4,450 clothing products — with a reported inverted-U relationship between the proportion of holistic (full-garment-in-context) review images and sales, and a follow-up experiment finding balanced image composition raises perceived completeness, which mediates purchase intention. Not recorded because the **follow-up experiment's participant count could not be verified**, and that experiment is the half that carries the causal claim. Relevant to Stage 6: it bears directly on *which kind* of buyer photograph helps.
+
+- **"User presence in online product reviews: The dual effects on purchase intention,"** *Journal of Business Research*. Reported to analyse nearly 2,000 apparel products and to find that user photos appear on the first page of reviews 68.1% of the time, approaching 100% for best-sellers. Author list, exact sample and method could not be established from accessible sources.
+
+---
+
+## What this pass leaves unanswered
+
+**Q-fit now has two qualifying sources**, which meets the plan's stopping rule on paper — but read them honestly and the coverage is thinner than the count suggests:
+
+- **Neither is Indian, and neither is about Myntra's price tier.** One is a 2014 US study; the other is Swedish high-end fashion.
+- **The single best-matched study is a lead, not a finding** (Gallino & Moreno), purely on an unobtainable sample size. That is the bar working as designed, and it is also the bar costing us the most useful source in this pass.
+- **The diagnosis is corroborated; the fix is not.** External research agrees that fit doubt is an information problem and that the answers are visualisation and other buyers. It does **not** agree that a fit tool reduces returns — one large-sample study finds the opposite.
+- **Nothing found addresses "how it will look on me"** as distinct from "will it fit" — the appearance half of our chosen problem has no external support at all.

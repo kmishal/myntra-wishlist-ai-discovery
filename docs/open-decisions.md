@@ -12,6 +12,8 @@ Status key: `OPEN` · `LOCKED` · `PARKED` (deliberately deferred)
 
 ## Block E — Locked 31 August 2026, when the project moved past the engine
 
+*Block F rows (3 September 2026) are appended to the same table below.*
+
 These five were decided together when the work was reframed as a research programme with the engine as one instrument inside it. The execution order they feed is [`ROADMAP.md`](../ROADMAP.md).
 
 | # | Decision | LOCKED |
@@ -21,6 +23,9 @@ These five were decided together when the work was reframed as a research progra
 | **E3** | **MVP shape decided at ROADMAP Stage 7**, once the problem is chosen — not before. Unparks D2 to a scheduled step rather than an open question | 31 Aug 2026 |
 | **E4** | **Deck tool is the assistant's call.** Closes D3. Constraints unchanged: ≤10 slides, font 14, no name, message-style titles, colour-blind-safe, every link openable logged out | 31 Aug 2026 |
 | **E5** | **C3 unparked.** The metric decomposition is now ROADMAP Stage 1 and blocks the problem choice, because without it no driver can be tied to the product outcome it blocks | 31 Aug 2026 |
+| **F1** | **The deck shows the top three problems, then narrows to one.** Part 4 submits a single problem (fit and appearance-on-me confidence); the deck's problem section presents three — *will it fit / look right on me* · *is this worth the money* · *can I risk it here or check elsewhere* — and then shows why one was carried into the MVP. The three-problem view is presentation, not scope: the MVP addresses one | 3 Sep 2026 |
+| **F2** | **Track B was extended to cover fit**, which was never in its original six questions. `research/track-b-findings.md` §Q-fit carries two qualifying sources and four leads. The diagnosis is corroborated externally; the fix is not — one 496,365-item study found size-finder users returned *more*. Stage 6 must not promise a returns reduction, and Stage 8 must instrument it | 3 Sep 2026 |
+| **F3** | **Brief question 1 (why users add to wishlist) is answered by the survey's Q8 as a declared proxy**, alongside two non-Indian published sources — see `analysis/hypothesis.md` §Q1. The survey never asked it directly; that is recorded as a scoping miss inherited from the engine handoff, with the one question that would close it written down | 3 Sep 2026 |
 
 **One consequence worth carrying:** the business metric is **user-level** — *"% of users who purchase at least one item from their wishlist within 30 days"* — not per-item conversion. A fix that nudges every saved item is worth less than one that gets each user over the line on their single most-likely item inside the window. That distinction decides which problem is worth solving.
 

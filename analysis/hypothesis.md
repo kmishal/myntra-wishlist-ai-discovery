@@ -146,10 +146,46 @@ sale (Mastercard/Harris Poll 2025).
 
 *Why do users add fashion products to their wishlist?*
 
-**Track A is silent on this, and that silence is structural.** People post about what went
-wrong. Nobody narrates the moment they saved something. Wishlist is named in 47 of 12,215
-probe items (0.38%), and of the 435 coded mentions only 5 fashion mentions come from an item
-that mentions a wishlist at all. There is no honest Track A answer here.
+Three instruments reach this question, and each reaches it differently. They are reported
+separately below and never pooled.
+
+**Track A is silent, and that silence is structural.** People post about what went wrong.
+Nobody narrates the moment they saved something. Wishlist is named in 47 of 12,215 probe
+items (0.38%), and of the 435 coded mentions only 5 fashion mentions come from an item that
+mentions a wishlist at all. There is no honest Track A answer here.
+
+**The survey reaches it indirectly, and this is the only Indian evidence the project has on
+Q1.** The form never asks why an item was saved. That is a scoping decision inherited from
+`analysis/handoff-to-part-3.md`, whose four rival explanations are all about what *blocks* a
+purchase — so the form was built to adjudicate those, and Q1 was never on its list.
+`research/survey/form-spec.md` §4 goes straight from *"What was it?"* (Q4) to *"why didn't
+you buy it?"* (Q5) with nothing in between. One extra question would have covered it.
+
+Q8 is the closest the form gets. It asks what a save *leads to*, which is a usable proxy for
+what a save is *for*. **Base: 19 qualifying respondents.**
+
+| What they say usually happens after they save something | Of 19 |
+|---|---|
+| I go looking for reviews, photos, or what other people said | **9** |
+| I wait for it to go on sale | 5 |
+| None of these | 2 |
+| I try to see it in a shop first | 1 |
+| I've had a bad experience before, so I take my time | 1 |
+| I just stop wanting it | 1 |
+
+Two further respondents answered Q3 with *"No — if I save it, I buy it"*. They are the
+control group and never saw the open box.
+
+**Read as an answer to Q1: a save is a deferral with a task attached.** Nine of nineteen save
+in order to go and check something. Five save to wait on a price. Exactly one describes the
+wanting evaporating — which is worth noting against driver 14 (*desire faded*), the driver
+this instrument was most likely to inflate.
+
+**Three caveats travel with that table and none can be removed.** It is self-reported, where
+Track A's segments were inferred from described behaviour — the two are different
+measurements and must not be pooled. It is prompted: the five options are ours, taken from
+`analysis/segments.md`. And it asks what people *usually* do, not why they saved one
+particular thing. It is a proxy, and it is labelled as one wherever it is used.
 
 **Track B, two qualifying sources, neither Indian:**
 
@@ -162,12 +198,26 @@ Read together: the dedicated wishlist is used by the people who have already com
 emotionally, which would make a wishlist add a *stronger* signal than a cart add — not a
 weaker one. That is a testable claim, and nothing in this project tests it.
 
-**What this does not support.** Any statement about why *Indian* shoppers save. The one
-directly on-topic study found — a grounded-theory piece on wish-list motivations where an
-emergent "psychological safety" factor (return policy, delivery reliability) outscored
-utilitarian, hedonic and social value — could not be cited: authors, journal, year and
-country were all unobtainable behind two blocked repositories. It is logged as a lead in
-`research/track-b-findings.md`, not counted as a finding.
+**The two instruments that can speak do not contradict each other.** The survey's *save to go
+and check* (9 of 19) and *save to wait on a price* (5 of 19) point the same way as the UK
+survey's *considering for a future purchase* (39%) and *tracking a price drop* (22%).
+Different instruments, different bases, no shared table — but the direction agrees, and that
+agreement is worth more than either alone.
+
+**What this does not support.** Any *cited* statement about why Indian shoppers save: Track B
+has no Indian source. The survey's respondents are Indian, but they are a self-selected
+personal network of 19, and Q8 is a proxy — it says what a save leads to, not why it was
+made. The one directly on-topic study found — a grounded-theory piece on wish-list
+motivations where an emergent "psychological safety" factor (return policy, delivery
+reliability) outscored utilitarian, hedonic and social value — could not be cited: authors,
+journal, year and country were all unobtainable behind two blocked repositories. It is logged
+as a lead in `research/track-b-findings.md`, not counted as a finding.
+
+**What would close this properly.** One direct question, asked of the same population:
+*"Think of the last thing you saved and didn't buy straight away — why did you save it
+instead of buying it then?"* That is a single field on the existing form and would convert
+the proxy above into a direct answer. Recorded here as a known gap rather than presented as
+solved.
 
 ---
 

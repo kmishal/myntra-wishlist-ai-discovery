@@ -136,4 +136,26 @@ for a link testable *logged out*, so the page has to be shared from its own shar
 before it meets that bar, and then opened in a logged-out browser to confirm. That check
 has not been done — it needs a human with a browser.
 
+## 11. Working artefacts from the Stage 4–5 review (3 September 2026)
+
+Two published pages built while reviewing the problem choice. **Neither is a graded
+deliverable** — Deliverable 1 is the results page in §10. These are reading material for the
+deck, and they are recorded here so the URLs are not lost with the session that made them.
+
+| Page | What it holds | URL |
+|---|---|---|
+| **The Four-Way Tie** | All 14 blockers in one chart with the top four bracketed as inseparable; the say-versus-choose gap; what people do instead | <https://claude.ai/code/artifact/6084ec00-9eaf-45d7-a802-0d4703342ad3> |
+| **Three Unanswered Questions** | The merged top-three report — why items get saved, the three problems, the full derivation from 14 blockers down to 3, and the open decisions | <https://claude.ai/code/artifact/d8e22898-45b5-412c-81fe-6bb8684b670a> |
+
+Both are **private until shared**, exactly like the page in §10. Neither has been verified
+logged out.
+
+**Unresolved, and it matters before any republish:** §10 names
+`docs/publish/saved-not-bought.html` as the source of the live link, but
+`scripts/sync_publish.py` defaults to `docs/publish/saved-not-bought-v2.html`. Both files
+exist and both were re-synced on 3 September 2026, so they agree — but which one sits behind
+the live URL has not been established.
+
+---
+
 Plain-English definitions of any unfamiliar term: `docs/glossary.md`.
