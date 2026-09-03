@@ -538,6 +538,90 @@ re-applied, or that the choice at §7.6 is any less settled. The ranking above i
 
 ---
 
+## 7A. RICE, applied afterwards as a cross-check *(added 3 September 2026)*
+
+**Why this exists.** The choice at §7.6 was made by applying five criteria in a stated priority
+order and stopping at the first one that separated the candidates — not by scoring. A reader
+who prioritises with **RICE** (Reach × Impact × Confidence ÷ Effort, the scoring model Intercom
+published and ProductPlan documents) will want to know whether that ordering is a property of
+the evidence or an artefact of our method. This section answers that by running RICE over the
+same candidates and reporting what it says, including where it disagrees.
+
+**It does not replace anything.** `docs/open-decisions.md` **C2** rejected a weighted score
+inside the engine's ranked table, and that stands — this is a separate artefact, computed
+after the decision, on the selection candidates rather than on the driver table. If the two
+ever conflict, §7.6 wins and the conflict gets written down.
+
+### 7A.1 The point system, declared before any score is given
+
+Every input below is either a count from the survey (base stated) or a judgement mapped to a
+stated threshold. **The thresholds are ours and are labelled `[assumed]`.** RICE's own
+documentation is explicit that all four inputs are estimates; the thresholds exist so that a
+reader can check we applied them consistently rather than tuned them to a result.
+
+| Factor | RICE asks | What we substitute, and why | Scale |
+|---|---|---|---|
+| **Reach** | How many people, in a period | We have no Myntra traffic figure, so the proxy is **how many of the 19 qualifying respondents said the blocker was true of them** (Q10, tick-all-that-apply). Counted **per person** — someone who ticked both *fit* and *look on me* counts once, never twice | The count itself, 0–19 |
+| **Impact** | How much it matters to each | Q11 asked which single ticked blocker **mattered most** (base 19 qualifying). RICE's own five-point scale, anchored to that count `[assumed]`: **3** = 8 or more · **2** = 4–7 · **1** = 2–3 · **0.5** = 1 · **0.25** = 0 | 3 / 2 / 1 / 0.5 / 0.25 |
+| **Confidence** | How sure we are | RICE's three bands, anchored to how many of the four instruments speak `[assumed]`: **100%** = three or more speak and agree · **80%** = two speak · **50%** = one speaks. **Then one band is deducted** where the evidence is primed or an instrument contradicts itself | 100% / 80% / 50% |
+| **Effort** | Person-months | We cannot estimate Myntra's engineering, so the proxy is the **speed band already assigned to each leaf** in `metric-decomposition.md` §6c `[assumed]`: **Fast = 1** · **Medium = 3** · **Slow = 9**. The leaf used is the one that actually resolves the doubt, not the cheapest one available | 1 / 3 / 9 |
+
+Two rules held throughout, both inherited from §8 and from `ROADMAP.md`:
+
+- **No percentage is computed on the survey.** Reach is a count against a named base, never a rate.
+- **Counts from different instruments are never added.** The engine's mention counts appear
+  nowhere in this scoring. Every Reach and Impact figure below comes from the survey alone,
+  on one base — 19 qualifying respondents.
+
+### 7A.2 The scores
+
+Reach and Impact are counted from `research/survey/responses.csv`; the union figures were
+recomputed from the file rather than read off a table, because Q10's options overlap.
+
+| Problem | Reach *(of 19 qualifying)* | Impact *(Q11 decisive)* | Confidence | Effort | **RICE** |
+|---|---|---|---|---|---|
+| **1 — Will it fit, and look right on me?** | **12** ticked *fit* or *look on me*, counted once each | 8 chose one of the two → **3** | 3 instruments speak, **less one band for priming** → **80%** | Three **Fast** leaves — size-chart completeness, buyer-photo coverage, one-tap fit feedback → **1** | **28.8** |
+| **2 — Is this worth the money?** | **12** ticked *worth the price* or *quality and fabric*, counted once each | 3 chose one of the two → **1** | The survey contradicts itself — loudest written freely, near-quietest when ranked → **50%** | 4b-iii, required fabric and spec fields, **Fast** → **1** | **6.0** |
+| *Availability gap — scored for comparison, not one of the three* | **8** ticked *my size or colour was sold out* | 3 chose it → **1** | 3 instruments speak, less one band for priming → **80%** | Back-in-stock alert, **Fast** → **1** | **6.4** |
+| **3 — Can I risk it here, or check elsewhere?** | **3** ticked *couldn't return it without a hassle* | 1 chose it → **0.5** | Consistent but thin, and the engine has no code for losing a sale to a rival listing → **50%** | 5a-ii, going to a shop to try on, **Slow** → **9** | **0.08** |
+
+`new-1` — the saved item lost to a better option found elsewhere — **cannot be scored on this
+base and is not given an invented one.** Q10 never offered it as an option, so there is no
+Reach figure out of 19 for it. That absence is the instrument gap §7.2 already recorded, not
+evidence the problem is small: 8 of 17 savers completed the purchase somewhere else. Scoring it
+against a different base would put two denominators in one table, which the project's rules
+forbid.
+
+### 7A.3 What the cross-check says
+
+- **The ordering does not change.** Problem 1 scores **28.8**, roughly **4.5×** the next
+  candidate. It leads on *every one of the four factors at once* — most people affected,
+  most often decisive, best-evidenced, and cheapest to build. When one option wins every
+  factor, no set of weights can reverse it, which is the useful result here: the §7.6 choice
+  is not an artefact of having applied criteria in a particular order.
+- **One disagreement, and it is small.** RICE puts the availability gap (**6.4**) marginally
+  above problem 2 (**6.0**), because a back-in-stock alert is cheap and 3 people named
+  sold-out as decisive against 3 for worth-and-quality. §7.8 reached the same place in words —
+  it calls availability *"the cheapest adjacent win"* — so the two methods agree on substance
+  and differ only on which gets printed second. **§7.6 is unchanged and problem 2 keeps its
+  place**, because F1's three are grouped by the question the shopper is left holding, and
+  "my size was gone" is not a doubt to resolve — it is a gate that has already closed.
+- **The gap between 28.8 and 6.4 is not a measurement.** It is the product of one real count
+  and three judgements on scales we set. It supports *"clearly first"*. It does not support
+  *"4.5 times better"*, and that phrasing appears nowhere.
+
+### 7A.4 What must not be claimed from this section
+
+- ❌ **That the project prioritised with RICE.** It did not. The decision was made at §7.6 by
+  the rule written before the survey was read; this was computed afterwards and changes nothing.
+- ❌ **That these scores are measurements.** Reach is a real count. Impact, Confidence and
+  Effort are judgements mapped to thresholds we invented and labelled.
+- ❌ **That a higher score means a better solution.** RICE ranks *problems* here, and the
+  Effort proxy describes the speed of a leaf in the decomposition, not a build estimate for
+  anything in Stage 6.
+
+---
+
 ## 8. What must not be claimed from this file
 
 - ❌ That any of the top four fashion blockers outranks another. They are inseparable at 191

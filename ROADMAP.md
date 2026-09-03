@@ -123,6 +123,7 @@ Written once here so no step has to restate them.
   - *Output:* `synthesis/problem-selection.md`.
   - *Done when:* every candidate is scored against the rule, one is chosen, and **each runner-up has a written reason it lost**. A reader asking *"why not size & fit?"* finds an answer, not a shrug.
   - *Also done when:* the **top three problems are presented and then narrowed to one**, as `docs/open-decisions.md` **F1** requires — the table is `synthesis/problem-selection.md` §7.6a. The three-problem view is presentation, not scope: one problem is built, and the other two are carried as a secondary benefit and as design constraints.
+  - *Cross-check (F4):* the same three are re-scored with **RICE** in §7A, thresholds declared before the scores and labelled `[assumed]`. It is run after the decision to test whether the ordering survives a different method — it does. C2's ban on a combined score inside the engine's ranked table is untouched.
   - *Reading the patterns:* engine-large **and** survey-corroborated **and** on a high-traffic branch → strong candidate. Engine-large, survey-silent → possibly a complaint artefact, discount it. Engine-silent, survey-vocal → our instrument failed. Everything agrees but it is not fixable by a product change → name it and set it aside with a reason (fulfilment reliability is the likely case).
 
 ---

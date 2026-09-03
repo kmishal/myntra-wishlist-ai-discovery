@@ -5,7 +5,7 @@ This folder holds **the thinking**, not the workings. The four instruments each 
 | File | What it is | Brief part | ROADMAP stage |
 |---|---|---|---|
 | `metric-decomposition.md` | The tree from *"% of users who buy ≥1 saved item in 30 days"* down to product outcomes and behaviours, with every ranked driver tagged to the branch it blocks | Part 2 | 1 |
-| `problem-selection.md` | The selection rule (written *before* the survey is read), the scores, the top three problems narrowed to the chosen one (§7.6a), and why each runner-up lost | — | 2, 4 |
+| `problem-selection.md` | The selection rule (written *before* the survey is read), the scores, the top three problems narrowed to the chosen one (§7.6a), why each runner-up lost, and a RICE cross-check that re-runs the choice as a score (§7A) | — | 2, 4 |
 | `problem-definition.md` | Target segment · product outcome · root cause · existing workarounds · user value · business value, plus the evolution-of-thinking chain | Part 4 | 5 |
 | `solution-options.md` | 3–4 genuinely different options, scored, and the one chosen with its rationale | Part 5 | 6 |
 | `success-metrics.md` | Leading and guardrail metrics, each with a definition *and* a reason it was chosen | Part 6 | 8 |
