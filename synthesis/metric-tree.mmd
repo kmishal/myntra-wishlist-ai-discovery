@@ -1,0 +1,58 @@
+flowchart LR
+  M["<b>% of users who buy ≥1 saved item<br/>within 30 days of the save</b><br/>= U1 × U2 × U3 × U4 × U5 × U6"]
+
+  M --- U1["<b>U1</b> Intent presence"]
+  M --- U2["<b>U2</b> Return"]
+  M --- U3["<b>U3</b> Viable candidate<br/>HARD GATE"]
+  M --- U4["<b>U4</b> Doubt resolution<br/>148 · 77.5%"]
+  M --- U5["<b>U5</b> Chosen here"]
+  M --- U6["<b>U6</b> Checkout completion<br/>unmeasured"]
+
+  U1 --- N1a["1a Save-motive legibility"]
+  U1 --- N1b["1b Inspiration-only users"]
+  U1 --- N1c["1c Gift savers"]
+
+  U2 --- N2a["2a Self-initiated"]
+  U2 --- N2b["2b Notified"]
+  U2 --- N2c["2c Organic re-encounter"]
+
+  U3 --- N3a["3a Still listed"]
+  U3 --- N3b["3b In their size or variant"]
+  U3 --- N3c["3c Deliverable to pincode"]
+
+  U4 --- N4a["<b>4a Fit confidence</b><br/>27 · 14.1% · item-scoped"]
+  U4 --- N4b["4b Product-truth confidence<br/>42 · 22.0% · item-scoped"]
+  U4 --- N4c["4c Evidence sufficiency<br/>7 · 3.7%"]
+  U4 --- N4d["4d Service confidence<br/>61 · 31.9% · account-scoped<br/>contested, may sit at U5"]
+  U4 --- N4e["4e Value confidence<br/>11 · 5.8%"]
+
+  U5 --- N5a["5a Off-platform verification leak"]
+  U5 --- N5b["5b Substitute capture<br/>12 · 6.3%"]
+  U5 --- N5c["5c Price competitiveness<br/>OUT OF BOUNDS"]
+
+  U6 --- N6a["6a Cart to payment start"]
+  U6 --- N6b["6b Payment success rate"]
+  U6 --- N6c["6c Address / serviceability"]
+
+  N4a --- L1["4a-i Size-chart completeness<br/>Fast"]
+  N4a --- L2["4a-ii Per-brand size consistency<br/>Slow"]
+  N4a --- L3["4a-iii Fit-feedback coverage<br/>Fast"]
+  N4a --- L4["4a-iv Size-recommendation accuracy<br/>Medium"]
+
+  N4b --- L5["<b>4b-ii Customer-photo coverage</b><br/>Fast"]
+  N4b --- X1["4b-i Photo fidelity"]
+  N4b --- X2["4b-iii Material / spec completeness"]
+
+  classDef root fill:#1C1A24,stroke:#1C1A24,color:#FFFFFF
+  classDef ours fill:#FBEAF1,stroke:#A81D5D,stroke-width:2px,color:#1C1A24
+  classDef leaf fill:#FFFFFF,stroke:#A81D5D,stroke-width:1.5px,color:#1C1A24
+  classDef gate fill:#FBF0E6,stroke:#B4531A,stroke-width:2px,color:#1C1A24
+  classDef dim fill:#F4F2F7,stroke:#CFC9D8,color:#55505F
+
+  class M root
+  class U4,N4a ours
+  class L1,L2,L3,L4,L5 leaf
+  class U3 gate
+  class U1,U2,U5,U6 dim
+  class N1a,N1b,N1c,N2a,N2b,N2c,N3a,N3b,N3c dim
+  class N4b,N4c,N4d,N4e,N5a,N5b,N5c,N6a,N6b,N6c,X1,X2 dim
