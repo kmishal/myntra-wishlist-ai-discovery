@@ -153,6 +153,7 @@ Written once here so no step has to restate them.
   - *Inputs:* `synthesis/problem-definition.md`, `analysis/workaround-themes.md`.
   - *Output:* `synthesis/solution-options.md`.
   - *Done when:* the options differ in mechanism, not just in wording, and none relies on a discount, coupon or cashback.
+  - *Started 3 Sep 2026 — inputs written, options not yet.* The file holds the job statement with a count under every clause, the four inherited constraints, the two levers (intercept at the save · earn the return with new evidence), a market scan marked for crowding, and the evidence gap that cannot be closed — the survey never asked *where* the hunting happens. **This step stays unticked until the 3–4 options themselves are written.**
 
 - [ ] **6.2 — Pick one, with the rationale shown**
   - *Done when:* the chosen option is scored against the same criteria as the rejected ones, and each rejection has a stated reason. Options rejected *on the constraint* are worth showing rather than hiding.
