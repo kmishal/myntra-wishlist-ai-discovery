@@ -394,9 +394,9 @@ did not reach the floor: it failed C1 first.
 
 > **The problem this project will solve:**
 >
-> **After saving a fashion item they already want, the shopper still cannot tell from the
-> listing how it will fit or how it will look on a body like theirs — so they either
-> assemble that evidence themselves, off the platform, or the save simply sits there.**
+> **The shopper wants the item, but the listing cannot tell them how it will fit or how it
+> will look on a body like theirs — so they save it instead of buying, and either assemble
+> that evidence themselves, off the platform, or the save simply sits there.**
 
 Named against the candidate list: **drivers 1 and 2 — size & fit uncertainty and
 appearance-on-me uncertainty**, scored jointly on the terms declared in §7.3, sitting at

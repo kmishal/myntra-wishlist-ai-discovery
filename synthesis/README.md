@@ -4,7 +4,9 @@ This folder holds **the thinking**, not the workings. The four instruments each 
 
 | File | What it is | Brief part | ROADMAP stage |
 |---|---|---|---|
+| `problem-statement.md` | **Read this first.** The locked problem, consolidated onto one page — statement · job · segment · root cause · the branch it sits on · the evidence in three separated tiers · what is scope and what is carried · the four constraints · what is assumed rather than proven. Decides nothing; every decision in it was made and shown in the two files below | Parts 2 + 4 | 5 |
 | `metric-decomposition.md` | The tree from *"% of users who buy ≥1 saved item in 30 days"* down to product outcomes and behaviours, with every ranked driver tagged to the branch it blocks | Part 2 | 1 |
+| `metric-tree.mmd` | The same tree as a Mermaid diagram — every level-2 node, plus level 3 on the two branches the chosen problem sits on (4a and 4b-ii). Paste into any Mermaid renderer; not a second source of truth, `metric-decomposition.md` is | Part 2 | 1 |
 | `problem-selection.md` | The selection rule (written *before* the survey is read), the scores, the top three problems narrowed to the chosen one (§7.6a), why each runner-up lost, and a RICE cross-check that re-runs the choice as a score (§7A) | — | 2, 4 |
 | `problem-definition.md` | Target segment · product outcome · root cause · existing workarounds · user value · business value, plus the evolution-of-thinking chain | Part 4 | 5 |
 | `solution-options.md` | 3–4 genuinely different options, scored, and the one chosen with its rationale | Part 5 | 6 |

@@ -15,11 +15,12 @@ ever computed on the survey.
 
 ## 0. The problem, stated once
 
-> **After saving a fashion item they already want, the shopper still cannot tell from the
-> listing how it will fit or how it will look on a body like theirs. So they go and assemble
-> that evidence themselves — from other buyers' photographs, from a friend, from a per-brand
-> size map they keep in their head, or from a changing room — and the save waits until they
-> do, or dies while they are doing it.**
+> **The shopper wants the item. What stops them buying it now is that the listing cannot tell
+> them how it will fit, or how it will look on a body like theirs. So they save it — not as a
+> wish, but as a way of holding the item open — and go and assemble that evidence themselves:
+> from other buyers' photographs, from a friend, from a per-brand size map they keep in their
+> head, or from a changing room. The save waits until they find it, or dies while they are
+> looking.**
 
 Against the candidate list: **drivers 1 and 2 — size & fit uncertainty and appearance-on-me
 uncertainty**, sitting at **U4 · 4a and 4b-ii** of the metric decomposition.
@@ -30,6 +31,56 @@ on me* · *is this worth the money* · *can I risk it here, or should I check el
 statement above is that one. The other two are carried into Stage 6 as a secondary benefit of
 its fix and as two design constraints, not as further things to build. The grouping, and the
 criterion each of the other two lost on, are in `synthesis/problem-selection.md` §7.6a.
+
+### The direction of the arrow
+
+The statement above leads with the **cause** — the doubt is what stops the purchase, and the
+save is the holding action it produces. It was reworded to do so on 3 September 2026; it
+previously opened *"After saving a fashion item they already want…"*, which gave only the
+sequence. Part 1 of the brief asks for both, in three of its ten questions:
+
+- **Q1 — *"Why do users add fashion products to their wishlist?"*** → the cause.
+- **Q3 — *"What uncertainties remain after users have identified a product they like?"*** → the
+  residual doubt.
+- **Q4 — *"What causes users to postpone a purchase?"*** → the cause again, from the other side.
+
+Stated as a cause:
+
+> **The shopper wants the item. The doubt is what stops them buying it now. Saving is what
+> they do instead — a way of holding the item open while they go and get the evidence the
+> listing did not give them.**
+
+**The survey asks this head-on, and both of its key questions are about the moment of *not*
+buying** — not about browsing, and not about wishlists in general. Q5 is the open box: *"So —
+why didn't you buy it?"* Q10 is the prompted list: *"Thinking of times you saved something and
+didn't buy it — which of these were true?"* Against Q10, **12 of 19** ticked *wasn't sure it
+would fit* or *wasn't sure how it would look on me*, counted once per person. Against Q11 —
+*of the ones you ticked, which one mattered most?* — **8 of 19** named one of the two.
+
+**What stops this being a settled fact, stated plainly:**
+
+- It is **self-report, prompted from a list, on 19 self-selected respondents** — not observed
+  behaviour.
+- **U1, intent presence, is unmeasured.** Nothing in telemetry separates *"I want this"* from
+  *"remember this"*, and no observed data ties a particular save to a particular doubt.
+- **The engine cannot help here, by construction.** Only 5 of 191 fashion mentions come from
+  items that name a wishlist at all. `docs/architecture.md` routes Q1 — *why users add to
+  wishlist* — to Track B for exactly this reason: almost nobody narrates why they saved
+  something.
+
+**One published finding sits beside this, in its own tier and not merged with ours.** GWI's
+*Zeitgeist: Online Purchase Decisions* (UK; 2,549 respondents on this question; November 2023)
+reports the top stated reason for using a wish list as *considering an item for a future
+purchase* (39%), then *tracking it for a price drop* (22%). Fit doubt is not named.
+
+> **This is not a contradiction and must not be reported as one.** GWI asks why people use the
+> *feature* in general. Our survey asks why one *specific saved item* went unbought. Different
+> questions, different populations, different evidence tiers. Both are recorded; neither is
+> merged into the other, and the UK figures are not transferred to India.
+
+**Carry the direction as: supported by what people say, unconfirmed by what we can watch.**
+
+---
 
 Everything below is one of the brief's six required elements, in its order.
 
