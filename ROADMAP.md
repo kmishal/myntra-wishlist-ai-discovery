@@ -29,7 +29,8 @@ Written once here so no step has to restate them.
 | **Stage 2** — Selection rule | **Done, pre-survey.** Two gates, five criteria, tiered scoring in `synthesis/problem-selection.md`; 12 of 14 drivers carried forward |
 | **Stage 4** — the choice | **Done.** `synthesis/problem-selection.md` §7. Fourteen candidates scored (twelve drivers + two the free text raised). Chosen: **fit and appearance-on-me confidence** — the shopper cannot tell from the listing how it will fit or look on a body like theirs. Decided at C3, buildability. Every runner-up has a written losing criterion |
 | **Stage 5** — the problem defined *(Part 4)* | **Done.** `synthesis/problem-definition.md`. All six required elements evidenced, the segment settled as a **behaviour** (savers who verify) with the reason no demographic is named, and the five-stage evolution-of-thinking chain |
-| **Parts 5–7 and the deck** | **Not started** |
+| **Stage 10** — the deck *(Deliverable 2)* | **Part-built.** `deck/deck.html` → `deck/deck.pdf`, ten slides at 16:9. Slides 1–6 written in full from the finished stages; 7–10 are marked shells waiting on Stages 6–9. Engine diagram drawn. `deck/check-deck.py` passes |
+| **Parts 5–7** | **Not started** — Stage 6 solution options is the next unticked step |
 
 **The finding the whole roadmap has to resolve:** the top four fashion blockers — return safety net unreliable (14.7%), quality & durability doubt (14.7%), size & fit uncertainty (14.1%), fulfilment track record (12.6%) — are **statistically inseparable at n=191**, and severity was dropped, so nothing in the engine breaks the tie. Choosing one is a judgement call the rest of this roadmap has to make defensible. Price is 3.1% of fashion mentions; the expected story was price, and it is not price.
 
@@ -195,13 +196,16 @@ Written once here so no step has to restate them.
 
 ## Stage 10 — The deck *(Deliverable 2)*
 
-- [ ] **10.1 — Draw the "how the engine works" diagram**
-  - *Why:* Deliverable 1 requires one slide explaining the engine, and no diagram exists. **Unblocked — can be done any time.**
+- [x] **10.1 — Draw the "how the engine works" diagram**
+  - *Why:* Deliverable 1 requires one slide explaining the engine, and no diagram existed.
+  - *Output:* `synthesis/engine-pipeline.mmd` — the eleven stages with the funnel on them, Mermaid, matching `synthesis/metric-tree.mmd`'s palette. Redrawn in HTML/CSS on deck slide 2 so it prints at exact type size.
 
-- [ ] **10.2 — Build the 10 slides**
-  - *Inputs:* every `synthesis/` file plus `analysis/ranked-table.csv` and `research/survey/findings.md`.
-  - *Proposed allocation:* 1 metric decomposition · 2 how the engine works · 3 what it found (and that it is not price) · 4 primary research and what it changed · 5 the top three problems, narrowed to the one defined · 6 why this problem and not the other two · 7 the solution and why this shape · 8 the MVP · 9 success metrics · 10 risks and mitigations. The evolution-of-thinking chain runs across slides 1→5 rather than taking one of its own.
-  - *Done when:* ≤10 slides · font 14 · no name anywhere · every title states the slide's key message, not its section name · palette checked for colour-blind readers.
+- [~] **10.2 — Build the 10 slides** *(slides 1–6 written; 7–10 are shells)*
+  - *Inputs:* every `synthesis/` file plus `analysis/ranked-table.csv`, `research/survey/findings.md`, and the market-context findings added to `research/track-b-findings.md`.
+  - *Output:* `deck/deck.html` → `deck/deck.pdf` (13.333in × 7.5in, ten pages). Checker: `deck/check-deck.py`.
+  - *Allocation as built:* 1 the opportunity and the metric decomposed · 2 how the engine works · 3 what it found, and that it is not price · 4 where the survey confirmed the engine and where it broke it · 5 the problem and who has it · 6 the problem-framing canvas, three problems narrowed to one · 7 solution rationale *(shell)* · 8 the MVP *(shell)* · 9 success metrics *(shell)* · 10 risks and rollout *(shell)*. The evolution-of-thinking chain runs across slides 1→6.
+  - *Structure decisions taken from four top-graded cohort decks:* market context and a "why now" · a six-box problem-framing canvas · an engine-versus-primary-research verdict table · a behavioural persona card · opportunity sizing labelled `[assumed]` · a phased rollout folded into the risks slide · a section nav strip. Recorded as decision G1 in `docs/open-decisions.md`.
+  - *Done when:* ≤10 slides · no text below 14pt · no name anywhere · every title states the slide's key message · palette checked for colour-blind readers. **The first four hold now** (`python3 deck/check-deck.py` passes; contrast checked at AA). The step stays open until slides 7–10 carry real content.
 
 ---
 

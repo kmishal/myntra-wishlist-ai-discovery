@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saved, Not Bought</title>
+<style>
+/* ---------------------------------------------------------------------------
+   SLIDE GEOMETRY AND THE FONT-14 RULE
+   The slide is 13.333in x 7.5in — the standard 16:9 deck page. At 96dpi that
+   is 1280 x 720 px, so 1pt = 1.3333px on this canvas.
+   The brief requires font size 14. --fs-body is therefore 18.67px, which IS
+   14pt at this page size. NOTHING on any slide is smaller than --fs-body.
+   Sizes above it are used only for slide titles and stat callouts.
+--------------------------------------------------------------------------- */
+:root{
+  --pt: 1.33333px;
+  --fs-body: 18.67px;      /* 14pt — the floor. Never go below this. */
+  --fs-title: 26.67px;     /* 20pt */
+  --fs-stat: 42.67px;      /* 32pt */
+  --fs-stat-sm: 30.67px;   /* 23pt */
+
+  --ink:#1C1A24;
+  --muted:#55505F;
+  --accent:#A81D5D;
+  --accent-bg:#FBEAF1;
+  --warm:#B4531A;
+  --warm-bg:#FBF0E6;
+  --quiet-bg:#F4F2F7;
+  --line:#CFC9D8;
+  --paper:#FFFFFF;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:#6E6878;}
+body{
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:var(--fs-body);
+  line-height:1.28;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+.slide{
+  position:relative;
+  width:1280px;height:720px;
+  background:var(--paper);
+  margin:24px auto;
+  padding:26px 40px 44px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+/* --- slide furniture ---------------------------------------------------- */
+.eyebrow{
+  font-size:var(--fs-body);
+  letter-spacing:.10em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;
+  margin-bottom:4px;
+}
+h1{
+  font-size:var(--fs-title);
+  line-height:1.16;
+  font-weight:700;
+  margin:0 0 10px;
+  max-width:1180px;
+  letter-spacing:-.01em;
+}
+h1 em{font-style:normal;color:var(--accent);}
+
+.nav{
+  position:absolute;left:40px;right:40px;bottom:14px;
+  display:flex;gap:0;align-items:center;
+  border-top:1px solid var(--line);
+  padding-top:8px;
+  font-size:var(--fs-body);
+  color:#6E6878;
+}
+.nav span{padding-right:14px;margin-right:14px;border-right:1px solid var(--line);white-space:nowrap;}
+.nav span:last-child{border-right:none;}
+.nav .on{color:var(--accent);font-weight:700;}
+.pageno{position:absolute;right:40px;bottom:14px;padding-top:8px;font-size:var(--fs-body);color:#6E6878;background:var(--paper);padding-left:10px;}
+
+.body{flex:1;min-height:0;overflow:hidden;}
+
+/* --- generic blocks ------------------------------------------------------ */
+.row{display:flex;gap:11px;}
+.col{flex:1;min-width:0;}
+.card{
+  background:var(--quiet-bg);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:9px 11px;
+}
+.card.accent{background:var(--accent-bg);border-color:var(--accent);}
+.card.warm{background:var(--warm-bg);border-color:var(--warm);}
+.card h3{
+  margin:0 0 5px;font-size:var(--fs-body);font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--accent);
+}
+.card.warm h3{color:var(--warm);}
+.card p{margin:0 0 5px;}
+.card p:last-child{margin-bottom:0;}
+
+.lede{font-size:var(--fs-body);max-width:1150px;margin:0 0 12px;}
+.tiny-note{color:var(--muted);}
+strong.hi{color:var(--accent);}
+
+.stat{font-size:var(--fs-stat);font-weight:700;line-height:1;letter-spacing:-.02em;}
+.stat-sm{font-size:var(--fs-stat-sm);font-weight:700;line-height:1;letter-spacing:-.02em;}
+.statlabel{display:block;margin-top:5px;font-size:var(--fs-body);font-weight:400;color:var(--muted);line-height:1.2;}
+
+table{border-collapse:collapse;width:100%;font-size:var(--fs-body);}
+th,td{text-align:left;padding:4px 9px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font-size:var(--fs-body);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);}
+tr:last-child td{border-bottom:none;}
+td.v{font-weight:700;white-space:nowrap;}
+
+.tier{border-left:4px solid var(--line);padding-left:11px;}
+.tier b{display:block;font-size:var(--fs-body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+.tier.ours{border-left-color:var(--accent);}
+.tier.survey{border-left-color:var(--warm);}
+.tier.cited{border-left-color:#5C6BC0;}
+.tier.inline b{display:inline;text-transform:uppercase;}
+.tier.inline{margin-bottom:2px;}
+
+blockquote{
+  margin:0;padding:9px 13px;
+  background:var(--accent-bg);
+  border-left:4px solid var(--accent);
+  border-radius:0 5px 5px 0;
+}
+blockquote p{margin:0;}
+.quote{color:var(--ink);font-style:italic;}
+.attrib{color:var(--muted);font-style:normal;}
+
+a{color:var(--accent);}
+.linkbar{margin-top:9px;font-size:var(--fs-body);}
+.linkbar a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent);}
+
+/* --- pipeline (slide 2) --------------------------------------------------- */
+.pipe{display:flex;align-items:stretch;gap:0;margin:2px 0 10px;}
+.step{
+  flex:1;min-width:0;
+  border:1.5px solid var(--line);border-radius:5px;
+  padding:7px 7px;background:var(--paper);
+  display:flex;flex-direction:column;
+}
+.step.key{border-color:var(--accent);border-width:2px;background:var(--accent-bg);}
+.step.quiet{background:var(--quiet-bg);color:var(--muted);}
+.step b{display:block;color:var(--accent);font-size:var(--fs-body);}
+.step.quiet b{color:var(--muted);}
+.step span{display:block;color:var(--muted);line-height:1.22;}
+.step .n{margin-top:auto;padding-top:4px;font-weight:700;color:var(--ink);line-height:1.15;}
+.arrow{display:flex;align-items:center;color:var(--line);padding:0 4px;font-weight:700;}
+
+/* --- tie bracket (slide 3) ------------------------------------------------ */
+.tiegroup{
+  border:2px solid var(--accent);border-radius:7px;
+  background:var(--accent-bg);
+  padding:12px 14px 11px;
+}
+.tiegroup .four{display:flex;gap:14px;}
+.tiegroup .four div{flex:1;}
+.vs{
+  border:1.5px dashed var(--line);border-radius:7px;
+  padding:12px 14px;background:var(--paper);
+}
+
+/* --- canvas (slide 6) ----------------------------------------------------- */
+.canvas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.canvas .card{padding:9px 11px;}
+
+/* --- shells (7-10) -------------------------------------------------------- */
+.shell{
+  border:2px dashed var(--line);border-radius:7px;
+  background:repeating-linear-gradient(135deg,#FAF9FB,#FAF9FB 12px,#F4F2F7 12px,#F4F2F7 24px);
+  padding:14px 16px;
+  flex:1;display:flex;flex-direction:column;gap:9px;
+}
+.shell .tag{
+  display:inline-block;background:var(--warm);color:#fff;
+  padding:2px 9px;border-radius:3px;font-weight:700;
+  font-size:var(--fs-body);letter-spacing:.05em;text-transform:uppercase;
+}
+
+/* --- print ---------------------------------------------------------------- */
+@page{ size:13.333in 7.5in; margin:0; }
+@media print{
+  html,body{background:#fff;}
+  .slide{margin:0;page-break-after:always;break-after:page;box-shadow:none;}
+  .slide:last-child{page-break-after:auto;break-after:auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ SLIDE 1 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 2 · The business metric, decomposed</div>
+  <h1>Demand is not the constraint. <em>Converting intent already on the platform is</em> — and that goal only reads correctly per user, not per item.</h1>
+  <div class="body">
+
+    <div class="row" style="margin-bottom:8px;">
+      <div class="col card">
+        <h3>Why now</h3>
+        <p>Myntra turned <strong>₹6,042.7 Cr</strong> FY25 revenue, up 18%, with net profit up roughly 18× to <strong>₹548.3 Cr</strong> — from a ₹782 Cr loss two years before.</p>
+        <p class="tiny-note">RoC filing via Entrackr, Sept 2025. Cited research, never mixed with our counts.</p>
+      </div>
+      <div class="col card">
+        <h3>The demand is already here</h3>
+        <p><strong>90M</strong> monthly active app users (March 2026) and more than <strong>45%</strong> of India's online-fashion marketplace transactions. Category traffic grew <strong>98.3%</strong> year on year in Q1 2026.</p>
+        <p class="tiny-note">Sensor Tower, State of eCommerce 2026. Panel estimates; method not disclosed.</p>
+      </div>
+      <div class="col card accent">
+        <h3>So the lever is conversion</h3>
+        <p>A company in margin discipline, with traffic doubling, does not need more demand. A wishlist is <strong>explicit interest that stopped short of a purchase</strong> — the highest-intent demand on the platform, and it is not converting.</p>
+      </div>
+    </div>
+
+    <p class="lede" style="margin-bottom:8px;"><strong>The goal, stated precisely:</strong> of all users who saved at least one item, the share who bought <strong>at least one</strong> of those saved items on Myntra <strong>within 30 days</strong> of that save. <em>Users</em> makes the unit a person; <em>at least one</em> makes forty saves forty attempts at one outcome; <em>within 30 days</em> starts the clock at the save, not the visit.</p>
+
+    <div class="pipe">
+      <div class="step quiet"><b>U1</b><span>Intent presence</span><span class="n tiny-note">was it "I want this"?</span></div>
+      <div class="arrow">×</div>
+      <div class="step quiet"><b>U2</b><span>Return</span><span class="n tiny-note">came back in the window</span></div>
+      <div class="arrow">×</div>
+      <div class="step quiet"><b>U3</b><span>Viable candidate</span><span class="n tiny-note">hard gate — still buyable</span></div>
+      <div class="arrow">×</div>
+      <div class="step key"><b>U4</b><span>Doubt resolution</span><span class="n">148 of 191 fashion mentions · 77.5%</span></div>
+      <div class="arrow">×</div>
+      <div class="step quiet"><b>U5</b><span>Chosen here</span><span class="n tiny-note">bought on Myntra, not elsewhere</span></div>
+      <div class="arrow">×</div>
+      <div class="step quiet"><b>U6</b><span>Checkout</span><span class="n tiny-note">carries no mentions at all</span></div>
+    </div>
+
+    <div class="row">
+      <div class="col card warm">
+        <h3>The property that changes what to build</h3>
+        <p>Every term reads <em>"for at least one item"</em>, never <em>"for every item"</em>. A user clears doubt <strong>once, on one item</strong> — so nudging every save slightly is worth less than getting each user over the line on their most likely one.</p>
+      </div>
+      <div class="col card">
+        <h3>What the decomposition already tells us</h3>
+        <p>Three of the six terms <strong>cannot be measured today at all</strong>. That is a finding, not a caveat: it sets the first job for the success metrics.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav">
+    <span class="on">1 Opportunity</span><span>2 Engine</span><span>3 Findings</span><span>4 Research</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 MVP</span><span>9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">1</div>
+</section>
+
+<!-- ============================ SLIDE 2 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 1 · How the AI discovery engine works</div>
+  <h1>58,453 items screened down to 191 fashion mentions — and <em>every count walks back to a verbatim quote.</em></h1>
+  <div class="body">
+
+    <div class="pipe">
+      <div class="step quiet"><b>0 Probe</b><span>does this talk exist?</span></div>
+      <div class="arrow">›</div>
+      <div class="step"><b>1 Collect</b><span>Reddit · App Store · Play</span><span class="n">60,820 raw rows</span></div>
+      <div class="arrow">›</div>
+      <div class="step"><b>2 Clean</b><span>drop 2,367 bot and moderator rows — not people, so not evidence</span><span class="n">58,453 corpus</span></div>
+      <div class="arrow">›</div>
+      <div class="step key"><b>3 Relevance</b><span>topic screen, then judged twice against two written rules</span><span class="n">5,854 → 333</span></div>
+      <div class="arrow">›</div>
+      <div class="step key"><b>4 Extract</b><span>one row per blocker, each with its verbatim span</span><span class="n">435 mentions · 237 people</span></div>
+      <div class="arrow">›</div>
+      <div class="step"><b>5–6 Codebook</b><span>open-code ~150, then freeze before classifying</span><span class="n">14 drivers</span></div>
+      <div class="arrow">›</div>
+      <div class="step"><b>7–8 Classify</b><span>driver and segment per mention</span><span class="n">blank context per batch</span></div>
+      <div class="arrow">›</div>
+      <div class="step quiet"><b>9 Validate</b><span>second model, sealed labels</span><span class="n">inter-model agreement</span></div>
+      <div class="arrow">›</div>
+      <div class="step key"><b>10–11 Rank &amp; frame</b><span>volume only; fashion split from beauty</span><span class="n">191 fashion · 4 rivals</span></div>
+    </div>
+
+    <div class="row">
+      <div class="col card">
+        <h3>The unit is a mention, not a post</h3>
+        <p>One comment can carry two different blockers, and counting posts would hide the second. Every driver share sits on <strong>435 mentions from 237 people</strong> — never on 58,453.</p>
+      </div>
+      <div class="col card">
+        <h3>Two passes, never one</h3>
+        <p>Find it, then name it. The codebook was frozen on a random sample <em>before</em> the full run, so it could not bend to fit the data it was built from.</p>
+      </div>
+      <div class="col card">
+        <h3>Every stage writes a new file</h3>
+        <p>Raw data is never overwritten. Every row of the ranked table carries example mention IDs, so any number here walks back to the comment behind it.</p>
+      </div>
+      <div class="col card warm">
+        <h3>What the validation figure is not</h3>
+        <p>It is <strong>inter-model agreement</strong>. <strong>No human labelled the set</strong>, so it is never called accuracy. Severity was tried, judged unreliable, and dropped.</p>
+        <p class="linkbar"><a href="https://claude.ai/code/artifact/98b675c1-9efd-4d50-96ff-fdefcbc899ad">Test the engine ›</a></p>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span class="on">2 Engine</span><span>3 Findings</span><span>4 Research</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 MVP</span><span>9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">2</div>
+</section>
+
+<!-- ============================ SLIDE 3 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 1 · What the engine found</div>
+  <h1>The expected answer was price. <em>Price is 3.1% of fashion mentions</em> — and the four blockers above it cannot be told apart.</h1>
+  <div class="body">
+
+    <div class="row" style="margin-bottom:12px;">
+      <div class="col" style="flex:2.2;">
+        <div class="tiegroup">
+          <p style="margin:0 0 9px;"><strong>The top four fashion blockers — reported as a tied group, deliberately not ranked.</strong></p>
+          <div class="four">
+            <div><span class="stat-sm">14.7%</span><span class="statlabel">Return safety net unreliable<br>28 of 191</span></div>
+            <div><span class="stat-sm">14.7%</span><span class="statlabel">Quality &amp; durability doubt<br>28 of 191</span></div>
+            <div><span class="stat-sm">14.1%</span><span class="statlabel">Size &amp; fit uncertainty<br>27 of 191</span></div>
+            <div><span class="stat-sm">12.6%</span><span class="statlabel">Fulfilment track record<br>24 of 191</span></div>
+          </div>
+          <p style="margin:10px 0 0;">The gaps between them are <strong>smaller than the sampling noise at n=191</strong>, and severity was dropped from the codebook — so nothing in the engine breaks the tie. Claiming one is bigger would be an artefact of the sample, not a finding. <strong>Choosing between them is the job of the next two slides.</strong></p>
+        </div>
+      </div>
+      <div class="col vs">
+        <span class="stat">3.1%</span>
+        <span class="statlabel">Price — waiting for a sale, or can't afford it now.<br>6 of 191 fashion mentions.</span>
+        <p style="margin:9px 0 0;">Across all 435 mentions price is larger, at 8.7%. <strong>Splitting fashion out is what revealed it.</strong></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col card accent">
+        <h3>Tagging category mattered more than expected</h3>
+        <p>Blending fashion and beauty was <em>hiding</em> the finding, not diluting it. Split apart they are near-different problems: <strong>size &amp; fit is 14.1% of fashion and 0% of beauty</strong>; <strong>appearance-on-me is 26.3% of beauty and 2.6% of fashion</strong>. Every fashion figure is published beside the combined 435, never in place of it.</p>
+      </div>
+      <div class="col card">
+        <h3>What the engine refused to do</h3>
+        <p>It ends in <strong>four rival explanations</strong>, not one answer — returns underwrite everything · the blockers are independent · it is an information problem · it is platform trust, not product doubt. Each carries the observation that would kill it. Adjudicating them is what primary research is for.</p>
+      </div>
+      <div class="col card warm">
+        <h3>What is deliberately absent</h3>
+        <p>No accuracy claim. No severity or damage claim. No ranking inside the top four. No "X% of users" — these are shares of <strong>mentions</strong>, from 237 people who chose to post, not a sample of Myntra's users.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span>2 Engine</span><span class="on">3 Findings</span><span>4 Research</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 MVP</span><span>9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">3</div>
+</section>
+
+<!-- ============================ SLIDE 4 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 3 · Primary research, and what it changed</div>
+  <h1>Asked openly they say money; asked to choose they say fit. <em>That disagreement is the finding</em> — and we wrote it down before fielding.</h1>
+  <div class="body">
+
+    <div class="row" style="margin-bottom:7px;">
+      <div class="col" style="flex:1.75;">
+        <table>
+          <tr><th style="width:29%">What the engine said</th><th style="width:42%">What the survey showed</th><th>Verdict</th></tr>
+          <tr><td>Fit and appearance-on-me is a live blocker</td><td><strong>12 of 19</strong> ticked one of the two (Q10); <strong>8 of 19</strong> named one as mattering most (Q11)</td><td class="v" style="color:var(--accent)">Confirmed</td></tr>
+          <tr><td>Price is marginal — 3.1% of 191 fashion mentions</td><td>Money dominates the <em>open box</em> (9 of 17 savers) but falls to <strong>2 of 19</strong> when ranked</td><td class="v" style="color:var(--warm)">Refined</td></tr>
+          <tr><td>Occasion barely exists — 1 mention in 191</td><td><strong>3 of 17</strong> savers raised seasonal or event timing unprompted</td><td class="v" style="color:var(--warm)">Challenged</td></tr>
+          <tr><td>The blockers have no shared hierarchy (H2)</td><td>Supported — people ranked differently from one another</td><td class="v" style="color:var(--accent)">Confirmed</td></tr>
+          <tr><td>It is platform trust, not product doubt (H4)</td><td>A form cannot reach this. Left where the engine left it</td><td class="v" style="color:var(--muted)">Not reachable</td></tr>
+        </table>
+      </div>
+      <div class="col card accent" style="flex:.9;">
+        <h3>The gap we wrote down in advance</h3>
+        <p>The form specification said, before fielding, that the most interesting outcome would be <em>"people write 'too expensive' in the box but tick 'wasn't sure it would fit' on the list."</em> <strong>That is exactly what happened.</strong></p>
+        <p>The ranked answer is trusted over the unprompted one because <strong>behaviour agrees with it</strong> — nobody keeps a per-brand size map in their head over a price.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col card">
+        <h3>A blocker neither instrument had a code for</h3>
+        <p><strong>8 of 17 savers</strong> bought it somewhere else — 5 in a shop, 3 on another app. No driver covered it. It is the <em>chosen here</em> branch, and why that branch is a constraint.</p>
+      </div>
+      <div class="col card">
+        <h3>Read every number with its base</h3>
+        <p>Four denominators, never interchangeable: <strong>20 submissions · 19 qualifying · 17 savers</strong> (the only base with free text) <strong>· 2 control</strong>. No percentage is computed on it.</p>
+      </div>
+      <div class="col card warm">
+        <h3>The honest caveat, said out loud</h3>
+        <p>8 of 19 is not a majority, and 19 self-selected people from a personal network is a directional instrument. Where it cannot reach a question, the deck says so.</p>
+        <p class="linkbar"><a href="https://docs.google.com/spreadsheets/d/1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw/edit">Read the raw responses ›</a></p>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span>2 Engine</span><span>3 Findings</span><span class="on">4 Research</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 MVP</span><span>9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">4</div>
+</section>
+
+<!-- ============================ SLIDE 5 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 4 · The problem, and who has it</div>
+  <h1>The listing cannot tell them how it will sit on a body like theirs — <em>so they save it and go and find out elsewhere.</em></h1>
+  <div class="body">
+
+    <div class="row" style="margin-bottom:7px;">
+      <div class="col" style="flex:1.5;">
+        <blockquote>
+          <p>The shopper <strong>wants</strong> the item. What stops them buying it now is that the listing cannot tell them how it will fit, or how it will look on a body like theirs. So they save it — not as a wish, but as a way of <strong>holding the item open</strong> — and go and assemble that evidence themselves: from other buyers' photographs, from a friend, from a per-brand size map they keep in their head, or from a changing room. The save waits until they find it, or dies while they are looking.</p>
+        </blockquote>
+        <div class="row" style="margin-top:7px;">
+          <div class="col card warm">
+            <h3>It is two doubts, not one</h3>
+            <p><em>Will it fit</em> and <em>will it look right on me</em> are carried together because shoppers answer both with the same act — finding a body like theirs. <strong>A size chart answers only the first.</strong> Anything that solves one and not the other has solved half the problem.</p>
+          </div>
+          <div class="col card">
+            <h3>The job to be done</h3>
+            <p>“When I've saved something I already want but the listing won't tell me how it will sit on a body like mine, I want to <strong>see it worn by someone my size who will say whether it ran true</strong> — so I can commit now, instead of gambling on a return or going to a shop.”</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col card accent" style="flex:1;">
+        <h3>The segment: savers who verify</h3>
+        <p><strong>A behaviour, not a demographic</strong> — people who save a fashion item and then go and assemble the missing evidence themselves.</p>
+        <p style="margin-top:7px;"><strong>19 of 19</strong> qualifying respondents perform at least one evidence-assembly behaviour. <strong>Not one decides on the listing alone.</strong> 14 of 19 hunt photographs from real buyers — the most-ticked behaviour in the form; 8 of 19 track their size across brands; 5 of 19 order two sizes.</p>
+        <p style="margin-top:7px;"><strong>Why no demographic is named:</strong> half the engine's fashion mentions carry no segment at all, two models agreed on that field only 60% of the time, and at 19 respondents the survey may not be cut. Naming an age band would be invention.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col card">
+        <h3>In their own words</h3>
+        <p class="quote">“About the size issue and also the Material — because we pay for that and we don't get better quality.” <span class="attrib">— R13</span></p>
+        <p class="quote" style="margin-top:5px;">“People return items when the fabric isn't skin friendly.” <span class="attrib">— R17</span></p>
+      </div>
+      <div class="col card">
+        <h3>The root cause, in one line</h3>
+        <p>The listing describes <strong>the garment</strong>. The shopper needs <strong>the garment on a body like theirs</strong>. Nothing on the page carries that, so they go and find another body. The most-ticked option in the form: “I wasn't sure how it would look on me”, 11 of 19.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span>2 Engine</span><span>3 Findings</span><span>4 Research</span><span class="on">5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 MVP</span><span>9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">5</div>
+</section>
+
+<!-- ============================ SLIDE 6 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 4 · Problem framing, and why this one</div>
+  <h1>Three problems were on the table — <em>one is built,</em> two are carried.</h1>
+  <div class="body">
+
+    <div class="canvas" style="margin-bottom:9px;">
+      <div class="card accent">
+        <h3>The true problem</h3>
+        <p>Shoppers save items they already want, because the listing cannot answer <strong>will it fit</strong> and <strong>will it look right on me</strong>. They assemble that evidence off-platform — or the save just sits there.</p>
+      </div>
+      <div class="card">
+        <h3>Who faces it</h3>
+        <p><strong>Savers who verify</strong> — a behaviour, not an age band. They save, then go looking for another body like theirs before committing. <strong>19 of 19</strong> qualifying respondents do at least one such behaviour.</p>
+      </div>
+      <div class="card">
+        <h3>How we know it is real <span class="tiny-note" style="text-transform:none;letter-spacing:0;font-weight:400;">— three tiers, never mixed</span></h3>
+        <div class="tier ours inline"><b>Our counts</b> — 32 of 191 mentions</div>
+        <div class="tier survey inline"><b>The survey</b> — 8 of 19 named it as mattering most</div>
+        <div class="tier cited inline"><b>Cited</b> — fit doubt is an information problem, not quality doubt</div>
+      </div>
+      <div class="card">
+        <h3>What they already do instead</h3>
+        <p>Five of the eight workaround themes are one act — <strong>assembling evidence the listing did not provide</strong>: a private per-brand size map · ordering two sizes · trying the brand in a shop, then buying online.</p>
+      </div>
+      <div class="card">
+        <h3>Value for the user, and the business</h3>
+        <p>The verification work stops being theirs. For the business, an <strong>illustrative</strong> ₹13–191 Cr monthly GMV, central ≈ ₹53 Cr — a fifteen-fold spread, <strong>because the input that matters most has never been measured</strong>.</p>
+      </div>
+      <div class="card warm">
+        <h3>Why solve it now</h3>
+        <p>Traffic grows faster than the platform converts it, and the company is in margin discipline. Converting intent already here beats buying more — and the verification happens <strong>on somebody else's app</strong>.</p>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:5px;">
+      <div class="col card accent">
+        <h3>Built</h3>
+        <p><strong>Will it fit and look right on me</strong> — the only one a product change resolves in one session.</p>
+      </div>
+      <div class="col card">
+        <h3>Carried as a benefit</h3>
+        <p><strong>Is this worth the money</strong> — a photograph of worn cloth is evidence about cloth.</p>
+      </div>
+      <div class="col card">
+        <h3>Carried as constraints</h3>
+        <p><strong>Can I risk it here</strong> — one session; don't weaken returns. 10 of 19 read the policy first.</p>
+      </div>
+    </div>
+    <p class="tiny-note" style="margin:0;">Decided on <strong>C3, actionability by a product change</strong> — not volume. The rule was committed <em>before</em> the survey was read; RICE, run afterwards, agrees.</p>
+
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span>2 Engine</span><span>3 Findings</span><span>4 Research</span><span>5 Problem</span><span class="on">6 Framing</span><span>7 Solution</span><span>8 MVP</span><span>9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">6</div>
+</section>
+
+<!-- ============================ SLIDE 7 (SHELL) ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 5 · Solution rationale</div>
+  <h1>[ The chosen solution, stated as a claim — which lever, and why this shape ]</h1>
+  <div class="body" style="display:flex;">
+    <div class="shell">
+      <div><span class="tag">Shell · awaiting Stage 6.2</span></div>
+      <div class="row">
+        <div class="col card">
+          <h3>Will assert</h3>
+          <p>Which of the two levers was chosen — <strong>do not let the hunt leave</strong>, or <strong>earn the return if they have already gone</strong> — and why that shape rather than the others.</p>
+        </div>
+        <div class="col card">
+          <h3>Layout reserved</h3>
+          <p>A RICE table across the options (Reach · Impact · Confidence · Effort · score), plus a <strong>“why the others won't work”</strong> column. Options rejected <em>on the constraints</em> are shown, not hidden.</p>
+        </div>
+        <div class="col card warm">
+          <h3>Four constraints every option must clear</h3>
+          <p>No monetary incentive · resolve it inside one session · do not weaken the return safety net · <strong>do not promise a returns reduction</strong> (a 496,365-item study found size-finder users returned <em>more</em>).</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sources it will draw on</h3>
+        <p>synthesis/solution-options.md §1 the job · §2 the constraints · §3 the two levers · §4 market scan &nbsp;·&nbsp; synthesis/problem-statement.md §9 &nbsp;·&nbsp; analysis/workaround-themes.md</p>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span>2 Engine</span><span>3 Findings</span><span>4 Research</span><span>5 Problem</span><span>6 Framing</span><span class="on">7 Solution</span><span>8 MVP</span><span>9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">7</div>
+</section>
+
+<!-- ============================ SLIDE 8 (SHELL) ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 5 · The MVP</div>
+  <h1>[ What the MVP proves, in one sentence a reader can test against the live link ]</h1>
+  <div class="body" style="display:flex;">
+    <div class="shell">
+      <div><span class="tag">Shell · awaiting Stage 7.2 and 7.3</span></div>
+      <div class="row">
+        <div class="col card">
+          <h3>Will assert</h3>
+          <p>What was built, the <strong>one real path it does end to end</strong>, and what the reader should try. The bar is <em>interactable</em>, not impressive.</p>
+        </div>
+        <div class="col card">
+          <h3>Layout reserved</h3>
+          <p>A numbered screen flow across the slide, with the public link set as a live hyperlink.</p>
+        </div>
+        <div class="col card warm">
+          <h3>Cannot be ticked from a terminal</h3>
+          <p>The brief requires production deployment and public access. The URL must be opened in a private browser window with <strong>no account</strong> and work. A private link fails the deliverable however good the build is.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Link to be inserted</h3>
+        <p>[ deployed MVP URL ] — and re-checked logged out before submission.</p>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span>2 Engine</span><span>3 Findings</span><span>4 Research</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span class="on">8 MVP</span><span>9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">8</div>
+</section>
+
+<!-- ============================ SLIDE 9 (SHELL) ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 6 · Defining success</div>
+  <h1>[ What would count as this working — and what would count as it quietly doing harm ]</h1>
+  <div class="body" style="display:flex;">
+    <div class="shell">
+      <div><span class="tag">Shell · awaiting Stage 8.1</span></div>
+      <div class="row">
+        <div class="col card accent">
+          <h3>North star</h3>
+          <p>The business metric itself, user-level: the share of savers who buy at least one saved item within 30 days.</p>
+        </div>
+        <div class="col card">
+          <h3>Leading</h3>
+          <p>The weekly-movable signals that predict it.</p>
+        </div>
+        <div class="col card">
+          <h3>Lagging</h3>
+          <p>What confirms the behaviour stuck rather than spiked.</p>
+        </div>
+        <div class="col card warm">
+          <h3>Guardrails</h3>
+          <p>Two are already fixed and non-negotiable.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col card">
+          <h3>Every metric carries a definition <em>and</em> a reason</h3>
+          <p>The brief is explicit that the definitions and the rationale matter more than the list. No metric appears without both.</p>
+        </div>
+        <div class="col card warm">
+          <h3>Two things this slide must say out loud</h3>
+          <p><strong>No returns reduction may be promised</strong> — decision F2, on a 496,365-item study. And <strong>three of the six terms in the metric decomposition cannot be measured today at all</strong>, so instrumenting them is part of the plan, not an assumption inside it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span>2 Engine</span><span>3 Findings</span><span>4 Research</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 MVP</span><span class="on">9 Metrics</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">9</div>
+</section>
+
+<!-- ============================ SLIDE 10 (SHELL) ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 7 · Risks, mitigation and rollout</div>
+  <h1>[ The risk that would actually kill this, and what is done about it ]</h1>
+  <div class="body" style="display:flex;">
+    <div class="shell">
+      <div><span class="tag">Shell · awaiting Stage 9.1</span></div>
+      <div class="row">
+        <div class="col card">
+          <h3>Layout reserved</h3>
+          <p>Risk · impact · mitigation · <strong>and the signal that would tell us it is happening</strong>. A mitigation with no monitoring signal is a hope.</p>
+        </div>
+        <div class="col card">
+          <h3>Rollout strip</h3>
+          <p>Phase 0 prove the loop · Phase 1 closed pilot · Phase 2 measured against a control · Phase 3 scale — each with a goal and what would stop it.</p>
+        </div>
+      </div>
+      <div class="card warm">
+        <h3>The methodological risks go in, not in a footnote</h3>
+        <p><strong>19 self-selected respondents from a personal network.</strong> <strong>No interviews</strong> — the survey replaced them, and the form specification already records which hypotheses a form cannot reach. <strong>A segment field the engine rates as its own weakest output</strong> — half the fashion mentions carry none, and two models agreed only 60% of the time. <strong>A corpus whose topic screen kept proportionally less Reddit than app-store text.</strong> Named as limitations, not discovered by the reader.</p>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <span>1 Opportunity</span><span>2 Engine</span><span>3 Findings</span><span>4 Research</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 MVP</span><span>9 Metrics</span><span class="on">10 Risks</span>
+  </div>
+  <div class="pageno">10</div>
+</section>
+
+</body>
+</html>
