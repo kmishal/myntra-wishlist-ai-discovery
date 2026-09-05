@@ -167,9 +167,10 @@ Written once here so no step has to restate them.
   - *Inputs:* `synthesis/solution-options.md`. The brief accepts a platform feature, an AI workflow, an agent, or a standalone experience.
   - *Done when:* the shape is recorded in `docs/open-decisions.md` D2, scoped to what is genuinely buildable in the time left.
 
-- [ ] **7.2 — Build it**
-  - *Output:* under `prototype/`.
+- [x] **7.2 — Build it**
+  - *Output:* `prototype/fit-watch/` — four spec docs plus `app/` (five files, no build step) and `dist/index.html` (the same thing bundled into one standalone page).
   - *Done when:* it does the thing end to end for at least one real path — the bar is *interactable*, not impressive.
+  - **Done 5 Sep 2026.** **WhatsApp Fit Watch:** save a fashion item → get asked the size you're considering → see the verified evidence that already exists for *that size* → follow it for 30 days → one WhatsApp alert when a verified buyer of that size posts new fit feedback → land on the exact review. Eleven screens. The trigger logic is real, not staged: the evidence snapshot taken at Follow, the size-match rule, seven qualification checks and eight suppression checks all genuinely run, and **47 of 47 assertions pass** — every non-trigger fails with its correct named reason. A demo strip drives a simulated clock, injects seven kinds of review (four designed to be blocked) and forces seven world conditions, so a reviewer can *try to break the rules and watch them hold*. An event log shows the brief's instrumentation firing. Verified-purchase status and moderation are mocked flags; WhatsApp delivery is theatre and is labelled as such on screen.
 
 - [ ] **7.3 — Deploy it and verify logged out**
   - *Why:* the brief requires production deployment and public access. A private link fails the deliverable however good the build is.

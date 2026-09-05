@@ -1,0 +1,1824 @@
+<title>WhatsApp Fit Watch</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet"><style>
+/* ===========================================================================
+   Colour tokens taken from the two Myntra screenshots (5 Sep 2026), not guessed.
+   WhatsApp tokens are used ONLY inside the simulated message card.
+   =========================================================================== */
+:root{
+  --pink:#FF3F6C;          /* Add to Bag, discount badge */
+  --pink-dark:#E23A61;
+  --orange:#FF905A;        /* percent off on listing cards */
+  --green:#03A685;         /* "Best Price with offer" */
+  --purple:#5B2E92;        /* 30Day BestPrice ribbon */
+  --ink:#282C3F;
+  --grey:#535766;
+  --grey2:#7E818C;
+  --line:#EAEAEC;
+  --wash:#F5F5F6;
+  --white:#FFFFFF;
+
+  --wa-bg:#ECE5DD;
+  --wa-head:#075E54;
+  --wa-green:#25D366;
+  --wa-link:#027EB5;
+
+  --dev:#1D2330;
+  --dev2:#2B3346;
+  --dev-line:#3C465F;
+  --dev-text:#D8DEEA;
+  --amber:#F2A93B;
+
+  --font:'Assistant',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  background:#EDEEF2;
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.45;
+  padding-bottom:190px;
+}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink); outline-offset:2px; border-radius:3px}
+.devbar :focus-visible,.logpanel :focus-visible{outline-color:var(--amber)}
+
+/* This page deliberately commits to one visual world — Myntra's light app
+   chrome. No dark variant: a dark Myntra screen would be a screen Myntra does
+   not have. Every colour is painted explicitly so the page holds on any host
+   background rather than borrowing one. */
+
+/* --- top banner ---------------------------------------------------------- */
+.banner{
+  background:var(--dev); color:var(--dev-text);
+  padding:11px 18px; font-size:13.5px; text-align:center;
+  display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap;
+}
+.banner strong{color:var(--amber)}
+.banner-help{
+  background:none; border:1px solid var(--dev-line); color:var(--dev-text);
+  border-radius:20px; padding:3px 12px; font-size:12.5px;
+}
+.banner-help:hover{background:var(--dev2)}
+
+/* --- stage --------------------------------------------------------------- */
+.stage{
+  display:flex; gap:28px; justify-content:center; align-items:flex-start;
+  padding:26px 18px; flex-wrap:wrap;
+}
+.phone{
+  width:390px; max-width:100%;
+  background:var(--white);
+  border-radius:26px;
+  box-shadow:0 10px 40px rgba(20,26,45,.20);
+  overflow:hidden;
+  border:1px solid #DADCE3;
+}
+.statusbar{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:9px 18px 3px; font-size:13px; font-weight:700; color:var(--ink);
+}
+.statusbar-right{font-size:11px; letter-spacing:.5px}
+.batt{
+  background:var(--ink); color:#fff; border-radius:4px;
+  padding:1px 5px; font-size:10px;
+}
+.viewport{height:720px; overflow-y:auto; overflow-x:hidden; position:relative}
+.screen{display:none}
+.screen.active{display:block; min-height:100%}
+
+/* --- Myntra chrome ------------------------------------------------------- */
+.mtop{
+  display:flex; align-items:center; gap:14px;
+  padding:10px 14px; border-bottom:1px solid var(--line); background:#fff;
+  position:sticky; top:0; z-index:5;
+}
+.mtop .back{font-size:20px; color:var(--ink); background:none; border:none; padding:0}
+.mlogo{font-weight:700; font-size:19px; letter-spacing:.5px}
+.mlogo span:nth-child(1){color:#FF3E6C}
+.mlogo span:nth-child(2){color:#F26A2E}
+.mwordmark{font-weight:700; font-size:14px; letter-spacing:1.6px; color:var(--ink)}
+.mtop .spacer{flex:1}
+.micon{font-size:17px; color:var(--ink); background:none; border:none; padding:0 2px; position:relative}
+.msearch{
+  flex:1; display:flex; align-items:center; gap:8px;
+  background:var(--wash); border-radius:6px; padding:8px 12px;
+  color:var(--grey2); font-size:14px;
+}
+.wl-dot{
+  position:absolute; top:-2px; right:-3px; width:8px; height:8px;
+  background:var(--pink); border-radius:50%;
+}
+
+/* --- product art (clearly a placeholder, honestly so) -------------------- */
+.art{display:grid; place-items:center; position:relative; overflow:hidden}
+.art svg{width:52%; height:auto; opacity:.92}
+.art-black{background:linear-gradient(160deg,#D9DBE0,#B9BDC7)}
+.art-white{background:linear-gradient(160deg,#EFE7DB,#D8CEC0)}
+.art-print{background:linear-gradient(160deg,#C7CBD6,#9AA0AE)}
+.art-graphic{background:linear-gradient(160deg,#DCD6CC,#BEB6A9)}
+.art-hero{background:linear-gradient(165deg,#F6E3BF,#EBCB94)}
+
+/* --- listing grid -------------------------------------------------------- */
+.grid{display:grid; grid-template-columns:1fr 1fr; background:#fff; align-content:start}
+.card{background:#fff; padding-bottom:10px;
+  border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+.card .art{aspect-ratio:3/4}
+.card-body{padding:8px 10px 0; position:relative}
+.card-brand{font-weight:700; font-size:14.5px; color:var(--ink); padding-right:26px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.card-name{font-size:13.5px; color:var(--grey); padding-right:26px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.card-heart{
+  position:absolute; right:6px; top:6px; background:none; border:none;
+  font-size:19px; color:var(--grey2); padding:0; line-height:1;
+}
+.card-heart.on{color:var(--pink)}
+.card-price{font-size:13.5px; margin-top:3px}
+.card-price .mrp{color:var(--grey2); text-decoration:line-through; margin-right:5px}
+.card-price .now{font-weight:700; color:var(--ink); margin-right:5px}
+.card-price .off{color:var(--orange); font-weight:700}
+.card-offer{font-size:12.5px; color:var(--green); font-weight:700; margin-top:1px}
+.card-offer b{font-weight:700}
+.ratechip{
+  position:absolute; left:8px; bottom:8px; background:rgba(255,255,255,.94);
+  border-radius:3px; padding:2px 7px; font-size:12.5px; font-weight:700;
+  display:flex; gap:5px; align-items:center; box-shadow:0 1px 4px rgba(0,0,0,.14);
+}
+.ratechip .star{color:#14958F}
+.ratechip .cnt{color:var(--grey2); font-weight:400; border-left:1px solid var(--line); padding-left:6px}
+.ratechip.right{left:auto; right:10px; bottom:12px}
+.badge-fwd{background:#FFE500; font-weight:700; font-size:11px; padding:1px 5px; border-radius:3px; margin-right:5px}
+.badge-ad{position:absolute; right:8px; top:8px; background:rgba(255,255,255,.9);
+  font-size:10.5px; font-weight:700; color:var(--grey); padding:2px 6px; border-radius:3px}
+.ribbon-bestseller{
+  position:absolute; left:0; top:10px; background:#5A31F4; color:#fff;
+  font-size:10.5px; font-weight:700; letter-spacing:.6px; padding:3px 9px;
+}
+.filterbar{
+  position:sticky; bottom:0; margin:10px 12px 12px; background:#fff;
+  border-radius:26px; box-shadow:0 2px 14px rgba(0,0,0,.16);
+  display:flex; justify-content:space-around; padding:9px 4px; font-size:11.5px;
+  color:var(--ink); font-weight:600;
+}
+.filterbar div{text-align:center}
+.filterbar em{display:block; font-style:normal; font-size:15px; margin-bottom:1px}
+
+/* --- PDP ----------------------------------------------------------------- */
+.hero{aspect-ratio:3/4; position:relative}
+.ribbon-30day{
+  position:absolute; left:0; top:14px; background:var(--purple); color:#fff;
+  font-size:11.5px; font-weight:700; padding:4px 12px 4px 8px;
+}
+.pdp-actions{display:flex; gap:10px; padding:12px}
+.pdp-actions button{
+  flex:1; background:var(--wash); border:1px solid var(--line); border-radius:8px;
+  padding:11px 0; font-size:17px; color:var(--ink);
+}
+.pdp-actions button.on{color:var(--pink); border-color:#FFD3DE; background:#FFF3F6}
+.pdp-title{padding:0 14px}
+.pdp-title h1{font-size:18px; margin:0 0 3px}
+.pdp-title h1 b{font-weight:700}
+.pdp-title h1 span{font-weight:400; color:var(--grey)}
+.pdp-price{display:flex; align-items:baseline; gap:9px; margin-top:6px}
+.pdp-price .mrp{color:var(--grey2); text-decoration:line-through; font-size:14px}
+.pdp-price .now{font-size:22px; font-weight:700}
+.pdp-price .off{background:#FFE9EE; color:var(--pink); font-weight:700; font-size:12.5px;
+  padding:2px 8px; border-radius:3px}
+.pdp-bestprice{color:#F16565; font-weight:700; font-size:13.5px; margin-top:5px}
+.pdp-buttons{display:flex; gap:10px; padding:14px; border-top:1px solid var(--line); margin-top:12px}
+.pdp-buttons button{flex:1; border-radius:6px; padding:13px 0; font-size:14.5px; font-weight:700}
+.btn-buynow{background:#fff; color:var(--pink); border:1px solid var(--pink)}
+.btn-bag{background:var(--pink); color:#fff; border:1px solid var(--pink)}
+
+.sizeblock{padding:16px 14px; border-top:8px solid var(--wash)}
+.sizeblock h3{font-size:13.5px; letter-spacing:.6px; text-transform:uppercase; margin:0 0 10px}
+.sizes{display:flex; gap:10px; flex-wrap:wrap}
+.size{
+  width:46px; height:46px; border-radius:50%; border:1px solid #BFC0C6; background:#fff;
+  font-size:14px; font-weight:600; color:var(--ink);
+}
+.size.on{border-color:var(--pink); color:var(--pink); border-width:2px}
+.size.out{color:#C9CBD1; border-color:var(--line); text-decoration:line-through; cursor:not-allowed}
+.below-fold{
+  margin:14px; padding:9px 12px; border:1px dashed #C6CAD6; border-radius:8px;
+  background:#FAFAFB; color:var(--grey); font-size:12.5px;
+}
+
+/* --- generic sheet screens ----------------------------------------------- */
+.sheet{padding:20px 18px 26px}
+.sheet h2{font-size:19px; margin:0 0 6px; line-height:1.3}
+.sheet p{color:var(--grey); font-size:14px; margin:0 0 14px}
+.sheet .lead{color:var(--ink)}
+.stack{display:flex; flex-direction:column; gap:10px; margin-top:18px}
+.btn{
+  border-radius:6px; padding:13px 16px; font-size:14.5px; font-weight:700;
+  border:1px solid transparent; text-align:center; width:100%;
+}
+.btn-primary{background:var(--pink); color:#fff}
+.btn-primary:hover{background:var(--pink-dark)}
+.btn-ghost{background:#fff; color:var(--ink); border-color:#BFC0C6}
+.btn-quiet{background:none; border:none; color:var(--grey); font-weight:600; text-decoration:underline}
+.btn-wa{background:var(--wa-green); color:#053D2B}
+
+.crumbs{
+  display:flex; align-items:center; gap:9px; padding:12px 14px;
+  border-bottom:1px solid var(--line); background:#fff;
+}
+.crumbs .thumb{width:38px; height:48px; border-radius:4px; overflow:hidden}
+.crumbs .thumb .art{width:100%; height:100%}
+.crumbs b{display:block; font-size:13.5px}
+.crumbs small{color:var(--grey2); font-size:12.5px}
+
+/* --- evidence module ----------------------------------------------------- */
+.evhead{
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:16px 16px 6px;
+}
+.evhead h2{font-size:16.5px; margin:0}
+.evhead .cnt{font-size:12.5px; color:var(--grey2)}
+.evempty{
+  margin:12px 16px; padding:16px; border-radius:10px; background:var(--wash);
+  border:1px solid var(--line);
+}
+.evempty strong{display:block; font-size:15px; margin-bottom:4px}
+.evempty span{font-size:13.5px; color:var(--grey)}
+.evsplit{
+  margin:10px 16px 4px; padding:11px 13px; border-radius:8px;
+  background:#FFF8EC; border:1px solid #F3E1BF; font-size:13px; color:#6B4E17;
+}
+.evsplit b{display:block; margin-bottom:3px; font-size:13.5px}
+.evlist{padding:6px 16px 4px}
+.evcard{border:1px solid var(--line); border-radius:10px; padding:13px; margin-bottom:10px}
+.evcard.new{border-color:#9AD9C6; background:#F4FCF9; box-shadow:0 0 0 3px rgba(3,166,133,.10)}
+.evcard .row1{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:7px}
+.vp{
+  background:#E8F7F2; color:#0A6B55; font-size:11.5px; font-weight:700;
+  padding:2px 8px; border-radius:20px;
+}
+.szpill{background:var(--wash); font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:20px; color:var(--grey)}
+.fitpill{font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:20px}
+.fit-as{background:#E8F7F2; color:#0A6B55}
+.fit-tight{background:#FDECEC; color:#A32B2B}
+.fit-loose{background:#EEF1FB; color:#37479B}
+.evcard p{margin:0; font-size:13.5px; color:var(--ink)}
+.evphoto{
+  margin-top:9px; height:96px; border-radius:8px; display:grid; place-items:center;
+  background:linear-gradient(150deg,#D9DBE0,#B9BDC7); color:#5D6273;
+  font-size:11.5px; font-weight:700; letter-spacing:.4px;
+}
+.evmeta{margin-top:8px; font-size:12px; color:var(--grey2)}
+.newflag{
+  background:var(--green); color:#fff; font-size:11px; font-weight:700;
+  padding:2px 8px; border-radius:20px;
+}
+.disclaimer{
+  margin:4px 16px 18px; font-size:12px; color:var(--grey2); line-height:1.5;
+  border-top:1px solid var(--line); padding-top:10px;
+}
+
+/* --- consent ------------------------------------------------------------- */
+.consentbox{
+  border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--wash);
+  font-size:13.5px; color:var(--grey);
+}
+.consentbox .num{font-weight:700; color:var(--ink); font-size:15px}
+.receipt{
+  margin-top:16px; font-size:11.5px; color:var(--grey2); background:#FAFAFB;
+  border:1px dashed #D6D9E2; border-radius:8px; padding:10px 12px;
+}
+.receipt b{color:var(--grey); display:block; margin-bottom:4px; font-size:11px;
+  letter-spacing:.6px; text-transform:uppercase}
+.receipt div{display:flex; justify-content:space-between; gap:10px; padding:1px 0}
+
+/* --- collections --------------------------------------------------------- */
+.colhead{padding:14px 16px 8px}
+.colhead h2{margin:0; font-size:17px}
+.colhead p{margin:2px 0 0; font-size:13px; color:var(--grey2)}
+.wcard{position:relative}
+.wbadge{
+  display:flex; align-items:center; gap:6px; margin:6px 10px 0;
+  font-size:11.5px; font-weight:700; padding:5px 8px; border-radius:6px;
+}
+.wbadge.active{background:#EEF1FB; color:#37479B}
+.wbadge.trig{background:#E8F7F2; color:#0A6B55}
+.wbadge.ended{background:var(--wash); color:var(--grey2)}
+.wbadge .dot{width:7px; height:7px; border-radius:50%; background:var(--green)}
+.emptywl{padding:40px 24px; text-align:center; color:var(--grey2)}
+
+/* --- WhatsApp (simulation only) ------------------------------------------ */
+.wa{background:var(--wa-bg); min-height:100%}
+.wa-sim{
+  background:var(--amber); color:#3A2A05; font-size:11.5px; font-weight:700;
+  text-align:center; padding:5px 10px; letter-spacing:.3px;
+}
+.wa-head{
+  background:var(--wa-head); color:#fff; display:flex; align-items:center; gap:11px;
+  padding:11px 14px;
+}
+.wa-av{width:36px; height:36px; border-radius:50%; background:#fff; display:grid;
+  place-items:center; font-weight:700; color:var(--pink); font-size:15px}
+.wa-head b{font-size:15px; display:block}
+.wa-head small{opacity:.75; font-size:11.5px}
+.wa-body{padding:16px 12px 22px}
+.wa-msg{
+  background:#fff; border-radius:8px 8px 8px 2px; padding:9px 9px 6px;
+  max-width:88%; box-shadow:0 1px 1px rgba(0,0,0,.13);
+}
+.wa-thumb{height:132px; border-radius:5px; margin-bottom:8px}
+.wa-msg h4{margin:0 0 5px; font-size:14.5px}
+.wa-msg p{margin:0 0 8px; font-size:14px; color:#3B4A54; line-height:1.4}
+.wa-time{font-size:11px; color:#8696A0; text-align:right; display:block}
+.wa-cta{
+  border-top:1px solid #E9EDEF; margin:0 -9px; padding:9px 0 4px; text-align:center;
+  color:var(--wa-link); font-size:14.5px; font-weight:600; background:none; border-left:0;
+  border-right:0; border-bottom:0; width:calc(100% + 18px); display:block;
+}
+.wa-cta + .wa-cta{border-top:1px solid #E9EDEF}
+.wa-foot{
+  text-align:center; font-size:11.5px; color:#5F7581; margin-top:14px; padding:0 20px;
+  line-height:1.5;
+}
+
+/* --- suppression notice -------------------------------------------------- */
+.suppress{
+  margin:16px; padding:15px; border-radius:10px; background:#FFF8EC;
+  border:1px solid #F0DCB6;
+}
+.suppress b{display:block; font-size:14.5px; margin-bottom:5px; color:#6B4E17}
+.suppress p{margin:0; font-size:13.5px; color:#6B4E17}
+
+/* --- sidecar ------------------------------------------------------------- */
+.sidecar{width:300px; display:flex; flex-direction:column; gap:14px}
+.sidecar-card{
+  background:#fff; border-radius:12px; padding:15px 16px;
+  box-shadow:0 3px 14px rgba(20,26,45,.09); font-size:13px; color:var(--grey);
+}
+.sidecar-card h3{
+  margin:0 0 10px; font-size:11px; letter-spacing:1px; text-transform:uppercase;
+  color:var(--grey2);
+}
+.kv{display:flex; justify-content:space-between; gap:12px; padding:4px 0;
+  border-bottom:1px solid var(--wash)}
+.kv:last-child{border-bottom:none}
+.kv b{color:var(--ink); font-weight:600; text-align:right; font-variant-numeric:tabular-nums}
+.dev-row strong, .logrow .day{font-variant-numeric:tabular-nums}
+.sidecar-note{background:#1D2330; color:#C6CEDE}
+.sidecar-note h3{color:var(--amber)}
+.sidecar-note p{margin:0 0 8px; line-height:1.5}
+.sidecar-note p:last-child{margin:0}
+.pill-ok{color:#5FD3A8; font-weight:700}
+.pill-no{color:#F2A93B; font-weight:700}
+
+/* --- dev bar ------------------------------------------------------------- */
+.devbar{
+  position:fixed; left:0; right:0; bottom:0; background:var(--dev);
+  border-top:2px solid var(--amber); z-index:50; color:var(--dev-text);
+}
+.devbar-inner{
+  display:flex; gap:22px; padding:12px 18px 4px; flex-wrap:wrap; align-items:flex-start;
+}
+.dev-group{display:flex; flex-direction:column; gap:6px}
+.dev-tail{margin-left:auto}
+.dev-label{
+  font-size:10px; letter-spacing:1.1px; text-transform:uppercase; color:#8894AE;
+}
+.dev-row{display:flex; gap:7px; align-items:center; flex-wrap:wrap}
+.dev-row strong{font-size:14px; color:var(--amber); margin-right:4px}
+.devbar button{
+  background:var(--dev2); border:1px solid var(--dev-line); color:var(--dev-text);
+  border-radius:5px; padding:5px 10px; font-size:12.5px;
+}
+.devbar button:hover{background:#39435C}
+.devbar button.danger{border-color:#7A3B44; color:#F2A6B1}
+.devbar button.armed{background:#5A3C10; border-color:var(--amber); color:#FFD98A}
+.devbar button.blocked{border-color:#5C4A6B}
+.devbar-caption{
+  margin:0; padding:2px 18px 9px; font-size:11px; color:#77839C;
+}
+
+/* --- event log ----------------------------------------------------------- */
+.logpanel{
+  position:fixed; right:0; top:0; bottom:0; width:390px; max-width:92vw;
+  background:#151A25; color:#CBD3E2; z-index:60; overflow-y:auto;
+  box-shadow:-8px 0 30px rgba(0,0,0,.35); padding:16px 18px 200px;
+}
+.logpanel-head{display:flex; align-items:center; gap:9px}
+.logpanel-head strong{font-size:15px; color:#fff}
+.logpanel-head button{margin-left:auto; background:none; border:none; color:#8894AE; font-size:16px}
+.logpanel-sub{font-size:12px; color:#77839C; margin:4px 0 14px}
+.tag{
+  background:#3A2C0B; color:var(--amber); font-size:10px; font-weight:700;
+  padding:2px 7px; border-radius:20px; letter-spacing:.5px;
+}
+.logrow{border-left:2px solid #2E3A52; padding:7px 0 7px 11px; margin-bottom:8px}
+.logrow.sent{border-left-color:#5FD3A8}
+.logrow.supp{border-left-color:var(--amber)}
+.logrow code{font-size:12.5px; color:#93C7FF; font-family:ui-monospace,Menlo,monospace}
+.logrow .day{float:right; font-size:11px; color:#6D7893}
+.logrow dl{margin:5px 0 0; font-size:11.5px; color:#8E9AB3; display:grid;
+  grid-template-columns:auto 1fr; gap:1px 10px}
+.logrow dt{color:#67728C}
+.logrow dd{margin:0; color:#B7C1D6; word-break:break-word}
+.logempty{font-size:12.5px; color:#67728C}
+
+/* --- modal --------------------------------------------------------------- */
+.modal{
+  position:fixed; inset:0; background:rgba(16,20,30,.6); z-index:80;
+  display:grid; place-items:center; padding:20px;
+}
+.modal-card{
+  background:#fff; border-radius:14px; padding:26px 28px; max-width:520px;
+  max-height:86vh; overflow-y:auto;
+}
+.modal-card h2{margin:0 0 10px; font-size:21px}
+.modal-card h3{margin:18px 0 6px; font-size:13px; letter-spacing:.8px;
+  text-transform:uppercase; color:var(--grey2)}
+.modal-card p, .modal-card li{font-size:14px; color:var(--grey); line-height:1.55}
+.modal-card ol{margin:0; padding-left:20px}
+.modal-card button{
+  margin-top:20px; background:var(--pink); color:#fff; border:none;
+  border-radius:6px; padding:12px 26px; font-size:14.5px; font-weight:700;
+}
+
+@media (max-width:880px){
+  .sidecar{width:390px; max-width:100%}
+  body{padding-bottom:260px}
+}
+
+</style>
+
+
+<header class="banner">
+  <strong>Prototype.</strong> Not Myntra, not WhatsApp. Every review, rating and name below is invented.
+  No message is sent and nothing leaves this browser.
+  <button class="banner-help" id="btn-help">What am I looking at?</button>
+</header>
+
+<main class="stage">
+  <div class="phone">
+    <div class="statusbar">
+      <span>11:05</span>
+      <span class="statusbar-right">▮▮▮ &nbsp;⌾&nbsp; <span class="batt">74</span></span>
+    </div>
+    <div class="viewport" id="viewport">
+      <section class="screen" id="s-listing"></section>
+      <section class="screen" id="s-pdp"></section>
+      <section class="screen" id="s-sizeprompt"></section>
+      <section class="screen" id="s-evidence"></section>
+      <section class="screen" id="s-declined"></section>
+      <section class="screen" id="s-consent"></section>
+      <section class="screen" id="s-confirmed"></section>
+      <section class="screen" id="s-collections"></section>
+      <section class="screen" id="s-whatsapp"></section>
+      <section class="screen" id="s-destination"></section>
+      <section class="screen" id="s-bought"></section>
+    </div>
+  </div>
+
+  <aside class="sidecar">
+    <div class="sidecar-card" id="watchcard"></div>
+    <div class="sidecar-card sidecar-note" id="notecard"></div>
+  </aside>
+</main>
+
+<aside class="logpanel" id="logpanel" hidden>
+  <div class="logpanel-head">
+    <strong>Event log</strong>
+    <span class="tag">demo instrument</span>
+    <button id="btn-log-close" aria-label="Close">✕</button>
+  </div>
+  <p class="logpanel-sub">The events the brief's instrumentation plan calls for, firing as you click.</p>
+  <div id="logbody"></div>
+</aside>
+
+<div class="devbar">
+  <div class="devbar-inner">
+    <div class="dev-group dev-clock">
+      <span class="dev-label">Simulated clock</span>
+      <div class="dev-row">
+        <strong id="daycount">Day 0 of 30</strong>
+        <button data-adv="1">+1 day</button>
+        <button data-adv="7">+7 days</button>
+        <button data-adv="30">+30 days</button>
+      </div>
+    </div>
+
+    <div class="dev-group">
+      <span class="dev-label">Post a new review</span>
+      <div class="dev-row" id="dev-inject"></div>
+    </div>
+
+    <div class="dev-group">
+      <span class="dev-label">Force a condition</span>
+      <div class="dev-row" id="dev-world"></div>
+    </div>
+
+    <div class="dev-group dev-tail">
+      <span class="dev-label">Demo</span>
+      <div class="dev-row">
+        <button id="btn-log">Event log</button>
+        <button id="btn-rich" title="Give size M four good reviews, so the feature declines to offer a watch">Seed rich evidence</button>
+        <button id="btn-reset" class="danger">Reset to Day 0</button>
+      </div>
+    </div>
+  </div>
+  <p class="devbar-caption">This strip is a demo control, not part of Myntra. It exists so you can try to break the rules and watch them hold.</p>
+</div>
+
+<div class="modal" id="helpmodal" hidden>
+  <div class="modal-card">
+    <h2>WhatsApp Fit Watch</h2>
+    <p>A shopper saves a fashion item but still can’t tell how it will fit. Before offering anything, the app shows whatever verified evidence already exists <em>for the size they’re considering</em>. If that’s thin, they can <strong>Follow fit updates</strong> — and get told once, on WhatsApp, if a verified buyer of that exact size posts new fit evidence within 30 days.</p>
+    <h3>Try this first</h3>
+    <ol>
+      <li>Tap the ♡ on the listing grid — note it saves with <em>no size</em>.</li>
+      <li>Answer the size prompt with <strong>M</strong>.</li>
+      <li>Follow, consent, then use the strip below to post a <strong>size L</strong> review. Nothing happens — that’s the point.</li>
+      <li>Post a <strong>size M</strong> review. One WhatsApp alert.</li>
+      <li>Post another. No second message; the wishlist updates silently.</li>
+    </ol>
+    <h3>Then try to break it</h3>
+    <p>Mark the item purchased and post a size-M review. Or withdraw consent. Or sell out size M. The evidence still qualifies; the message is suppressed, and the event log names the reason.</p>
+    <button id="btn-help-close">Start</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   data.js — every number, name and review below is INVENTED for the prototype,
+   except the four product cards and the Rigo product detail, which are
+   transcribed from two Myntra mobile screenshots taken 5 Sep 2026.
+
+   Nothing here talks to Myntra, to WhatsApp, or to any network.
+   ========================================================================== */
+
+const PRODUCTS = {
+  'rigo-polo': {
+    id: 'rigo-polo',
+    brand: 'Rigo',
+    name: 'Polo Collar Cotton T-shirt',
+    mrp: 1299,
+    price: 454,
+    off: 65,
+    rating: 3.6,
+    ratingCount: '932',
+    bestPrice: true,
+    art: 'tee-black',
+    sizes: ['S', 'M', 'L', 'XL'],
+    stock: { S: true, M: true, L: true, XL: false },
+    eligible: true            // has reliable size taxonomy + size-linked reviews
+  },
+  'beetel-polo': {
+    id: 'beetel-polo', brand: 'THE BEETEL HOUSE', name: 'MENS TSHIRT',
+    mrp: 2245, price: 381, off: 83, offerPrice: 342, fwd: true,
+    art: 'tee-black', sizes: ['S','M','L','XL'], stock: {S:true,M:true,L:true,XL:true},
+    eligible: true
+  },
+  'pronk-oversized': {
+    id: 'pronk-oversized', brand: 'PRONK', name: 'Men Printed Oversized T-shirt',
+    mrp: 1499, price: 570, off: 62, offerPrice: 513, fwd: true,
+    rating: 4.4, ratingCount: '7.4k',
+    art: 'tee-print', sizes: ['S','M','L','XL'], stock: {S:true,M:true,L:true,XL:true},
+    eligible: true
+  },
+  'cahoot-polo': {
+    id: 'cahoot-polo', brand: 'CAHOOT', name: 'Men Self Design Cotton T-shi...',
+    mrp: 1699, price: 594, off: 65, rating: 4.4, ratingCount: '29.1k', ad: true,
+    art: 'tee-white', sizes: ['S','M','L','XL'], stock: {S:true,M:true,L:true,XL:true},
+    eligible: true
+  },
+  'bullmer-oversized': {
+    id: 'bullmer-oversized', brand: 'BULLMER', name: 'Oversized Cotton T-shirt',
+    mrp: 1499, price: 283, off: 81, rating: 3.9, ratingCount: '39.4k', bestseller: true,
+    art: 'tee-graphic', sizes: ['S','M','L','XL'], stock: {S:true,M:true,L:true,XL:true},
+    eligible: true
+  }
+};
+
+const GRID_ORDER = ['beetel-polo', 'pronk-oversized', 'cahoot-polo', 'bullmer-oversized'];
+
+/* The one shopper. No demographic attributes are stored, by design —
+   see edgecases.md §2.1: nothing about a body is ever inferred or held. */
+const SHOPPER = {
+  maskedNumber: '•••• 4242',
+  /* Flipped by the demo strip to show both consent paths. */
+  existingConsent: {
+    channel: 'whatsapp',
+    purposeScope: 'marketing · product recommendations & wishlist updates',
+    status: 'active',
+    consentTs: '2026-04-11T09:22:00+05:30',
+    source: 'checkout preference centre',
+    copyVersion: 'wa-mkt-v3'
+  }
+};
+
+/* --- Evidence that exists BEFORE the shopper ever arrives -------------------
+   For size M there is only a rating-only review, which carries no fit
+   information. So the size-M shopper sees the "no fit evidence yet" state —
+   which is what makes the Follow offer honest rather than decorative. */
+const BASE_EVIDENCE = [
+  { id: 'ev-101', purchasedSize: 'L', verifiedPurchase: true, moderationState: 'approved',
+    fitOutcome: 'as expected', hasPhoto: false, createdDay: -5, author: 'Verified buyer',
+    text: 'Bought L, fits as expected. Collar sits well, sleeves a touch long on me.' },
+
+  { id: 'ev-102', purchasedSize: 'M', verifiedPurchase: true, moderationState: 'approved',
+    fitOutcome: null, hasPhoto: false, createdDay: -10, author: 'Verified buyer',
+    ratingOnly: true, text: '' },
+
+  { id: 'ev-103', purchasedSize: 'S', verifiedPurchase: true, moderationState: 'approved',
+    fitOutcome: 'tighter than expected', hasPhoto: false, createdDay: -3, author: 'Verified buyer',
+    text: 'Ordered S, came up tighter than expected across the chest. Would size up.' }
+];
+
+/* --- Things the demo strip can inject --------------------------------------
+   Four of the seven are designed to FAIL. The failures are the proof that the
+   rules exist — see edgecases.md §5.2. */
+const INJECTABLE = [
+  { key: 'good-photo', label: 'Size M review + photo', expect: 'qualifies',
+    make: () => ({ id: 'ev-' + nextId(), purchasedSize: 'M', verifiedPurchase: true,
+      moderationState: 'approved', fitOutcome: 'as expected', hasPhoto: true,
+      author: 'Verified buyer', usualSize: 'M',
+      text: 'I usually take M and this is true to size. Shoulders sit right, length is fine on 5’10".' }) },
+
+  { key: 'good-text', label: 'Size M review, text only', expect: 'qualifies',
+    make: () => ({ id: 'ev-' + nextId(), purchasedSize: 'M', verifiedPurchase: true,
+      moderationState: 'approved', fitOutcome: 'looser than expected', hasPhoto: false,
+      author: 'Verified buyer',
+      text: 'M is roomier than I expected — boxy through the body. Fine if you like it relaxed.' }) },
+
+  { key: 'wrong-size', label: 'Size L review', expect: 'blocked · size mismatch',
+    make: () => ({ id: 'ev-' + nextId(), purchasedSize: 'L', verifiedPurchase: true,
+      moderationState: 'approved', fitOutcome: 'as expected', hasPhoto: true,
+      author: 'Verified buyer', text: 'L fits me perfectly, great fabric for the price.' }) },
+
+  { key: 'rating-only', label: 'Rating-only, size M', expect: 'blocked · no fit information',
+    make: () => ({ id: 'ev-' + nextId(), purchasedSize: 'M', verifiedPurchase: true,
+      moderationState: 'approved', fitOutcome: null, hasPhoto: false, ratingOnly: true,
+      author: 'Verified buyer', text: '' }) },
+
+  { key: 'unmoderated', label: 'Size M, awaiting moderation', expect: 'blocked · not approved yet',
+    make: () => ({ id: 'ev-' + nextId(), purchasedSize: 'M', verifiedPurchase: true,
+      moderationState: 'pending', fitOutcome: 'as expected', hasPhoto: false,
+      author: 'Verified buyer', text: 'True to size, happy with it.' }) },
+
+  { key: 'merchant', label: 'Merchant lifestyle image', expect: 'blocked · not customer evidence',
+    make: () => ({ id: 'ev-' + nextId(), purchasedSize: 'M', verifiedPurchase: false,
+      merchantSeeded: true, moderationState: 'approved', fitOutcome: null, hasPhoto: true,
+      author: 'Seller', text: 'Premium cotton polo, perfect fit for every occasion.' }) },
+
+  { key: 'reindexed', label: 'Old review, re-indexed today', expect: 'blocked · not new',
+    make: () => ({ id: 'ev-102-reindexed', reindexOf: 'ev-102', purchasedSize: 'M',
+      verifiedPurchase: true, moderationState: 'approved', fitOutcome: 'as expected',
+      hasPhoto: false, author: 'Verified buyer',
+      text: 'Good fit, ordered M.' }) }
+];
+
+/* Four good size-M reviews, seeded on demand, to reach the state where the
+   evidence is already sufficient and NO watch is offered — edgecases.md §3.1. */
+const RICH_SEED = [
+  { id: 'ev-201', purchasedSize: 'M', verifiedPurchase: true, moderationState: 'approved',
+    fitOutcome: 'as expected', hasPhoto: true, createdDay: -8, author: 'Verified buyer',
+    text: 'Usual M, true to size. Nothing surprising.' },
+  { id: 'ev-202', purchasedSize: 'M', verifiedPurchase: true, moderationState: 'approved',
+    fitOutcome: 'as expected', hasPhoto: false, createdDay: -6, author: 'Verified buyer',
+    text: 'M fits as expected, sleeve length good.' },
+  { id: 'ev-203', purchasedSize: 'M', verifiedPurchase: true, moderationState: 'approved',
+    fitOutcome: 'tighter than expected', hasPhoto: false, createdDay: -4, author: 'Verified buyer',
+    text: 'Slightly tight on the arms for me in M. Everything else fine.' },
+  { id: 'ev-204', purchasedSize: 'M', verifiedPurchase: true, moderationState: 'approved',
+    fitOutcome: 'as expected', hasPhoto: true, createdDay: -2, author: 'Verified buyer',
+    text: 'Wearing M here, 5’8" and it sits well.' }
+];
+
+let _idc = 300;
+function nextId() { return ++_idc; }
+
+/* ============================================================================
+   engine.js — the part that has to be honest.
+
+   Everything in this file is real logic, genuinely computed:
+     · the evidence snapshot, so "new" means new
+     · the size-match rule, so a size-L review cannot trigger a size-M watch
+     · the seven qualification checks
+     · the eight suppression checks
+     · the watch state machine and the 30-day expiry
+
+   Mocked (a field, not a system): verified-purchase status, moderation state.
+   Theatre: WhatsApp delivery. Nothing leaves the browser.
+   ========================================================================== */
+
+const WATCH_DAYS = 30;
+
+const state = {
+  day: 0,
+  saves: [],            // { productId, size, saveDay }
+  watch: null,          // one watch at a time in the prototype
+  evidence: [],         // everything currently visible to the system
+  consentRecord: null,  // written when the shopper opts in or confirms
+  world: {
+    hasExistingConsent: true,
+    purchased: false,
+    removed: false,
+    sizeSoldOut: false,
+    consentWithdrawn: false,
+    blockedOnWhatsApp: false,
+    quietHours: false
+  },
+  pendingAlert: null,   // the alert waiting to be opened
+  events: []
+};
+
+function resetState() {
+  state.day = 0;
+  state.saves = [];
+  state.watch = null;
+  state.evidence = BASE_EVIDENCE.map(e => ({ ...e }));
+  state.consentRecord = null;
+  state.world = {
+    hasExistingConsent: state.world.hasExistingConsent,
+    purchased: false, removed: false, sizeSoldOut: false,
+    consentWithdrawn: false, blockedOnWhatsApp: false, quietHours: false
+  };
+  state.pendingAlert = null;
+  state.events = [];
+  PRODUCTS['rigo-polo'].stock = { S: true, M: true, L: true, XL: false };
+}
+
+/* --- events ---------------------------------------------------------------
+   The brief lists fifteen. These are the ones a prototype can honestly emit. */
+function logEvent(name, props) {
+  state.events.unshift({ name, props: props || {}, day: state.day, at: Date.now() });
+  if (typeof renderLog === 'function') renderLog();
+}
+
+/* --- saving --------------------------------------------------------------- */
+function saveItem(productId, size) {
+  const save = { productId, size: size || null, saveDay: state.day };
+  state.saves.push(save);
+  logEvent('wishlist_item_saved', {
+    product_id: productId, selected_size: size || '(none)', save_day: state.day
+  });
+  return save;
+}
+
+function currentSave() {
+  return state.saves.find(s => s.productId === 'rigo-polo') || null;
+}
+
+/* --- the evidence a given size actually has --------------------------------
+   A rating-only review is not fit evidence. Neither is a review for another
+   size. Neither, for this purpose, is unmoderated content. */
+function evidenceForSize(size) {
+  return state.evidence.filter(e =>
+    e.purchasedSize === size &&
+    e.verifiedPurchase &&
+    !e.merchantSeeded &&
+    e.moderationState === 'approved' &&
+    hasFitInformation(e)
+  );
+}
+
+function hasFitInformation(e) {
+  if (e.ratingOnly) return false;
+  if (e.fitOutcome) return true;
+  if (e.hasPhoto) return true;
+  return !!(e.text && e.text.trim().length > 25);
+}
+
+/* Three states, and which one we are in decides whether Follow is offered
+   at all — edgecases.md §3. */
+function evidenceState(size) {
+  const n = evidenceForSize(size).length;
+  if (n >= 3) return 'sufficient';
+  if (n >= 1) return 'thin';
+  return 'none';
+}
+
+/* Disagreement is shown, never averaged away — edgecases.md §3.4. */
+function fitBreakdown(size) {
+  const out = {};
+  evidenceForSize(size).forEach(e => {
+    const k = e.fitOutcome || 'no fit outcome given';
+    out[k] = (out[k] || 0) + 1;
+  });
+  return out;
+}
+
+/* --- creating the watch ----------------------------------------------------
+   The snapshot is three lines and does most of the ethical work: after this
+   moment, "new" can only mean "not on this list". */
+function createWatch(productId, size, consentPath) {
+  const snapshot = state.evidence.map(e => e.id);
+  state.watch = {
+    watchId: 'w-' + Date.now().toString().slice(-6),
+    productId, size,
+    saveDay: (currentSave() || {}).saveDay ?? state.day,
+    followDay: state.day,
+    expiryDay: state.day + WATCH_DAYS,
+    state: 'active',
+    alertsSent: 0,
+    snapshot,
+    qualifiedSinceFollow: []
+  };
+  logEvent('fit_watch_started', {
+    watch_id: state.watch.watchId, product_id: productId, size,
+    consent_path: consentPath, follow_day: state.day, expiry_day: state.watch.expiryDay,
+    evidence_in_snapshot: snapshot.length
+  });
+  return state.watch;
+}
+
+function recordConsent(path, decision) {
+  if (decision === 'accepted') {
+    state.consentRecord = {
+      channel: 'whatsapp',
+      purposeScope: 'fit updates for a watched product and size',
+      destinationMasked: SHOPPER.maskedNumber,
+      status: 'active',
+      consentDay: state.day,
+      source: path === 'reuse' ? 'reused — preference centre, 11 Apr 2026' : 'one-tap opt-in at Follow',
+      copyVersion: path === 'reuse' ? SHOPPER.existingConsent.copyVersion : 'fitwatch-optin-v1'
+    };
+  }
+  logEvent('whatsapp_consent_decision', {
+    decision, source: path, copy_version: state.consentRecord?.copyVersion || '—',
+    destination_hash: 'sha256(•••• 4242)'
+  });
+}
+
+/* --- does this evidence qualify? ------------------------------------------
+   Returns a reason either way. A rule you cannot watch fail is a rule nobody
+   believes in, so the reason is displayed, not swallowed.
+
+   Note the division of labour: qualification asks only about the EVIDENCE.
+   Whether the watch is still alive, and whether the world has changed under
+   it, is suppression's job — which is why marking the item purchased still
+   lets a review qualify and then get suppressed with a named reason. */
+function qualifies(ev, watch) {
+  if (!watch) return { ok: false, reason: 'there is no watch' };
+
+  if (ev.merchantSeeded || !ev.verifiedPurchase)
+    return { ok: false, reason: 'not customer evidence from a verified purchase' };
+
+  if (ev.purchasedSize !== watch.size)
+    return { ok: false, reason: `size mismatch — this review is for size ${ev.purchasedSize}, the watch is on size ${watch.size}` };
+
+  const already = watch.snapshot.includes(ev.id) || (ev.reindexOf && watch.snapshot.includes(ev.reindexOf));
+  if (already)
+    return { ok: false, reason: 'not new — this review already existed when the watch started' };
+
+  if (ev.moderationState !== 'approved')
+    return { ok: false, reason: 'still awaiting moderation' };
+
+  if (!hasFitInformation(ev))
+    return { ok: false, reason: 'no fit information — a rating on its own cannot help a size decision' };
+
+  const dupe = state.evidence.some(o =>
+    o.id !== ev.id && o.purchasedSize === ev.purchasedSize && o.text && ev.text &&
+    o.text.trim().toLowerCase() === ev.text.trim().toLowerCase());
+  if (dupe) return { ok: false, reason: 'duplicate of a review already on the product' };
+
+  return { ok: true, reason: 'verified buyer of size ' + ev.purchasedSize + ', new since the watch started, with fit information' };
+}
+
+/* --- should we still send? -------------------------------------------------
+   Checked at send time, not at qualify time. In every case below the wishlist
+   still updates; only the outside interruption is cancelled. */
+function suppressionReason(watch) {
+  const w = state.world;
+  if (w.purchased)            return 'the item was already purchased';
+  if (w.removed)              return 'the item was removed from the wishlist';
+  if (watch.state === 'expired') return 'the watch expired';
+  if (watch.state === 'stopped') return 'the shopper stopped this watch';
+  if (w.sizeSoldOut || PRODUCTS[watch.productId].stock[watch.size] === false)
+                              return `size ${watch.size} is not currently available`;
+  if (w.consentWithdrawn || !state.consentRecord || state.consentRecord.status !== 'active')
+                              return 'WhatsApp consent is not current';
+  if (w.blockedOnWhatsApp)    return 'this account blocked or reported Myntra on WhatsApp';
+  if (w.quietHours)           return 'quiet hours — global contact rules apply to this feature too';
+  if (watch.alertsSent >= 1)  return 'the one-message cap for this watch is already spent';
+  return null;
+}
+
+/* --- the trigger pass ------------------------------------------------------
+   Run after any injection and after any advance of the clock. */
+function runTriggers() {
+  const w = state.watch;
+  if (!w) return { outcome: 'no-watch' };
+
+  const fresh = state.evidence.filter(e => !w.snapshot.includes(e.id) && !w.qualifiedSinceFollow.includes(e.id));
+  let result = { outcome: 'nothing', checked: [] };
+
+  for (const ev of fresh) {
+    const q = qualifies(ev, w);
+    result.checked.push({ ev, q });
+    if (!q.ok) continue;
+
+    w.qualifiedSinceFollow.push(ev.id);
+    logEvent('fit_evidence_qualified', {
+      evidence_id: ev.id, product_id: w.productId, purchased_size: ev.purchasedSize,
+      content_type: ev.hasPhoto ? 'photo + text' : 'text', day: state.day
+    });
+
+    const supp = suppressionReason(w);
+    if (supp) {
+      logEvent('fit_alert_suppressed', {
+        watch_id: w.watchId, evidence_id: ev.id, suppression_reason: supp, day: state.day
+      });
+      result.outcome = 'suppressed';
+      result.suppression = supp;
+      result.evidence = ev;
+    } else {
+      w.alertsSent += 1;
+      w.state = 'triggered';
+      state.pendingAlert = { evidenceId: ev.id, sentDay: state.day };
+      logEvent('fit_alert_sent', {
+        notification_id: 'n-' + ev.id, watch_id: w.watchId, evidence_id: ev.id,
+        template_id: 'fit_update_v1', category: 'marketing', send_day: state.day
+      });
+      result.outcome = 'sent';
+      result.evidence = ev;
+    }
+  }
+  return result;
+}
+
+/* --- the clock ------------------------------------------------------------- */
+function advanceDays(n) {
+  state.day += n;
+  const w = state.watch;
+  if (w && w.state !== 'stopped' && state.day >= w.expiryDay) {
+    if (w.state !== 'expired') {
+      w.state = 'expired';
+      logEvent('fit_watch_stopped', { watch_id: w.watchId, reason: 'expired after 30 days', day: state.day });
+    }
+  }
+  return runTriggers();
+}
+
+function injectEvidence(key) {
+  const spec = INJECTABLE.find(i => i.key === key);
+  const ev = spec.make();
+  ev.createdDay = state.day;
+  state.evidence.push(ev);
+  return { ev, result: runTriggers() };
+}
+
+function seedRichEvidence() {
+  RICH_SEED.forEach(e => {
+    if (!state.evidence.find(x => x.id === e.id)) state.evidence.push({ ...e });
+  });
+}
+
+function stopWatch(reason) {
+  if (!state.watch) return;
+  state.watch.state = 'stopped';
+  logEvent('fit_watch_stopped', { watch_id: state.watch.watchId, reason, day: state.day });
+}
+
+function daysLeft() {
+  if (!state.watch) return 0;
+  return Math.max(0, state.watch.expiryDay - state.day);
+}
+
+/* Everything qualified since Follow lands in the wishlist whether or not a
+   message went out. This is the "one source of truth" principle: miss the
+   WhatsApp, lose nothing. */
+function wishlistUpdates() {
+  if (!state.watch) return [];
+  return state.watch.qualifiedSinceFollow
+    .map(id => state.evidence.find(e => e.id === id))
+    .filter(Boolean);
+}
+
+/* ============================================================================
+   app.js — screens, routing, rendering, and the demo controls.
+   All product copy here is what would actually ship. The banned phrases in
+   edgecases.md §8 appear nowhere in this file.
+   ========================================================================== */
+
+const $ = s => document.querySelector(s);
+const el = id => document.getElementById(id);
+
+const ui = {
+  screen: 's-listing',
+  pdpSize: null,
+  evidenceCtx: 'pdp',
+  note: null,
+  suppression: null,
+  savedOther: {}
+};
+
+/* --- little bits ---------------------------------------------------------- */
+const TEE = {
+  'tee-black':  '#2A2D34',
+  'tee-white':  '#F2EFE9',
+  'tee-print':  '#33363D',
+  'tee-graphic':'#2E2F34'
+};
+function tee(kind){
+  const fill = TEE[kind] || '#2A2D34';
+  const stroke = kind === 'tee-white' ? '#C9C2B4' : 'rgba(255,255,255,.25)';
+  return `<svg viewBox="0 0 100 112" aria-hidden="true">
+    <path d="M32 6 L20 12 L6 26 L18 40 L26 33 L26 106 L74 106 L74 33 L82 40 L94 26 L80 12 L68 6
+             C68 17 32 17 32 6 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+  </svg>`;
+}
+function artClass(kind){
+  return kind === 'tee-white' ? 'art-white'
+       : kind === 'tee-print' ? 'art-print'
+       : kind === 'tee-graphic' ? 'art-graphic' : 'art-black';
+}
+function art(p, overlay){
+  return `<div class="art ${artClass(p.art)}">${tee(p.art)}${overlay || ''}</div>`;
+}
+const rupee = n => '₹' + n.toLocaleString('en-IN');
+
+function mtopSimple(){
+  return `<div class="mtop">
+    <button class="back" data-go="s-listing">←</button>
+    <span class="mlogo"><span>M</span><span>M</span></span>
+    <span class="mwordmark">MYNTRA</span>
+    <span class="spacer"></span>
+    <button class="micon">⌕</button>
+    <button class="micon" data-go="s-collections">${heartIcon()}</button>
+    <button class="micon">⌸</button>
+  </div>`;
+}
+function mtopSearch(){
+  return `<div class="mtop">
+    <button class="back" data-go="s-listing">←</button>
+    <span class="msearch"><span class="mlogo" style="font-size:15px"><span>M</span><span>M</span></span> Search in Myntra <span class="spacer"></span>⌕</span>
+    <button class="micon" data-go="s-collections">${heartIcon()}</button>
+    <button class="micon">⌸</button>
+  </div>`;
+}
+function heartIcon(){
+  const n = state.saves.length + Object.keys(ui.savedOther).length;
+  const dot = (state.watch && state.watch.qualifiedSinceFollow.length) ? '<span class="wl-dot"></span>' : '';
+  return `♡${n ? dot : ''}`;
+}
+
+/* --- routing -------------------------------------------------------------- */
+const RENDER = {
+  's-listing': renderListing,
+  's-pdp': renderPDP,
+  's-sizeprompt': renderSizePrompt,
+  's-evidence': renderEvidence,
+  's-declined': renderDeclined,
+  's-consent': renderConsent,
+  's-confirmed': renderConfirmed,
+  's-collections': renderCollections,
+  's-whatsapp': renderWhatsApp,
+  's-destination': renderDestination,
+  's-bought': renderBought
+};
+
+function show(id){
+  ui.screen = id;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const node = el(id);
+  node.innerHTML = RENDER[id]();
+  node.classList.add('active');
+  el('viewport').scrollTop = 0;
+  renderSidecar();
+  renderDev();
+}
+function refresh(){ show(ui.screen); }
+
+/* ===========================================================================
+   SCREEN 1 — listing grid  (transcribed from the observed screenshot)
+   A save from here carries no size at all. That is the whole reason this
+   screen is in the prototype — architecture.md §3.1.
+   =========================================================================== */
+function renderListing(){
+  const rigo = PRODUCTS['rigo-polo'];
+  const cards = [cardFor(rigo, true)].concat(GRID_ORDER.map(id => cardFor(PRODUCTS[id], false)));
+  return `${mtopSimple()}
+    <div class="grid">${cards.join('')}</div>
+    <div class="filterbar">
+      <div><em>⇅</em>Sort</div><div><em>◠◡</em>Men</div><div><em>◷</em>Brand</div>
+      <div><em>▣</em>Occasion</div><div><em>≡</em>Filters</div>
+    </div>`;
+}
+function cardFor(p, isHero){
+  const saved = isHero ? !!currentSave() : !!ui.savedOther[p.id];
+  const rate = p.rating ? `<div class="ratechip"><span>${p.rating}</span><span class="star">★</span><span class="cnt">${p.ratingCount}</span></div>` : '';
+  const ad = p.ad ? '<span class="badge-ad">AD</span>' : '';
+  const bs = p.bestseller ? '<span class="ribbon-bestseller">BESTSELLER</span>' : '';
+  const fwd = p.fwd ? '<span class="badge-fwd">fwd</span>' : '';
+  const offer = p.offerPrice ? `<div class="card-offer">Best Price ${rupee(p.offerPrice)} <span style="font-weight:400">with offer</span></div>` : '';
+  return `<div class="card" data-card="${p.id}">
+    ${art(p, rate + ad + bs)}
+    <div class="card-body">
+      <button class="card-heart ${saved?'on':''}" data-heart="${p.id}" aria-label="Save">${saved?'♥':'♡'}</button>
+      <div class="card-brand">${fwd}${p.brand}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-price">
+        <span class="mrp">${rupee(p.mrp)}</span><span class="now">${rupee(p.price)}</span>
+        <span class="off">${p.off}% OFF</span>
+      </div>
+      ${offer}
+    </div>
+  </div>`;
+}
+
+/* ===========================================================================
+   SCREEN 2 — PDP  (transcribed; note the heart sits ABOVE the size selector)
+   =========================================================================== */
+function renderPDP(){
+  const p = PRODUCTS['rigo-polo'];
+  const saved = !!currentSave();
+  const sizes = p.sizes.map(s => {
+    const out = p.stock[s] === false || (state.world.sizeSoldOut && s === 'M');
+    const on = ui.pdpSize === s;
+    return `<button class="size ${on?'on':''} ${out?'out':''}" ${out?'disabled':''} data-size="${s}">${s}</button>`;
+  }).join('');
+
+  return `${mtopSearch()}
+    <div class="hero art ${artClass(p.art)} art-hero">
+      ${tee(p.art)}
+      <div class="ribbon-30day">30Day BestPrice</div>
+      <div class="ratechip right"><span>${p.rating}</span><span class="star">★</span><span class="cnt">${p.ratingCount}</span></div>
+    </div>
+    <div class="pdp-actions">
+      <button title="360° view">◫</button>
+      <button class="${saved?'on':''}" data-pdpheart="1" title="Save">${saved?'♥':'♡'}</button>
+      <button title="Share">↗</button>
+    </div>
+    <div class="pdp-title">
+      <h1><b>${p.brand}</b> <span>${p.name}</span></h1>
+      <div class="pdp-price">
+        <span class="mrp">MRP ${rupee(p.mrp)}</span>
+        <span class="now">${rupee(p.price)}</span>
+        <span class="off">${p.off}% OFF!</span>
+      </div>
+      <div class="pdp-bestprice">30Day BestPrice</div>
+    </div>
+    <div class="pdp-buttons">
+      <button class="btn-buynow" data-buy="1">Buy Now</button>
+      <button class="btn-bag" data-bag="1">Add to Bag</button>
+    </div>
+    <div class="sizeblock">
+      <h3>Select size</h3>
+      <div class="sizes">${sizes}</div>
+      <div class="below-fold">
+        <b>Where the heart is.</b> On the real page the ♡ sits in the row under the photo —
+        above this size selector. So a shopper can save without ever choosing a size,
+        which is why the next screen has to ask.
+      </div>
+    </div>`;
+}
+
+/* ===========================================================================
+   SCREEN 3 — size prompt
+   Wording is fixed: it asks what the shopper is CONSIDERING, never what size
+   they are. Nothing is inferred from anything — edgecases.md §2.1.
+   =========================================================================== */
+function renderSizePrompt(){
+  const p = PRODUCTS['rigo-polo'];
+  const sizes = p.sizes.map(s => {
+    const out = p.stock[s] === false;
+    return `<button class="size ${out?'out':''}" data-picksize="${s}">${s}</button>`;
+  }).join('');
+  return `${crumbs(p)}
+    <div class="sheet">
+      <h2>Which size are you considering?</h2>
+      <p>Saved to your wishlist. Tell us the size you have in mind and we’ll show you
+         what buyers of that exact size said about the fit.</p>
+      <div class="sizes" style="margin:6px 0 4px">${sizes}</div>
+      <p style="font-size:12.5px;margin-top:14px">
+         We don’t guess this from your past orders, your browsing or anything else about you.
+         The only reason we ask is to know whose reviews to show you.</p>
+      <div class="stack">
+        <button class="btn btn-quiet" data-go="s-collections">Not now</button>
+      </div>
+    </div>`;
+}
+
+function crumbs(p){
+  const s = currentSave();
+  return `<div class="crumbs">
+    <button class="back" data-go="s-pdp">←</button>
+    <div class="thumb">${art(p)}</div>
+    <div><b>${p.brand}</b><small>${p.name}${s && s.size ? ' · size ' + s.size : ''}</small></div>
+  </div>`;
+}
+
+/* ===========================================================================
+   SCREEN 4 — the evidence module
+   Runs BEFORE anything is offered. Its job is to make the watch unnecessary
+   whenever it can — edgecases.md §3.
+   =========================================================================== */
+function renderEvidence(){
+  const p = PRODUCTS['rigo-polo'];
+  const save = currentSave();
+  const size = save ? save.size : 'M';
+  const list = evidenceForSize(size);
+  const st = evidenceState(size);
+  const w = state.watch;
+  const newIds = w ? w.qualifiedSinceFollow : [];
+
+  logEventOnce('fit_evidence_impression', {
+    product_id: p.id, size, evidence_count: list.length,
+    photo_available: list.some(e => e.hasPhoto), source_surface: ui.evidenceCtx
+  });
+
+  let body = '';
+  if (st === 'none'){
+    const others = state.evidence.filter(e => e.purchasedSize !== size && hasFitInformation(e)).length;
+    body = `<div class="evempty">
+      <strong>No fit reviews yet for size ${size}.</strong>
+      <span>${others ? `There are ${others} fit reviews for other sizes. We’re not showing them here — a review of size ${state.evidence.find(e=>e.purchasedSize!==size&&hasFitInformation(e)).purchasedSize} can’t tell you how size ${size} runs.` : 'This product has no fit reviews yet in any size.'}</span>
+    </div>`;
+  } else {
+    body = splitNote(size) + `<div class="evlist">${list.map(e => evCard(e, newIds.includes(e.id))).join('')}</div>`;
+  }
+
+  /* The offer is made only when the evidence is thin or absent. */
+  let offer = '';
+  if (st === 'sufficient'){
+    offer = `<div class="sheet" style="padding-top:6px">
+      <div class="evempty" style="margin:0 0 14px">
+        <strong>You’ve got enough to decide.</strong>
+        <span>${list.length} verified buyers of size ${size} have described the fit. We’re not
+        offering to watch this one — there’s nothing left to wait for.</span>
+      </div>
+      <div class="stack">
+        <button class="btn btn-primary" data-bag="1">Add to Bag</button>
+        <button class="btn btn-ghost" data-go="s-collections">Keep it saved</button>
+      </div></div>`;
+  } else if (!w){
+    offer = `<div class="sheet" style="padding-top:6px">
+      <h2 style="font-size:16.5px">Want to know if that changes?</h2>
+      <p>We’ll watch size ${size} on this product for 30 days. If a verified buyer of size ${size}
+         posts new fit feedback, we’ll tell you once — and it’ll be here in your wishlist either way.</p>
+      <div class="stack">
+        <button class="btn btn-primary" data-follow="1">Follow fit updates</button>
+        <button class="btn btn-quiet" data-go="s-collections">Not now</button>
+      </div></div>`;
+    logEventOnce('fit_watch_cta_viewed', {
+      product_id: p.id, size, consent_eligible: state.world.hasExistingConsent, source_surface: ui.evidenceCtx
+    });
+  } else {
+    offer = `<div class="sheet" style="padding-top:6px"><div class="stack">
+      <button class="btn btn-primary" data-bag="1">Add to Bag</button>
+      <button class="btn btn-ghost" data-go="s-collections">Back to wishlist</button>
+    </div></div>`;
+  }
+
+  return `${crumbs(p)}
+    <div class="evhead">
+      <h2>Fit reviews for size ${size}</h2>
+      <span class="cnt">${list.length} of ${state.evidence.filter(e=>hasFitInformation(e)).length} on this product</span>
+    </div>
+    ${body}
+    <p class="disclaimer">Every review here is from someone who bought this exact product in size ${size}.
+      Buying the same size doesn’t make someone the same shape as you — treat this as what the
+      garment did for them, not a prediction about you.</p>
+    ${offer}`;
+}
+
+function splitNote(size){
+  const b = fitBreakdown(size);
+  const keys = Object.keys(b);
+  if (keys.length < 2) return '';
+  const parts = keys.map(k => `${b[k]} said ${k}`).join(', ');
+  return `<div class="evsplit"><b>These reviews don’t agree.</b>
+    Of ${evidenceForSize(size).length} verified size-${size} buyers: ${parts}. We’re showing you the
+    split rather than an average, because the average would hide it.</div>`;
+}
+
+function evCard(e, isNew){
+  const fitClass = !e.fitOutcome ? '' :
+    e.fitOutcome.startsWith('tighter') ? 'fit-tight' :
+    e.fitOutcome.startsWith('looser') ? 'fit-loose' : 'fit-as';
+  return `<div class="evcard ${isNew?'new':''}">
+    <div class="row1">
+      <span class="vp">✓ Verified buyer · purchased size ${e.purchasedSize}</span>
+      ${e.fitOutcome ? `<span class="fitpill ${fitClass}">${e.fitOutcome}</span>` : ''}
+      ${isNew ? '<span class="newflag">NEW</span>' : ''}
+    </div>
+    <p>${e.text}</p>
+    ${e.hasPhoto ? '<div class="evphoto">CUSTOMER-SUBMITTED PHOTOGRAPH</div>' : ''}
+    <div class="evmeta">${e.usualSize ? `Usually wears ${e.usualSize} · ` : ''}${
+      e.createdDay < 0 ? `Posted ${-e.createdDay} days before you saved this` : `Posted on day ${e.createdDay}`}</div>
+  </div>`;
+}
+
+/* ===========================================================================
+   SCREEN 5 — consent.  Two variants, and which one you get depends only on
+   whether an auditable record exists — edgecases.md §4.
+   =========================================================================== */
+function renderConsent(){
+  const p = PRODUCTS['rigo-polo'];
+  const size = currentSave().size;
+  const reuse = state.world.hasExistingConsent;
+
+  const receipt = `<div class="receipt"><b>What gets recorded</b>
+    <div><span>Channel</span><span>WhatsApp</span></div>
+    <div><span>Purpose</span><span>Fit updates · this product &amp; size</span></div>
+    <div><span>Destination</span><span>${SHOPPER.maskedNumber}</span></div>
+    <div><span>Copy version</span><span>${reuse ? SHOPPER.existingConsent.copyVersion : 'fitwatch-optin-v1'}</span></div>
+    <div><span>Source</span><span>${reuse ? 'reused · preference centre, 11 Apr 2026' : 'one-tap opt-in at Follow'}</span></div>
+    <div><span>Withdraw</span><span>Stop, any time</span></div>
+  </div>`;
+
+  if (reuse){
+    return `${crumbs(p)}<div class="sheet">
+      <h2>Follow fit updates for size ${size}</h2>
+      <p class="lead">We’ll send <b>one</b> WhatsApp update to <b>${SHOPPER.maskedNumber}</b> if a
+        verified buyer of size ${size} posts new fit evidence in the next 30 days.</p>
+      <div class="consentbox">
+        You already allow Myntra to message you on WhatsApp about products you’ve saved
+        (set on 11 Apr 2026). We’re confirming rather than assuming.
+        <div style="margin-top:8px" class="num">${SHOPPER.maskedNumber}</div>
+      </div>
+      ${receipt}
+      <div class="stack">
+        <button class="btn btn-primary" data-consent="reuse">Follow on WhatsApp</button>
+        <button class="btn btn-ghost" data-change="1">Change number</button>
+        <button class="btn btn-quiet" data-consent-no="1">Not now</button>
+      </div></div>`;
+  }
+  return `${crumbs(p)}<div class="sheet">
+    <h2>Get new size-${size} fit reviews on WhatsApp</h2>
+    <p class="lead">We’ll send <b>at most one</b> update during the next 30 days, and only if a
+       verified buyer of size ${size} posts new fit feedback on this exact product. Stop any time.</p>
+    <div class="consentbox">
+      We don’t have a WhatsApp permission on file for this. Accepting general terms or giving a
+      delivery number isn’t the same thing, so we’re asking properly.
+      <div style="margin-top:8px" class="num">${SHOPPER.maskedNumber}</div>
+    </div>
+    ${receipt}
+    <div class="stack">
+      <button class="btn btn-wa" data-consent="optin">Send on WhatsApp</button>
+      <button class="btn btn-quiet" data-consent-no="1">Not now</button>
+    </div></div>`;
+}
+
+/* SCREEN 6 — declined. No watch is created: WhatsApp is the only channel in
+   this test, so a watch would be a promise we can't keep — edgecases.md §4.4. */
+function renderDeclined(){
+  const p = PRODUCTS['rigo-polo'];
+  return `${crumbs(p)}<div class="sheet">
+    <h2>Kept in your wishlist</h2>
+    <p class="lead">We won’t send fit updates. WhatsApp is the only way we can deliver them right
+       now, so rather than start a watch we can’t finish, we’ve left the item saved.</p>
+    <p>New size-${currentSave().size} reviews will still show up here whenever you come back to it.</p>
+    <div class="stack"><button class="btn btn-ghost" data-go="s-collections">Go to wishlist</button></div>
+  </div>`;
+}
+
+/* SCREEN 7 — watch confirmed */
+function renderConfirmed(){
+  const p = PRODUCTS['rigo-polo'];
+  const w = state.watch;
+  const sizeOut = PRODUCTS['rigo-polo'].stock[w.size] === false || state.world.sizeSoldOut;
+  return `${crumbs(p)}<div class="sheet">
+    <h2>We’ll watch size ${w.size} for 30 days</h2>
+    <p class="lead">If a verified buyer of size ${w.size} posts new fit feedback on this product,
+       we’ll message you once on WhatsApp. If nothing new arrives, you won’t hear from us at all.</p>
+    <div class="consentbox">
+      <div style="display:flex;justify-content:space-between"><span>Watching</span><b style="color:var(--ink)">${p.brand} · size ${w.size}</b></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px"><span>Until</span><b style="color:var(--ink)">day ${w.expiryDay}</b></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px"><span>Messages</span><b style="color:var(--ink)">one, at most</b></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px"><span>Reviews on file now</span><b style="color:var(--ink)">${w.snapshot.length}</b></div>
+    </div>
+    ${sizeOut ? `<p style="margin-top:12px;font-size:13px">Size ${w.size} is out of stock at the moment.
+      We’ll keep watching, but we won’t message you while it can’t be bought.</p>` : ''}
+    <p style="font-size:12.5px;margin-top:14px">Anything new lands in your wishlist whether or not the
+       message reaches you. Missing the WhatsApp costs you nothing.</p>
+    <div class="stack"><button class="btn btn-primary" data-go="s-collections">Go to my wishlist</button></div>
+  </div>`;
+}
+
+/* ===========================================================================
+   SCREEN 8 — Collections (reconstructed, not observed — context.md §7.2)
+   =========================================================================== */
+function renderCollections(){
+  const save = currentSave();
+  const p = PRODUCTS['rigo-polo'];
+  const others = Object.keys(ui.savedOther);
+  const w = state.watch;
+
+  let supp = '';
+  if (ui.suppression && w){
+    supp = `<div class="suppress">
+      <b>New size-${w.size} fit review added — no message sent</b>
+      <p>We didn’t send the WhatsApp because ${ui.suppression}. The review is here, in your wishlist,
+         which is where it would have taken you anyway.</p></div>`;
+  }
+
+  if (!save && !others.length && !state.world.removed) {
+    return `${mtopSimple()}<div class="colhead"><h2>Wishlist</h2></div>
+      <div class="emptywl">Nothing saved yet. Tap ♡ on an item to save it.</div>`;
+  }
+
+  let badge = '';
+  if (w && !state.world.removed){
+    if (state.world.purchased){
+      badge = `<div class="wbadge ended">Bought · watch closed</div>`;
+    } else if (w.qualifiedSinceFollow.length){
+      badge = `<div class="wbadge trig"><span class="dot"></span>
+        ${w.qualifiedSinceFollow.length} new fit ${w.qualifiedSinceFollow.length===1?'review':'reviews'} for size ${w.size}</div>`;
+    } else if (w.state === 'active'){
+      badge = `<div class="wbadge active">Watching size ${w.size} · ${daysLeft()} days left</div>`;
+    } else if (w.state === 'expired'){
+      badge = `<div class="wbadge ended">Watch ended · no new size-${w.size} reviews arrived</div>`;
+    } else if (w.state === 'stopped'){
+      badge = `<div class="wbadge ended">Updates stopped</div>`;
+    }
+  }
+
+  const main = (state.world.removed || !save) ? '' : `<div class="card wcard" data-card="rigo-polo">
+    ${art(p)}
+    <div class="card-body">
+      <button class="card-heart on" data-unsave="1" aria-label="Remove">♥</button>
+      <div class="card-brand">${p.brand}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-price"><span class="mrp">${rupee(p.mrp)}</span><span class="now">${rupee(p.price)}</span>
+        <span class="off">${p.off}% OFF</span></div>
+    </div>
+    ${badge}
+  </div>`;
+
+  const rest = others.map(id => cardFor(PRODUCTS[id], false)).join('');
+  const empty = (!main && !rest) ? '<div class="emptywl">Nothing saved.</div>' : '';
+
+  return `${mtopSimple()}
+    <div class="colhead"><h2>Wishlist</h2><p>All items${save && save.size ? ' · watching size ' + save.size : ''}</p></div>
+    ${supp}
+    <div class="grid">${main}${rest}</div>${empty}`;
+}
+
+/* ===========================================================================
+   SCREEN 9 — the WhatsApp message. THEATRE. Nothing is sent.
+   Product thumbnail only: no customer photograph goes into the message in the
+   MVP — edgecases.md §7.2.
+   =========================================================================== */
+function renderWhatsApp(){
+  const w = state.watch;
+  const ev = state.evidence.find(e => e.id === state.pendingAlert.evidenceId);
+  const p = PRODUCTS[w.productId];
+  const what = ev.hasPhoto ? 'added a new photo and fit review' : 'added new fit feedback';
+
+  return `<div class="wa">
+    <div class="wa-sim">SIMULATED — this message was not sent, and no number was used</div>
+    <div class="wa-head">
+      <div class="wa-av">M</div>
+      <div><b>Myntra</b><small>business account</small></div>
+    </div>
+    <div class="wa-body">
+      <div class="wa-msg">
+        <div class="wa-thumb art ${artClass(p.art)}">${tee(p.art)}</div>
+        <h4>New fit evidence for your saved T-shirt</h4>
+        <p>A verified buyer who purchased <b>size ${w.size}</b> ${what} on the ${p.brand} ${p.name}.</p>
+        <span class="wa-time">11:42 ✓✓</span>
+        <button class="wa-cta" data-open="1">See the new review</button>
+        <button class="wa-cta" data-stop="whatsapp">Stop fit updates</button>
+      </div>
+      <p class="wa-foot">One message per watched item. No offer, no discount, no countdown —
+        the only thing this message carries is the evidence you asked for.</p>
+    </div>
+  </div>`;
+}
+
+/* ===========================================================================
+   SCREEN 10 — the destination.  The exact review, size preselected, and the
+   reviews that disagree still on the page — edgecases.md §7.
+   =========================================================================== */
+function renderDestination(){
+  const w = state.watch;
+  const p = PRODUCTS[w.productId];
+  const ev = state.evidence.find(e => e.id === state.pendingAlert.evidenceId);
+  const rest = evidenceForSize(w.size).filter(e => e.id !== ev.id);
+  const soldOut = p.stock[w.size] === false || state.world.sizeSoldOut;
+
+  logEventOnce('fit_evidence_opened', {
+    watch_id: w.watchId, evidence_id: ev.id, product_id: p.id, size: w.size,
+    deep_link_success: true, day: state.day
+  });
+
+  return `${crumbs(p)}
+    <div class="evhead"><h2>New · size ${w.size}</h2><span class="cnt">arrived day ${ev.createdDay}</span></div>
+    <div class="evlist">${evCard(ev, true)}</div>
+    ${soldOut ? `<div class="suppress"><b>Size ${w.size} is out of stock right now</b>
+       <p>We’ve still shown you the review you came for. We’re not sending you to a different product.</p></div>` : ''}
+    ${rest.length ? `<div class="evhead" style="padding-top:4px"><h2 style="font-size:15px">Everything else for size ${w.size}</h2></div>
+      <div class="evlist">${rest.map(e => evCard(e, false)).join('')}</div>` + splitNote(w.size) : ''}
+    <p class="disclaimer">Nothing here is hidden to make this update look worthwhile. If the reviews
+      disagree, you see all of them.</p>
+    <div class="sheet" style="padding-top:4px"><div class="stack">
+      <button class="btn btn-primary" data-bag="1" ${soldOut?'disabled style="opacity:.45"':''}>Add to Bag</button>
+      <button class="btn btn-ghost" data-go="s-collections">Keep it saved</button>
+      <button class="btn btn-quiet" data-stop="destination">Stop fit updates for this item</button>
+    </div></div>`;
+}
+
+/* SCREEN 11 — bought */
+function renderBought(){
+  const p = PRODUCTS['rigo-polo'];
+  const save = currentSave();
+  return `${mtopSimple()}<div class="sheet" style="padding-top:34px;text-align:center">
+    <div style="font-size:40px">✓</div>
+    <h2>Added to bag</h2>
+    <p class="lead">${p.brand} ${p.name}, size ${save ? save.size : ''}.</p>
+    <div class="consentbox" style="text-align:left">
+      <div style="display:flex;justify-content:space-between"><span>Saved on</span><b style="color:var(--ink)">day ${save ? save.saveDay : 0}</b></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px"><span>Bought on</span><b style="color:var(--ink)">day ${state.day}</b></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px"><span>Inside 30 days?</span><b style="color:var(--green)">yes</b></div>
+    </div>
+    <p style="font-size:12.5px;margin-top:14px">This is the event the whole feature is judged on — and it counts
+       at the level of the <b>person</b>, not the item. One purchase from anything this shopper saved,
+       inside 30 days of saving it, is a success for the month however many other items sit unbought.</p>
+    <div class="stack"><button class="btn btn-ghost" data-go="s-collections">Back to wishlist</button></div>
+  </div>`;
+}
+
+/* ===========================================================================
+   Sidecar — the watch's real state, so a reviewer can see the machinery
+   =========================================================================== */
+function renderSidecar(){
+  const w = state.watch;
+  const c = state.consentRecord;
+  let rows;
+  if (!w){
+    rows = `<div class="kv"><span>Watch</span><b>none yet</b></div>
+      <div class="kv"><span>Saved item</span><b>${currentSave() ? 'yes, size ' + (currentSave().size || '—') : 'no'}</b></div>
+      <div class="kv"><span>Consent on file</span><b>${state.world.hasExistingConsent ? 'auditable' : 'none'}</b></div>`;
+  } else {
+    const supp = suppressionReason(w);
+    rows = `<div class="kv"><span>State</span><b>${w.state}</b></div>
+      <div class="kv"><span>Watching</span><b>size ${w.size}</b></div>
+      <div class="kv"><span>Day</span><b>${state.day} of ${w.expiryDay}</b></div>
+      <div class="kv"><span>Snapshot at Follow</span><b>${w.snapshot.length} reviews</b></div>
+      <div class="kv"><span>Qualified since</span><b>${w.qualifiedSinceFollow.length}</b></div>
+      <div class="kv"><span>Alerts sent</span><b>${w.alertsSent} of 1</b></div>
+      <div class="kv"><span>Consent</span><b>${c && c.status === 'active' && !state.world.consentWithdrawn ? 'active' : 'not current'}</b></div>
+      <div class="kv"><span>Would send now?</span><b class="${supp?'pill-no':'pill-ok'}">${supp ? 'no' : 'yes'}</b></div>
+      ${supp ? `<div class="kv"><span>Blocked by</span><b style="font-weight:400;font-size:12px">${supp}</b></div>` : ''}`;
+  }
+  el('watchcard').innerHTML = `<h3>Watch state</h3>${rows}`;
+
+  const note = ui.note || {
+    title: 'Where to start',
+    body: 'Tap the ♡ on the first card. It saves with no size — which is exactly what the real page does, because the heart sits above the size selector.'
+  };
+  el('notecard').innerHTML = `<h3>${note.title}</h3><p>${note.body}</p>`;
+}
+
+/* --- event log ------------------------------------------------------------ */
+const _once = new Set();
+function logEventOnce(name, props){
+  const key = name + JSON.stringify(props);
+  if (_once.has(key)) return;
+  _once.add(key);
+  logEvent(name, props);
+}
+function renderLog(){
+  const b = el('logbody');
+  if (!b) return;
+  if (!state.events.length){ b.innerHTML = '<p class="logempty">Nothing yet. Save an item.</p>'; return; }
+  b.innerHTML = state.events.map(e => {
+    const cls = e.name === 'fit_alert_sent' ? 'sent' : e.name === 'fit_alert_suppressed' ? 'supp' : '';
+    const dl = Object.entries(e.props).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    return `<div class="logrow ${cls}"><span class="day">day ${e.day}</span>
+      <code>${e.name}</code><dl>${dl}</dl></div>`;
+  }).join('');
+}
+
+/* ===========================================================================
+   Demo controls
+   =========================================================================== */
+const WORLD_BUTTONS = [
+  { key:'hasExistingConsent', on:'Consent on file: yes', off:'Consent on file: none' },
+  { key:'purchased',          on:'Purchased ✓',          off:'Mark purchased' },
+  { key:'removed',            on:'Unsaved ✓',            off:'Remove from wishlist' },
+  { key:'sizeSoldOut',        on:'Size M sold out ✓',    off:'Sell out size M' },
+  { key:'consentWithdrawn',   on:'Consent withdrawn ✓',  off:'Withdraw consent' },
+  { key:'blockedOnWhatsApp',  on:'Blocked Myntra ✓',     off:'Block on WhatsApp' },
+  { key:'quietHours',         on:'Quiet hours ✓',        off:'Quiet hours' }
+];
+
+function renderDev(){
+  el('daycount').textContent = `Day ${state.day} of 30`;
+
+  el('dev-inject').innerHTML = INJECTABLE.map(i =>
+    `<button data-inject="${i.key}" title="${i.expect}">${i.label}</button>`).join('');
+
+  el('dev-world').innerHTML = WORLD_BUTTONS.map(b => {
+    const on = state.world[b.key];
+    return `<button data-world="${b.key}" class="${on?'armed':''}">${on ? b.on : b.off}</button>`;
+  }).join('');
+}
+
+function handleResult(r, injected){
+  if (injected){
+    const check = (r.checked || []).find(c => c.ev.id === injected.id);
+    if (check && !check.q.ok){
+      /* Not in the brief's fifteen events. Added because the brief asks for a
+         size-linkage accuracy metric, and you cannot compute a rejection rate
+         without recording rejections. */
+      logEvent('fit_evidence_rejected', {
+        evidence_id: injected.id, purchased_size: injected.purchasedSize,
+        watched_size: state.watch ? state.watch.size : '—',
+        reason: check.q.reason, day: state.day
+      });
+      ui.note = { title: 'Blocked, and here is why',
+        body: `<b style="color:#F2A93B">${check.q.reason}.</b><br><br>The review is on the product page. It just isn’t grounds to interrupt anybody.` };
+    } else if (check && check.q.ok && r.outcome === 'sent'){
+      ui.note = { title: 'Qualified · one message',
+        body: 'Verified buyer of the watched size, new since the watch started, with real fit information. That is all nine conditions, so the one message this watch is allowed goes out.' };
+    }
+  }
+  if (r.outcome === 'sent'){
+    ui.suppression = null;
+    show('s-whatsapp');
+  } else if (r.outcome === 'suppressed'){
+    ui.suppression = r.suppression;
+    ui.note = { title: 'Qualified · suppressed',
+      body: `The evidence passed every rule. The message did not go out because <b style="color:#F2A93B">${r.suppression}</b>.<br><br>Note what still happened: the wishlist updated. Missing the WhatsApp costs the shopper nothing.` };
+    show('s-collections');
+  } else {
+    refresh();
+  }
+}
+
+/* --- one delegated click handler for the whole prototype ------------------ */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-card]');
+  if (!t) return;
+  const d = t.dataset;
+
+  if (d.go) return show(d.go);
+
+  if (d.heart !== undefined){
+    e.stopPropagation();
+    if (d.heart === 'rigo-polo'){
+      if (currentSave()) return;
+      saveItem('rigo-polo', null);
+      ui.note = { title: 'Saved with no size',
+        body: 'The listing grid has no size selector at all, so this save carries none. The brief needs one for every watch — so the next screen asks, neutrally.' };
+      return show('s-sizeprompt');
+    }
+    ui.savedOther[d.heart] = !ui.savedOther[d.heart];
+    if (!ui.savedOther[d.heart]) delete ui.savedOther[d.heart];
+    logEvent('wishlist_item_saved', { product_id: d.heart, selected_size: '(none)', save_day: state.day });
+    return refresh();
+  }
+
+  if (d.card){
+    if (d.card === 'rigo-polo'){
+      if (currentSave() && currentSave().size){ ui.evidenceCtx = 'wishlist'; return show('s-evidence'); }
+      return show('s-pdp');
+    }
+    ui.note = { title: 'Only one product is wired up',
+      body: 'The Rigo polo is the item with invented reviews behind it. The other four cards are here because they are what the real listing grid looks like.' };
+    return renderSidecar();
+  }
+
+  if (d.pdpheart){
+    if (currentSave()) return;
+    saveItem('rigo-polo', ui.pdpSize);
+    if (ui.pdpSize){
+      ui.note = { title: 'Saved with a size',
+        body: 'A size was already selected, so nothing extra is asked. This is the only friction-free path and it should feel like it.' };
+      ui.evidenceCtx = 'pdp';
+      return show('s-evidence');
+    }
+    ui.note = { title: 'Saved with no size',
+      body: 'The ♡ sits above the size selector on the real page, so this is the common case, not an edge case.' };
+    return show('s-sizeprompt');
+  }
+
+  if (d.size){ ui.pdpSize = d.size; return refresh(); }
+
+  if (d.picksize){
+    currentSave().size = d.picksize;
+    ui.evidenceCtx = 'size_prompt';
+    ui.note = { title: 'Evidence before anything else',
+      body: 'Nothing is offered until the shopper has seen what already exists for their size. If that is enough, no watch gets sold to them.' };
+    return show('s-evidence');
+  }
+
+  if (d.follow) return show('s-consent');
+
+  if (d.change){
+    ui.note = { title: 'Out of scope', body: 'Changing the number would run the full opt-in again. Not built — noted in edgecases.md §4.7.' };
+    return renderSidecar();
+  }
+
+  if (d.consent){
+    recordConsent(d.consent, 'accepted');
+    createWatch('rigo-polo', currentSave().size, d.consent);
+    ui.note = { title: 'Snapshot taken',
+      body: `The ${state.watch.snapshot.length} reviews that exist right now are recorded. From here, "new" can only mean "not on that list" — which is what stops the feature re-announcing old reviews as news.` };
+    return show('s-confirmed');
+  }
+
+  if (d.consentNo){
+    recordConsent(state.world.hasExistingConsent ? 'reuse' : 'optin', 'declined');
+    ui.note = { title: 'Declined · no watch created',
+      body: 'WhatsApp is the only channel in this test. A watch with no way to deliver would be a promise the feature cannot keep, so none is created.' };
+    return show('s-declined');
+  }
+
+  if (d.bag){
+    state.world.purchased = true;
+    const s = currentSave();
+    logEvent('saved_item_add_to_bag', { product_id:'rigo-polo', size: s ? s.size : '—',
+      watch_id_if_any: state.watch ? state.watch.watchId : '—', day: state.day });
+    logEvent('saved_item_purchased', { product_id:'rigo-polo', size: s ? s.size : '—',
+      save_day: s ? s.saveDay : 0, purchase_day: state.day, within_30_days: true });
+    if (state.watch) logEvent('fit_watch_stopped', { watch_id: state.watch.watchId, reason: 'item purchased', day: state.day });
+    ui.note = { title: 'The watch ends here',
+      body: 'Purchase closes the watch. Post a new size-M review now: it still <i>qualifies</i>, and is still added to the wishlist — but the message is suppressed, and the log names the reason.' };
+    return show('s-bought');
+  }
+
+  if (d.buy){ return show('s-pdp'); }
+
+  if (d.unsave){
+    state.world.removed = true;
+    if (state.watch) logEvent('fit_watch_stopped', { watch_id: state.watch.watchId, reason: 'item removed from wishlist', day: state.day });
+    ui.note = { title: 'Removed', body: 'Removing the item ends the watch. No further message can be sent for it.' };
+    return refresh();
+  }
+
+  if (d.open){
+    logEvent('fit_alert_clicked', { notification_id:'n-' + state.pendingAlert.evidenceId,
+      watch_id: state.watch.watchId, evidence_id: state.pendingAlert.evidenceId, day: state.day });
+    ui.note = { title: 'The exact review, not the top of the page',
+      body: 'Size is already selected and the new review is highlighted. The feature gets one interruption — landing the shopper at the top of the product page would waste it.' };
+    return show('s-destination');
+  }
+
+  if (d.stop){
+    stopWatch(d.stop === 'whatsapp' ? 'stopped from the WhatsApp message' : 'stopped on the product page');
+    ui.note = { title: 'Stopped',
+      body: 'Recorded as a stop for <b>this watch</b>. Whether the shopper meant "not this shirt", "no fit updates at all" or "never message me" are three different things, and collapsing them loses the difference.' };
+    return show('s-collections');
+  }
+
+  if (d.adv !== undefined){
+    const before = state.watch && state.watch.state;
+    const r = advanceDays(+d.adv);
+    if (state.watch && before === 'active' && state.watch.state === 'expired'){
+      ui.note = { title: '30 days, nothing arrived',
+        body: 'No qualifying size-M review appeared, so the shopper was never contacted. That is the feature working — most watches will end this way, and the brief says to audit how many before choosing categories.' };
+    }
+    return handleResult(r);
+  }
+
+  if (d.inject){
+    const { ev, result } = injectEvidence(d.inject);
+    return handleResult(result, ev);
+  }
+
+  if (d.world){
+    const k = d.world;
+    state.world[k] = !state.world[k];
+    if (k === 'sizeSoldOut') PRODUCTS['rigo-polo'].stock.M = !state.world.sizeSoldOut;
+    if (k === 'consentWithdrawn' && state.consentRecord)
+      state.consentRecord.status = state.world[k] ? 'withdrawn' : 'active';
+    const labels = {
+      hasExistingConsent: 'Which consent screen appears is now switched. With a record on file the shopper gets a lightweight confirm; without one, a full one-tap opt-in.',
+      purchased: 'The item is bought. Every future qualifying review is now suppressed — and the wishlist still updates.',
+      removed: 'The item is gone from the wishlist. Nothing can be sent for it.',
+      sizeSoldOut: 'Size M cannot be bought. A fit update about something unbuyable is an annoyance, so it is suppressed.',
+      consentWithdrawn: 'Consent is no longer current. The watch keeps running and the wishlist keeps updating — only the outside interruption stops.',
+      blockedOnWhatsApp: 'A block is a channel-level trust event, not a per-item one. It stops everything.',
+      quietHours: 'Global contact rules apply to this feature too. Fit Watch does not get to bypass them.'
+    };
+    ui.note = { title: state.world[k] ? 'Condition on' : 'Condition off', body: labels[k] };
+    return refresh();
+  }
+});
+
+/* --- chrome buttons ------------------------------------------------------- */
+el('btn-log').onclick = () => { el('logpanel').hidden = !el('logpanel').hidden; renderLog(); };
+el('btn-log-close').onclick = () => el('logpanel').hidden = true;
+el('btn-help').onclick = () => el('helpmodal').hidden = false;
+el('btn-help-close').onclick = () => el('helpmodal').hidden = true;
+el('btn-rich').onclick = () => {
+  seedRichEvidence();
+  ui.note = { title: 'Four good size-M reviews seeded',
+    body: 'Now save the item and look at the evidence module: it shows the reviews, shows that they disagree, and offers <b>no watch at all</b>. The question is already answered — selling a 30-day subscription to a solved problem would be the wrong move.' };
+  refresh();
+};
+el('btn-reset').onclick = () => {
+  resetState(); _once.clear(); ui.pdpSize = null; ui.note = null;
+  ui.suppression = null; ui.savedOther = {};
+  show('s-listing'); renderLog();
+};
+
+/* --- boot ----------------------------------------------------------------- */
+resetState();
+show('s-listing');
+renderLog();
+
+</script>

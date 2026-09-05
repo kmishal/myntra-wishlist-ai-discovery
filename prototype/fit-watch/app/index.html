@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Fit Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="banner">
+  <strong>Prototype.</strong> Not Myntra, not WhatsApp. Every review, rating and name below is invented.
+  No message is sent and nothing leaves this browser.
+  <button class="banner-help" id="btn-help">What am I looking at?</button>
+</header>
+
+<main class="stage">
+  <div class="phone">
+    <div class="statusbar">
+      <span>11:05</span>
+      <span class="statusbar-right">▮▮▮ &nbsp;⌾&nbsp; <span class="batt">74</span></span>
+    </div>
+    <div class="viewport" id="viewport">
+      <section class="screen" id="s-listing"></section>
+      <section class="screen" id="s-pdp"></section>
+      <section class="screen" id="s-sizeprompt"></section>
+      <section class="screen" id="s-evidence"></section>
+      <section class="screen" id="s-declined"></section>
+      <section class="screen" id="s-consent"></section>
+      <section class="screen" id="s-confirmed"></section>
+      <section class="screen" id="s-collections"></section>
+      <section class="screen" id="s-whatsapp"></section>
+      <section class="screen" id="s-destination"></section>
+      <section class="screen" id="s-bought"></section>
+    </div>
+  </div>
+
+  <aside class="sidecar">
+    <div class="sidecar-card" id="watchcard"></div>
+    <div class="sidecar-card sidecar-note" id="notecard"></div>
+  </aside>
+</main>
+
+<aside class="logpanel" id="logpanel" hidden>
+  <div class="logpanel-head">
+    <strong>Event log</strong>
+    <span class="tag">demo instrument</span>
+    <button id="btn-log-close" aria-label="Close">✕</button>
+  </div>
+  <p class="logpanel-sub">The events the brief's instrumentation plan calls for, firing as you click.</p>
+  <div id="logbody"></div>
+</aside>
+
+<div class="devbar">
+  <div class="devbar-inner">
+    <div class="dev-group dev-clock">
+      <span class="dev-label">Simulated clock</span>
+      <div class="dev-row">
+        <strong id="daycount">Day 0 of 30</strong>
+        <button data-adv="1">+1 day</button>
+        <button data-adv="7">+7 days</button>
+        <button data-adv="30">+30 days</button>
+      </div>
+    </div>
+
+    <div class="dev-group">
+      <span class="dev-label">Post a new review</span>
+      <div class="dev-row" id="dev-inject"></div>
+    </div>
+
+    <div class="dev-group">
+      <span class="dev-label">Force a condition</span>
+      <div class="dev-row" id="dev-world"></div>
+    </div>
+
+    <div class="dev-group dev-tail">
+      <span class="dev-label">Demo</span>
+      <div class="dev-row">
+        <button id="btn-log">Event log</button>
+        <button id="btn-rich" title="Give size M four good reviews, so the feature declines to offer a watch">Seed rich evidence</button>
+        <button id="btn-reset" class="danger">Reset to Day 0</button>
+      </div>
+    </div>
+  </div>
+  <p class="devbar-caption">This strip is a demo control, not part of Myntra. It exists so you can try to break the rules and watch them hold.</p>
+</div>
+
+<div class="modal" id="helpmodal" hidden>
+  <div class="modal-card">
+    <h2>WhatsApp Fit Watch</h2>
+    <p>A shopper saves a fashion item but still can’t tell how it will fit. Before offering anything, the app shows whatever verified evidence already exists <em>for the size they’re considering</em>. If that’s thin, they can <strong>Follow fit updates</strong> — and get told once, on WhatsApp, if a verified buyer of that exact size posts new fit evidence within 30 days.</p>
+    <h3>Try this first</h3>
+    <ol>
+      <li>Tap the ♡ on the listing grid — note it saves with <em>no size</em>.</li>
+      <li>Answer the size prompt with <strong>M</strong>.</li>
+      <li>Follow, consent, then use the strip below to post a <strong>size L</strong> review. Nothing happens — that’s the point.</li>
+      <li>Post a <strong>size M</strong> review. One WhatsApp alert.</li>
+      <li>Post another. No second message; the wishlist updates silently.</li>
+    </ol>
+    <h3>Then try to break it</h3>
+    <p>Mark the item purchased and post a size-M review. Or withdraw consent. Or sell out size M. The evidence still qualifies; the message is suppressed, and the event log names the reason.</p>
+    <button id="btn-help-close">Start</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
