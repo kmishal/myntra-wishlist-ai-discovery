@@ -147,25 +147,31 @@ decks: **lead with the decision, the risk and the business impact; put the metho
 **So: every card leads with a plain sentence. The rigour moves to a smaller line underneath — it
 is never deleted, because it is what makes the deck defensible if anyone digs.**
 
+**Voice: `deck/deck.html` carries no first person.** No *we*, *our* or *us* anywhere on a slide.
+The deck is read by people who were not in the room, and a first-person sentence reads as the
+project talking about itself rather than about the shopper. Say what was done, not who did it —
+"about 150 were read first, then the list was locked", never "we read about 150 first". The
+method survives the swap; only the pronoun goes.
+
 **Standing swaps. Use the right-hand column.**
 
 | Don't write | Write |
 |---|---|
 | "statistically inseparable at n=191" | "too close to call — the gaps are smaller than the wobble you'd get from a different sample the same size" |
-| "inter-model agreement" | "a second AI re-labelled a sample; we report how often the two agreed" |
-| "the codebook was frozen" | "we wrote the list of reasons first, then locked it before counting anything" |
+| "inter-model agreement" | "a second, different AI re-labelled a held-out sample, and the figure reported is how often the two agreed" |
+| "the codebook was frozen" | "the list of reasons was written first, then locked before anything was counted" |
 | "denominator", "base", "N of 19" | "out of the 19 people who answered" |
-| "U1 × U2 × … × U6" | "six things all have to go right — miss one and there's no sale" |
+| a bare "U1 × U2 × … × U6" | keep the equation, but give every term a name and a plain question in the same cell — "U4 · Doubt settled — did they settle what they were still unsure about?" |
 | "verbatim span" | "their exact words" |
 | "a falsifiable claim" | "a claim that could be proved wrong" |
 | "instrument" | name the actual thing — "the survey", "the engine" |
 | "leverage on the user-level 30-day metric" | "how much of the goal it touches" |
 | "actionability by a product change" | "can we actually build a fix" |
-| "relevance filter, judged twice against two written rules" | "we checked every one twice, against rules written down beforehand" |
+| "relevance filter, judged twice against two written rules" | "each one checked twice, against rules written down beforehand" |
 
 **One term is kept and glossed once, because every number depends on it:** a **mention** — one
-comment can raise two different problems, so we count problems raised, not comments. Glossed on
-slide 2 in six words, then used freely.
+comment can raise two different problems, so the unit counted is problems raised, not comments.
+Glossed on slide 2 in six words, then used freely.
 
 ---
 
@@ -215,36 +221,44 @@ actually buy it.*
   Sensor Tower, early 2026, an estimate not a company figure). So the job is conversion.
 - **The goal in one sentence:** of everyone who saves something, how many buy at least one saved
   item within 30 days? Two words decide everything — **people**, not items (forty saves and one
-  purchase is a win), and **at least one** (they only have to get over the line once).
-- **Six steps, as plain questions:** 1 Did they mean to buy it, or just bookmark it? · 2 Did they
-  come back inside 30 days? · 3 Is it still there, in their size? · **4 Did they settle what they
-  were unsure about? — 148 of 191 comments land here** · 5 Did they buy it here or somewhere else?
-  · 6 Did checkout work? — no complaints at all.
-- **Two closing cards.** Step 4 is where the money is: nearly four in five of the problems people
-  wrote about are about not being sure — not price, not checkout. And one honest gap: **three of
-  these six steps can't be measured today.** That is a finding, not an excuse; it's the first job
-  for the success measures.
+  purchase is a win), and **at least one** (getting over the line once is enough).
+- **The decomposition, as a horizontal equation.** A boxed left-hand side — *% of savers who buy at
+  least one saved item within 30 days* — then `=`, then one line saying the six terms are all rates
+  over people, each measured only on whoever cleared the one before, and that they **multiply**.
+- **Six factor cells, separated by `×`, not arrows.** The `×` is the point: this is a product, not a
+  funnel of stages. Each cell carries its code, a short name, a plain question, and whether it can
+  be measured today:
+  **U1 · Intent** — did they mean to buy it, or just bookmark it? *Not measured* ·
+  **U2 · Return** — did they come back to a saved item inside the 30 days? *Measurable* ·
+  **U3 · Still buyable** — is one of those items still listed, in stock, in their size? *Measurable* ·
+  **U4 · Doubt settled** — did they settle what they were still unsure about? **148 of 191 comments**, *not measured* ·
+  **U5 · Bought here** — did they buy it on Myntra, or somewhere else? *Not measured* ·
+  **U6 · Checkout** — did payment, address and delivery go through? *Measurable*.
+- **One closing card, full width.** U4 is the term worth attacking: nearly four in five of the
+  problems shoppers wrote about are about not being sure — not price, not checkout. Three of the six
+  terms carry no number yet, so this is a map of where the goal breaks, not a measured funnel. The
+  measurement gap rides on the cells themselves; it does not get a card of its own.
 
 ### Slide 2 — how the engine works *(Part 1 · written · this is also Deliverable 1's required slide)*
-**Title:** *We read 58,453 public comments from real shoppers, so we didn't have to guess what
-stops them.*
+**Title:** *58,453 public comments from real shoppers say what stops them, so nothing here rests
+on a guess.*
 
 - **Five steps with the funnel on them.** 1 Gather — what shoppers wrote in public about buying
   clothes online, Reddit / App Store / Google Play → **58,453 comments**. 2 Sift — an AI kept only
   the ones about wanting something and not buying it, each checked twice against rules written
   beforehand → **333 kept**. 3 Pull out the reasons — one row per problem raised; a single comment
-  can raise two, so we count problems, not comments → **435 problems · 237 people**. 4 Sort into
-  groups — read about 150 first, wrote the list of 14 reasons, **then locked the list** before
-  counting anything → **14 reasons**. 5 Count and challenge → **191 fashion · 4 rival explanations**.
+  can raise two, so the unit counted is problems, not comments → **435 problems · 237 people**.
+  4 Sort into groups — about 150 read first, the list of 14 reasons written, **then locked** before
+  anything was counted → **14 reasons**. 5 Count and challenge → **191 fashion · 4 rival explanations**.
 - **Four short cards:** why locking the list matters (keep editing categories while you count and
   you can shape the answer into whatever story you wanted) · every number has a person behind it
   (all 435 stored with the shopper's exact words and a link) · nothing was overwritten (each step
   saved a new file) · **what this is not** — it's what shoppers *complain about*, not a survey of
   Myntra's customers; people who post are annoyed people, which is why slide 4 brings a second
   source.
-- **Footnote, one line:** how we checked the AI — a second, different AI re-labelled a held-out
-  sample and we report how often they agreed. **Never called accuracy**, because that needs a
-  person marking the right answers and no person did.
+- **Footnote, one line:** how the AI was checked — a second, different AI re-labelled a held-out
+  sample, and the figure reported is how often the two agreed. **Never called accuracy**, because
+  that needs a person marking the right answers and no person did.
 - **Link:** the published findings page.
 
 ### Slide 3 — what it found *(Part 1 · written)*
@@ -272,8 +286,8 @@ footnote exists so nobody thinks the 191 denominator was cherry-picked, and that
 guess" is a claim about the obvious guess, not about us.
 
 ### Slide 4 — what shoppers said *(Part 3 · written)*
-**Title:** *Ask openly and they say money. Ask them to choose and they say fit. That gap is the
-finding — and we predicted it in writing.*
+**Title:** *Open answers say money; forced choice says fit — and behaviour backs the forced
+choice.*
 
 - **A five-row verdict table** — what the comments said / what the 19 people said / verdict:
 
@@ -281,18 +295,21 @@ finding — and we predicted it in writing.*
 |---|---|---|
 | Fit and "how will it look on me" really do stop people | **12 of 19** ticked one of the two; **8 of 19** picked one as what mattered most | Confirmed |
 | Price is a small reason — 3.1% | Money wins on an **open question** (9 of 17) but drops to **2 of 19** when people choose from a list | Refined |
-| Waiting for the right occasion is almost never mentioned | **3 of 17** raised weather or an event without being asked | We missed it |
+| Waiting for the right occasion is almost never mentioned | **3 of 17** raised weather or an event without being asked | Missed |
 | There is no single reason everyone shares | Correct — people ranked the reasons very differently from one another | Confirmed |
-| Maybe it's trust in Myntra, not the product | A form can't answer that. We left it open rather than guess | Can't tell |
+| Maybe it's trust in Myntra, not the product | A form can't answer that. Left open rather than guessed | Can't tell |
 
-- **We called it in advance:** before the form went out we wrote down that the most interesting
-  result would be *"people write 'too expensive' in the box but tick 'wasn't sure it would fit' on
-  the list."* That is exactly what happened. We trust the ranked answer because **behaviour backs
-  it up** — nobody keeps a mental size chart for every brand, or orders two sizes planning to send
-  one back, because of the price.
-- **Three cards:** a blocker we had no name for (**8 of 17** bought it somewhere else — 5 in a
-  shop, 3 on another app) · read these as counts (the four bases, and that no percentage is
+- **Why the list answer is the one to trust:** asked openly, people write *"too expensive"*;
+  handed the same reasons as a list, they pick *"wasn't sure it would fit."* Price is the easy word.
+  **Behaviour settles it** — nobody keeps a mental size chart for every brand, or orders two sizes
+  planning to send one back, to save money. That is fit work, and it costs money.
+  **The deck does not claim this gap was predicted in advance** — no dated prior exists, so the
+  card argues from the behaviour instead.
+- **Three cards:** a blocker with no name in the chain (**8 of 17** bought it somewhere else — 5 in
+  a shop, 3 on another app) · read these as counts (the four bases, and that no percentage is
   computed) · said out loud: it is small (8 of 19 is not a majority; 19 volunteers).
+- **Link:** *Every response, as submitted* — the survey responses sheet, on the counts card. It is
+  the artefact the brief asks to be hyperlinked, and it must open for a reader who is not signed in.
 
 ### Slide 5 — the problem and who has it *(Part 4 · written)*
 **Title:** *The page can't tell them how it will look on a body like theirs — so they save it and
@@ -346,8 +363,15 @@ four are tied — and the rule was locked **before** we read the survey.
 **Title:** *Fit Watch ranks first, but its evidence layer has to prove the mechanism before
 WhatsApp is tested.*
 
-- **Three-option RICE table, all inputs `[assumed]`:** Fit Watch 7.2 · Fit-Evidence Drawer 3.9 ·
-  Kept-Purchase Size Memory 3.3.
+- **Three-option RICE table:** Fit Watch 7.2 · Fit-Evidence Drawer 3.9 · Kept-Purchase Size
+  Memory 3.3. The lede says the scores are **product judgement — not measured Myntra results.** The
+  internal `[assumed]` tag is *not* printed on a slide; the honesty is carried in words a reader
+  outside the project can parse.
+- **The three rows are labelled by what they are to each other,** because two of them are the same
+  mechanism at different sizes and a reader will notice: Fit Watch is *the full proposition*, the
+  Drawer is *layer 1 of Fit Watch, scored alone — no alert*, Size Memory is *a different mechanism*.
+  The lede states it outright: the middle row is not a rival, it is the half that can ship in one
+  session, and the table is asking whether to build the whole thing or only that half.
 - **Decision:** Fit Watch is the full proposition; the Drawer is the first experiment and its
   same-session foundation; Size Memory is the fallback if new-review coverage is too sparse.
 - **Sensitivity printed rather than hidden:** at the other assumptions shown, the alert must reach
@@ -573,6 +597,11 @@ read as ranking one of the tied four.
 | **Market context** | Added as cited research in its own tier, never as our own numbers. The Indian return-rate literature is context for why fit doubt is real — **never evidence that this solution lowers returns** |
 | **Price framing** | The deck does not claim price was our prediction; no dated prior exists |
 | **Beauty** | Cut to one footnote clause. The brief is fashion-only |
+| **Voice** | `deck/deck.html` carries no first person — no *we*, *our*, *us* on any slide (§4) |
+| **Internal tags** | `[assumed]` is repo shorthand and never appears on a slide. Say what it means instead: "product judgement, not a measured Myntra result" |
+| **Slide 1** | The decomposition is drawn as a **horizontal equation** — six named terms joined by `×`, each tagged measured or not measured — never as an arrow funnel |
+| **Eyebrows** | The small line above each title names the subject only — *The solution, and why this one*. No "Part 3 ·" prefix: the assignment's part numbers are the marker's map, not the reader's |
+| **Slide 7 RICE** | The Drawer is **Fit Watch's own first layer, not a rival**, and the slide says so. Scoring a proposition against its own shippable slice is the point — build the whole thing, or just the half that works in one session — and without that line the table reads as two names for one idea |
 
 ---
 

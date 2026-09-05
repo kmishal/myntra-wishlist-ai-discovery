@@ -206,7 +206,7 @@ Written once here so no step has to restate them.
   - *Why:* Deliverable 1 requires one slide explaining the engine, and no diagram existed.
   - *Output:* `synthesis/engine-pipeline.mmd` — the eleven stages with the funnel on them, Mermaid, matching `synthesis/metric-tree.mmd`'s palette. Redrawn in HTML/CSS on deck slide 2 so it prints at exact type size.
 
-- [~] **10.2 — Build the 10 slides** *(all ten written; final render inspection in progress)*
+- [~] **10.2 — Build the 10 slides** *(submission deck done, rendered and inspected page by page; `deck/deck-playful.html` deliberately left behind)*
   - *Inputs:* every `synthesis/` file plus `analysis/ranked-table.csv`, `research/survey/findings.md`, and the market-context findings added to `research/track-b-findings.md`.
   - *Output:* `deck/deck.html` and `deck/deck-playful.html`, each printed to PDF (13.333in × 7.5in, ten pages). Checker: `deck/check-deck.py` — with no argument it checks both and proves the palette contract.
   - **`deck/deck-plan.md` is the build spec** — self-contained, so the deck can be continued in another tool or with no access to this repo. Read it before touching either deck.
@@ -215,7 +215,10 @@ Written once here so no step has to restate them.
   - *Structure decisions taken from four top-graded cohort decks:* market context and a "why now" · a six-box problem-framing canvas · an engine-versus-primary-research verdict table · behavioural personas with illustrated avatars · opportunity sizing labelled `[assumed]` · a phased rollout folded into the risks slide · a section nav strip. Recorded as decisions **G1–G8** in `docs/open-decisions.md`.
   - *Written for a reader who is not in the research.* Method words are replaced with what they mean — "we locked the list of reasons before counting" rather than "the codebook was frozen"; "too close to call" rather than "statistically inseparable at n=191". The rigour moves to a footnote line, it is never dropped.
   - *The three personas* — Priya the photo hunter (14 of 19), Aditya the size-map keeper (8 of 19), Neha the two-sizes orderer (5 of 19) — carry real counts and real quotes, with **no invented age, city or income** (decision G7). They also discharge the brief's "existing user workarounds" requirement.
-  - *Done when:* ≤10 slides · no text below 14pt · no name anywhere · every title states the slide's key message · palette checked for colour-blind readers · both PDFs rendered and every page inspected.
+  - *Slide 1 is a horizontal equation, not a funnel.* The boxed goal, `=`, then the six terms joined by `×` — each named, asked as a plain question, and tagged measured or not measured. The three unmeasurable terms are tagged on the cells rather than given a card.
+  - *The deck reads outward, not inward.* No first person anywhere; the repo's `[assumed]` tag never appears on a slide (slide 7 says "product judgement… none of them a measured Myntra result" instead); and slide 4 argues from behaviour rather than from a claim that the result was predicted in advance.
+  - *Render with* `bash deck/render.sh` — it writes `deck/deck.pdf` and the submission copy `deck/NL Myntra.pdf` (the brief's "NL <Company>" filename), 643 KB, well under the 40 MB cap.
+  - *Done when:* ≤10 slides · no text below 14pt · no name anywhere · every title states the slide's key message · palette checked for colour-blind readers · the submission PDF rendered and every page inspected. **Met for `deck/deck.html`.**
 
 ---
 
