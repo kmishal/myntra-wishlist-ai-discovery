@@ -9,9 +9,9 @@ This folder holds **the thinking**, not the workings. The four instruments each 
 | `metric-tree.mmd` | The same tree as a Mermaid diagram — every level-2 node, plus level 3 on the two branches the chosen problem sits on (4a and 4b-ii). Paste into any Mermaid renderer; not a second source of truth, `metric-decomposition.md` is | Part 2 | 1 |
 | `problem-selection.md` | The selection rule (written *before* the survey is read), the scores, the top three problems narrowed to the chosen one (§7.6a), why each runner-up lost, and a RICE cross-check that re-runs the choice as a score (§7A) | — | 2, 4 |
 | `problem-definition.md` | Target segment · product outcome · root cause · existing workarounds · user value · business value, plus the evolution-of-thinking chain | Part 4 | 5 |
-| `solution-options.md` | 3–4 genuinely different options, scored, and the one chosen with its rationale | Part 5 | 6 |
-| `success-metrics.md` | Leading and guardrail metrics, each with a definition *and* a reason it was chosen | Part 6 | 8 |
-| `risks.md` | Risks specific to the chosen solution, each paired with a mitigation | Part 7 | 9 |
+| `solution-options.md` | Three different mechanisms, provisional RICE, the Fit Watch choice, rejected alternatives and the layered test order | Part 5 | 6 |
+| `success-metrics.md` | One user-level outcome, early diagnostics, later proof and guardrails, each with a definition and reason | Part 6 | 8 |
+| `risks.md` | Five solution-specific risks with cost, mitigation and signal, plus research limits and a gated rollout | Part 7 | 9 |
 
 **Why this is separate from `analysis/`.** `analysis/` is the discovery engine's machinery — codebooks, batch outputs, extraction rules, validation sets. A reader should be able to open this folder and find the reasoning without wading through one instrument's workings. The engine is an instrument; the conclusion is not its property.
 

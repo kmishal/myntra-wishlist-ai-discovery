@@ -98,7 +98,10 @@ Decisions not yet made, or not recorded anywhere in this repo:
 - **The corpus.** Which sources, what volume, what time range, how collected. Nothing recorded yet.
 - **Segment definitions.** The output must break down by segment, but no segment scheme exists yet.
 - ~~**Architecture and tooling.**~~ Decided — see `docs/architecture.md`. Two tracks: systematic collection for the quantified table, desk research for the questions public talk can't answer.
-- **Prototype scope.** Expected to include a clickable prototype; nothing specified yet.
+- ~~**Prototype scope.**~~ Decided and built: **WhatsApp Fit Watch**, a layered Myntra feature that
+  shows size-specific evidence immediately and offers one requested alert if meaningful new
+  evidence arrives within 30 days. Live and checked logged out at
+  <https://myntra-wishlist-q4em.vercel.app/>.
 
 ---
 
@@ -113,7 +116,7 @@ Decisions not yet made, or not recorded anywhere in this repo:
 | `data/` | Raw and cleaned corpus, collection notes |
 | `docs/` | This file, the programme overview, the discovery engine spec, the architecture doc, the glossary |
 | `docs/publish/` | The published results page — Deliverable 1 |
-| `prototype/` | The MVP (not yet created — Part 5) |
+| `prototype/` | The built WhatsApp Fit Watch MVP, its decision boundary, logic, tests and standalone bundle |
 
 **Never move or rename anything under `analysis/`, `data/` or `docs/publish/`.** The published page embeds 10 method files verbatim and cites ~37 by exact path; `scripts/sync_publish.py` verifies them.
 

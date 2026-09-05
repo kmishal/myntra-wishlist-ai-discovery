@@ -395,12 +395,18 @@ We don't have that problem. Package 3 classifies **one pasted comment** against 
 ---
 
 ### D2. What form does the MVP take, and where does it get deployed?
-**Status:** PARKED — 18 Aug 2026, under A0. **Scheduled by E3, 31 Aug 2026 — decided at ROADMAP Stage 7.**
+**Status:** DECIDED — 5 September 2026, at ROADMAP Stage 7.
 **Why it matters:** Part 5 requires a *functional, production-deployed* MVP — a second build roughly the size of the engine, currently with zero planning against it. It also feeds backwards: if the MVP is going to be, say, a fit-confidence assistant, the engine should be extracting the raw material for it while it runs, not after.
-**I need:** your instinct on form — a clickable Myntra feature mockup, an AI agent, or a standalone tool? And note the no-monetary-incentives rule applies here too, not just to the analysis.
-**Decision — PARKED.** Out of scope for this pass; see A0. Revisit when Part 5 starts.
+**Decision — LOCKED:** **WhatsApp Fit Watch**, a clickable Myntra feature prototype. On save or
+revisit it first shows verified evidence for the size being considered. After an explicit Follow,
+it watches that exact product-size pair for 30 days and sends at most one WhatsApp alert if
+meaningful new evidence qualifies. The alert opens the exact review. It never predicts fit,
+weakens returns or uses a monetary incentive.
 
-One thing worth carrying forward when it does: the engine should be *asked* for MVP raw material while it runs, not mined for it afterwards. The `is_workaround` field is already doing part of that job — what users currently do to get around the blocker is the closest thing to a free specification for what to build.
+The MVP is deployed at <https://myntra-wishlist-q4em.vercel.app/>. Kaustubh completed the journey
+in a private browser on 5 September 2026. `prototype/fit-watch/` records what is real logic, mocked
+data or delivery theatre. `synthesis/solution-options.md` records the three-option RICE cross-check
+and the layered test order: Evidence Drawer first, then the alert.
 ---
 
 ### D3. Deck tool, and the "how the engine works" slide

@@ -129,6 +129,25 @@ h1 em{font-style:normal;color:var(--accent);}
   border-radius:20px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
 }
 
+table{border-collapse:collapse;width:100%;}
+th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{text-transform:uppercase;letter-spacing:.04em;color:var(--accent);font-weight:700;border-bottom:2px solid var(--brand);}
+tr:last-child td{border-bottom:none;}
+td.v{font-weight:700;white-space:nowrap;}
+.journey-layout{display:grid;grid-template-columns:3fr 1fr;gap:13px;height:100%;}
+.journey-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start;}
+.journey-shot{min-width:0;}
+.journey-shot img{display:block;width:100%;height:380px;object-fit:cover;object-position:top;border:2px solid var(--line);border-radius:15px;background:var(--paper);}
+.journey-shot b{display:block;margin-top:5px;color:var(--accent);}
+.journey-shot span{display:block;color:var(--muted);line-height:1.18;}
+.metric-lead{border:3px solid var(--brand);border-radius:14px;background:var(--paper);padding:10px 14px;margin-bottom:11px;}
+.metric-lead strong{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.metric-lead .formula{font-size:30.67px;font-weight:700;line-height:1.05;}
+.rollout{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;}
+.rollout .beat{padding:7px 9px;}
+.risk-table th,.risk-table td{padding:3px 7px;line-height:1.18;}
+.linkbar a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:2px solid var(--brand);}
+
 @page{ size:13.333in 7.5in; margin:0; }
 @media print{
   html,body{background:#fff;}
@@ -388,16 +407,22 @@ h1 em{font-style:normal;color:var(--accent);}
 <!-- ===== 7 ===== -->
 <section class="slide tint">
   <div class="kicker orange">The solution</div>
-  <h1>[ The fix, in the shopper's own words — what it does and why this shape ]</h1>
-  <div class="body" style="display:flex;">
-    <div class="shell">
-      <div><span class="tag">Coming — Stage 6</span></div>
-      <div class="row">
-        <div class="col card"><h3>What goes here</h3><p>Which approach we picked — <strong>stop the hunt leaving the page</strong>, or <strong>win them back once they've gone</strong> — and why that shape beat the rest.</p></div>
-        <div class="col card"><h3>How it'll look</h3><p>A scoring table across the options, and a straight <strong>"why the others don't work"</strong> column. Rejected ideas get shown, not hidden.</p></div>
-        <div class="col card warm"><h3>Four rules it has to clear</h3><p>No discounts · settle it in one visit · don't weaken returns · <strong>don't promise fewer returns</strong> — a 496,365-item study found size tools made returns go <em>up</em>.</p></div>
-      </div>
+  <h1>Fit Watch wins the scorecard. The Evidence Drawer still has to go first.</h1>
+  <div class="body">
+    <p class="sub"><strong>RICE means Reach × Impact × Confidence ÷ Effort.</strong> These are product assumptions, labelled <strong>[assumed]</strong>, not Myntra results.</p>
+    <table>
+      <thead><tr><th>Option</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>RICE</th><th>What we do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>WhatsApp Fit Watch</strong><br><span class="note">Evidence now, one alert if it changes</span></td><td class="v">60</td><td class="v">1.0</td><td class="v">60%</td><td class="v">5</td><td class="v">7.2</td><td><strong>Build the full journey.</strong> Audit alert reach</td></tr>
+        <tr><td><strong>Fit-Evidence Drawer</strong><br><span class="note">Today's evidence, filtered by size</span></td><td class="v">60</td><td class="v">0.25</td><td class="v">65%</td><td class="v">2.5</td><td class="v">3.9</td><td><strong>Test first.</strong> It is the foundation</td></tr>
+        <tr><td><strong>Kept-Purchase Size Memory</strong><br><span class="note">What size did I keep before?</span></td><td class="v">30</td><td class="v">1.0</td><td class="v">55%</td><td class="v">5</td><td class="v">3.3</td><td><strong>Keep ready.</strong> Use if reviews are too sparse</td></tr>
+      </tbody>
+    </table>
+    <div class="row" style="margin-top:10px;">
+      <div class="col card brand"><h3>The idea in two beats</h3><p><strong>Show what buyers of this size already said.</strong> If the answer is still missing, let the shopper ask for one message when that evidence changes.</p></div>
+      <div class="col card warm"><h3>The score can still flip</h3><p>The alert needs to reach <strong>more than 32.5 per 100 eligible savers</strong> to beat the Drawer's 3.9 at the assumptions shown. We do not know that rate yet.</p></div>
     </div>
+    <p class="foot">No discount · immediate evidence first · returns unchanged · no promise that returns fall.</p>
   </div>
   <div class="nav"><span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span class="on">7 Solution</span><span>8 Prototype</span><span>9 Success</span><span>10 Risks</span></div>
   <div class="pageno">7</div>
@@ -406,16 +431,18 @@ h1 em{font-style:normal;color:var(--accent);}
 <!-- ===== 8 ===== -->
 <section class="slide tint">
   <div class="kicker orange">The prototype</div>
-  <h1>[ What you can click, and what it proves ]</h1>
-  <div class="body" style="display:flex;">
-    <div class="shell">
-      <div><span class="tag">Coming — Stage 7</span></div>
-      <div class="row">
-        <div class="col card"><h3>What goes here</h3><p>What we built, the <strong>one journey it does end to end</strong>, and what to try first. The bar is that you can click it — not that it's finished.</p></div>
-        <div class="col card"><h3>How it'll look</h3><p>Numbered screenshots straight across, with the live link on the slide.</p></div>
-        <div class="col card warm"><h3>Only a human can tick this</h3><p>It has to open in a <strong>private browser window with no account</strong>. A private link fails the brief, however good the build.</p></div>
-      </div>
-      <div class="card"><h3>Link</h3><p>[ prototype URL ] — checked logged out before submitting.</p></div>
+  <h1>One saved T-shirt. One size. One evidence update worth coming back for.</h1>
+  <div class="body journey-layout">
+    <div class="journey-shots">
+      <div class="journey-shot"><img src="assets/prototype-journey/01-choose-size.png" alt="Product page with size M selected"><b>1 · Choose M</b><span>The flow never guesses your size.</span></div>
+      <div class="journey-shot"><img src="assets/prototype-journey/02-see-evidence.png" alt="Verified evidence for size M and Follow fit updates"><b>2 · Read today's answer</b><span>What size-M buyers said comes before Follow.</span></div>
+      <div class="journey-shot"><img src="assets/prototype-journey/03-whatsapp-alert.png" alt="Simulated WhatsApp fit evidence alert"><b>3 · Get one message</b><span>Only a meaningful new size-M review can fire it.</span></div>
+      <div class="journey-shot"><img src="assets/prototype-journey/04-exact-review.png" alt="Exact new verified size M review"><b>4 · Open the answer</b><span>The new review is highlighted; disagreement stays.</span></div>
+    </div>
+    <div>
+      <div class="card brand"><h3>Try it</h3><p class="linkbar"><a href="https://myntra-wishlist-q4em.vercel.app/">myntra-wishlist-q4em.vercel.app</a></p><p>It works logged out.</p></div>
+      <div class="card" style="margin-top:10px;"><h3>The logic is real</h3><p>Size matching, the evidence snapshot, qualification, eight send-time checks and the one-message cap all run. <strong>47 of 47 assertions pass.</strong></p></div>
+      <div class="card warm" style="margin-top:10px;"><h3>The plumbing is not</h3><p>The data is invented. Verification and moderation are flags. WhatsApp is drawn inside the browser; no message or number leaves it.</p></div>
     </div>
   </div>
   <div class="nav"><span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span class="on">8 Prototype</span><span>9 Success</span><span>10 Risks</span></div>
@@ -425,18 +452,19 @@ h1 em{font-style:normal;color:var(--accent);}
 <!-- ===== 9 ===== -->
 <section class="slide tint">
   <div class="kicker orange">How we'd know it worked</div>
-  <h1>[ What counts as this working — and what counts as it quietly doing harm ]</h1>
-  <div class="body" style="display:flex;">
-    <div class="shell">
-      <div><span class="tag">Coming — Stage 8</span></div>
-      <div class="row">
-        <div class="col card brand"><h3>The one number</h3><p>The business goal itself: how many savers buy a saved item within 30 days.</p></div>
-        <div class="col card"><h3>Early signs</h3><p>What moves week to week and says it's working before the big number does.</p></div>
-        <div class="col card"><h3>Later proof</h3><p>What shows the habit stuck rather than spiked once.</p></div>
-        <div class="col card warm"><h3>What must not get worse</h3><p>Two are already fixed and non-negotiable.</p></div>
-      </div>
-      <div class="card warm"><h3>Two things this slide has to admit</h3><p><strong>We must not promise fewer returns</strong> — the 496,365-item study found the opposite. And <strong>three of the six steps on slide 1 aren't tracked today</strong>, so building that tracking is part of the plan, not an assumption inside it.</p></div>
+  <h1>One number decides whether this worked. The rest tell us why, or warn us to stop.</h1>
+  <div class="body">
+    <div class="metric-lead">
+      <strong>The one number</strong>
+      <div class="formula">% of assigned eligible users who buy at least one saved item within 30 days</div>
+      <p style="margin:6px 0 0;">Everyone stays in the count, even if they never Follow, never receive an alert or never open it. Treatment is compared with a control group.</p>
     </div>
+    <div class="row">
+      <div class="col card"><h3>Did it get a fair chance?</h3><p><strong>Evidence coverage:</strong> how many saved product-size pairs have something credible to show.</p><p><strong>New-evidence incidence:</strong> how many watched pairs actually change inside 30 days.</p><p><strong>Follow acceptance:</strong> how many people ask us to watch.</p></div>
+      <div class="col card"><h3>Did it last?</h3><p><strong>Later entry groups:</strong> does the purchase difference survive after launch?</p><p><strong>Savers who verify:</strong> does the behaviour group we named before the test benefit more?</p></div>
+      <div class="col card warm"><h3>What can veto a lift?</h3><p><strong>Purchase quality:</strong> cancellations, two-size orders and fit returns.</p><p><strong>Trust:</strong> WhatsApp opt-outs, blocks or sends after withdrawal.</p><p><strong>Integrity:</strong> wrong size links or broken destinations.</p></div>
+    </div>
+    <p class="foot"><strong>No invented target.</strong> We need the baseline and test size first. Three of the six steps on slide 1 are not tracked today. Returns are watched for harm, never promised as a benefit.</p>
   </div>
   <div class="nav"><span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span class="on">9 Success</span><span>10 Risks</span></div>
   <div class="pageno">9</div>
@@ -445,15 +473,26 @@ h1 em{font-style:normal;color:var(--accent);}
 <!-- ===== 10 ===== -->
 <section class="slide tint">
   <div class="kicker orange">What could go wrong</div>
-  <h1>[ The risk that would actually kill this — and what we do about it ]</h1>
-  <div class="body" style="display:flex;">
-    <div class="shell">
-      <div><span class="tag">Coming — Stage 9</span></div>
-      <div class="row">
-        <div class="col card"><h3>How it'll look</h3><p>Risk · what it costs · what we do · <strong>and the signal that tells us it's happening.</strong> A fix with nothing watching it is just a hope.</p></div>
-        <div class="col card"><h3>Rollout</h3><p>Prove the journey · small pilot · test against a control group · scale. Each with a goal and the thing that would stop it.</p></div>
-      </div>
-      <div class="card warm"><h3>Our own research goes on this slide too</h3><p><strong>19 volunteers from a personal network.</strong> <strong>No interviews</strong> — the survey replaced them, and we wrote down beforehand which questions a form can't answer. <strong>The engine's weakest guess is what kind of shopper wrote a comment</strong> — half have none, and two AIs agreed only 60% of the time. Named by us, not found by the reader.</p></div>
+  <h1>The prettiest flow still fails if useful new evidence rarely arrives.</h1>
+  <div class="body">
+    <table class="risk-table">
+      <thead><tr><th>Risk</th><th>What it costs</th><th>Warning</th><th>What we do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Few size-matched reviews</strong></td><td>No useful reach</td><td>Low qualifying-event incidence</td><td>Audit first; narrow the pilot or stop the alert layer</td></tr>
+        <tr><td><strong>Wrong evidence</strong></td><td>Trust and poor purchases</td><td>Mismatch audits, reports, reversals</td><td>Exact product, variant and size; verified and approved only</td></tr>
+        <tr><td><strong>WhatsApp fatigue</strong></td><td>Damage to a shared channel</td><td>Opt-outs, blocks, complaints</td><td>Explicit Follow; one alert per item; cap and suppress</td></tr>
+        <tr><td><strong>Worse purchase quality</strong></td><td>The lift costs more than it earns</td><td>Cancellations, two-size orders, fit returns</td><td>Keep returns unchanged; show disagreement; stop scale</td></tr>
+      </tbody>
+    </table>
+    <div class="rollout">
+      <div class="beat stop"><b>0 · Audit</b><span>Can enough product-size pairs create a test?</span></div>
+      <div class="beat"><b>1 · Evidence</b><span>Does today's evidence change decisions?</span></div>
+      <div class="beat"><b>2 · Reactivation</b><span>Does one new-evidence alert add purchase?</span></div>
+      <div class="beat"><b>3 · Scale</b><span>Does the result persist without harm?</span></div>
+    </div>
+    <div class="row" style="margin-top:9px;">
+      <div class="col card"><h3>What the survey cannot prove</h3><p><strong>19 qualifying volunteers from a personal network; 17 supplied the saver story.</strong> No interviews, so we cannot probe why an answer changed.</p></div>
+      <div class="col card warm"><h3>What the engine cannot prove</h3><p>About half of 191 fashion mentions have no segment; two models agreed only 60%. The topic screen also changed the source mix.</p></div>
     </div>
   </div>
   <div class="nav"><span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span>9 Success</span><span class="on">10 Risks</span></div>
