@@ -58,12 +58,32 @@ function logEvent(name, props) {
 
 /* --- saving --------------------------------------------------------------- */
 function saveItem(productId, size) {
+  state.saves = state.saves.filter(s => s.productId !== productId);
+  state.world.removed = false;
   const save = { productId, size: size || null, saveDay: state.day };
   state.saves.push(save);
   logEvent('wishlist_item_saved', {
     product_id: productId, selected_size: size || '(none)', save_day: state.day
   });
   return save;
+}
+
+function removeSavedItem(productId, reason) {
+  const wasSaved = state.saves.some(s => s.productId === productId);
+  state.saves = state.saves.filter(s => s.productId !== productId);
+  state.world.removed = true;
+
+  if (state.watch && state.watch.productId === productId) {
+    state.watch.state = 'stopped';
+    logEvent('fit_watch_stopped', {
+      watch_id: state.watch.watchId,
+      reason: reason || 'item removed from wishlist',
+      day: state.day
+    });
+    state.watch = null;
+    state.pendingAlert = null;
+  }
+  return wasSaved;
 }
 
 function currentSave() {
@@ -269,10 +289,23 @@ function injectEvidence(key) {
   return { ev, result: runTriggers() };
 }
 
-function seedRichEvidence() {
-  RICH_SEED.forEach(e => {
-    if (!state.evidence.find(x => x.id === e.id)) state.evidence.push({ ...e });
-  });
+/* The review that arrives during a watch, matched to the size being watched. */
+function newReviewFor(size) {
+  return Object.assign({
+    id: 'ev-new-' + size, purchasedSize: size, verifiedPurchase: true,
+    moderationState: 'approved', createdDay: state.day
+  }, NEW_REVIEW[size]);
+}
+
+/* Used by the main flow and compact reviewer panel: jump to the day the new
+   review lands, add it, and run the rules over it. */
+function jumpToNewEvidence(days) {
+  state.day += days;
+  const size = state.watch.size;
+  if (!state.evidence.find(e => e.id === 'ev-new-' + size)) {
+    state.evidence.push(newReviewFor(size));
+  }
+  return runTriggers();
 }
 
 function stopWatch(reason) {

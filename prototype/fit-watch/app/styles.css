@@ -38,11 +38,11 @@ body{
   color:var(--ink);
   font-size:15px;
   line-height:1.45;
-  padding-bottom:190px;
+  padding-bottom:40px;
 }
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--pink); outline-offset:2px; border-radius:3px}
-.devbar :focus-visible,.logpanel :focus-visible{outline-color:var(--amber)}
+.testpanel :focus-visible{outline-color:var(--amber)}
 
 /* This page deliberately commits to one visual world — Myntra's light app
    chrome. No dark variant: a dark Myntra screen would be a screen Myntra does
@@ -61,11 +61,10 @@ button{font-family:inherit;cursor:pointer}
   border-radius:20px; padding:3px 12px; font-size:12.5px;
 }
 .banner-help:hover{background:var(--dev2)}
-
 /* --- stage --------------------------------------------------------------- */
 .stage{
-  display:flex; gap:28px; justify-content:center; align-items:flex-start;
-  padding:26px 18px; flex-wrap:wrap;
+  display:flex; justify-content:center; align-items:flex-start; gap:24px;
+  padding:26px 18px; max-width:980px; margin:0 auto;
 }
 .phone{
   width:390px; max-width:100%;
@@ -133,6 +132,7 @@ button{font-family:inherit;cursor:pointer}
 .card-heart{
   position:absolute; right:6px; top:6px; background:none; border:none;
   font-size:19px; color:var(--grey2); padding:0; line-height:1;
+  width:44px; height:44px; z-index:2;
 }
 .card-heart.on{color:var(--pink)}
 .card-price{font-size:13.5px; margin-top:3px}
@@ -218,6 +218,7 @@ button{font-family:inherit;cursor:pointer}
 }
 .btn-primary{background:var(--pink); color:#fff}
 .btn-primary:hover{background:var(--pink-dark)}
+.btn:disabled{opacity:.55; cursor:default}
 .btn-ghost{background:#fff; color:var(--ink); border-color:#BFC0C6}
 .btn-quiet{background:none; border:none; color:var(--grey); font-weight:600; text-decoration:underline}
 .btn-wa{background:var(--wa-green); color:#053D2B}
@@ -308,7 +309,8 @@ button{font-family:inherit;cursor:pointer}
 .emptywl{padding:40px 24px; text-align:center; color:var(--grey2)}
 
 /* --- WhatsApp (simulation only) ------------------------------------------ */
-.wa{background:var(--wa-bg); min-height:100%}
+.wa{background:var(--wa-bg); min-height:100%; display:flex; flex-direction:column}
+.wa .wa-body{flex:1}
 .wa-sim{
   background:var(--amber); color:#3A2A05; font-size:11.5px; font-weight:700;
   text-align:center; padding:5px 10px; letter-spacing:.3px;
@@ -321,7 +323,27 @@ button{font-family:inherit;cursor:pointer}
   place-items:center; font-weight:700; color:var(--pink); font-size:15px}
 .wa-head b{font-size:15px; display:block}
 .wa-head small{opacity:.75; font-size:11.5px}
-.wa-body{padding:16px 12px 22px}
+.wa-back{background:none; border:none; color:#fff; font-size:19px; padding:0}
+.wa-head .spacer{flex:1}
+.wa-icons{opacity:.85; font-size:14px; letter-spacing:3px}
+.wa-body{padding:14px 12px 22px}
+.wa-day{
+  width:max-content; margin:0 auto 14px; background:#FFF; color:#5F7581;
+  font-size:11px; font-weight:600; letter-spacing:.6px; padding:3px 11px;
+  border-radius:6px; box-shadow:0 1px 1px rgba(0,0,0,.1);
+}
+.wa-input{
+  display:flex; align-items:center; gap:10px; padding:9px 14px;
+  background:var(--wa-bg); border-top:1px solid #DCD5CC;
+}
+.wa-input span:first-child{
+  flex:1; background:#fff; border-radius:20px; padding:9px 14px;
+  color:#8696A0; font-size:14px;
+}
+.wa-send{
+  width:38px; height:38px; border-radius:50%; background:var(--wa-green);
+  color:#fff; display:grid; place-items:center; font-size:15px;
+}
 .wa-msg{
   background:#fff; border-radius:8px 8px 8px 2px; padding:9px 9px 6px;
   max-width:88%; box-shadow:0 1px 1px rgba(0,0,0,.13);
@@ -349,53 +371,61 @@ button{font-family:inherit;cursor:pointer}
 .suppress b{display:block; font-size:14.5px; margin-bottom:5px; color:#6B4E17}
 .suppress p{margin:0; font-size:13.5px; color:#6B4E17}
 
-/* --- sidecar ------------------------------------------------------------- */
-.sidecar{width:300px; display:flex; flex-direction:column; gap:14px}
-.sidecar-card{
-  background:#fff; border-radius:12px; padding:15px 16px;
-  box-shadow:0 3px 14px rgba(20,26,45,.09); font-size:13px; color:var(--grey);
+/* --- the demo's one forward control -------------------------------------- */
+.jump{
+  display:block; width:100%; margin-top:20px; text-align:left;
+  background:#FFF8EC; border:1px dashed #E4C88A; border-radius:9px;
+  padding:11px 13px; font-size:13px; color:#6B4E17; line-height:1.45;
 }
-.sidecar-card h3{
-  margin:0 0 10px; font-size:11px; letter-spacing:1px; text-transform:uppercase;
-  color:var(--grey2);
+.jump:hover{background:#FDF1DC}
+.jump-wrap{padding:0 18px}
+.jump.jump-top{margin-top:12px}
+.jump b{
+  display:inline-block; background:var(--amber); color:#3A2A05; font-size:10px;
+  font-weight:700; letter-spacing:.7px; padding:1px 6px; border-radius:3px;
+  margin-right:7px; vertical-align:1px;
 }
-.kv{display:flex; justify-content:space-between; gap:12px; padding:4px 0;
-  border-bottom:1px solid var(--wash)}
-.kv:last-child{border-bottom:none}
-.kv b{color:var(--ink); font-weight:600; text-align:right; font-variant-numeric:tabular-nums}
+.crow{display:flex; justify-content:space-between; gap:12px; padding:3px 0}
+.crow b{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums}
 .dev-row strong, .logrow .day{font-variant-numeric:tabular-nums}
-.sidecar-note{background:#1D2330; color:#C6CEDE}
-.sidecar-note h3{color:var(--amber)}
-.sidecar-note p{margin:0 0 8px; line-height:1.5}
-.sidecar-note p:last-child{margin:0}
-.pill-ok{color:#5FD3A8; font-weight:700}
-.pill-no{color:#F2A93B; font-weight:700}
+.tick{
+  width:52px; height:52px; margin:0 auto 12px; border-radius:50%;
+  background:#E8F7F2; color:#0A6B55; font-size:26px; display:grid; place-items:center;
+}
+.sheet a{color:var(--pink); text-decoration:underline}
 
-/* --- dev bar ------------------------------------------------------------- */
-.devbar{
-  position:fixed; left:0; right:0; bottom:0; background:var(--dev);
-  border-top:2px solid var(--amber); z-index:50; color:var(--dev-text);
+/* --- compact reviewer panel --------------------------------------------- */
+.testpanel{
+  width:260px; flex:0 0 260px; position:sticky; top:24px;
+  background:var(--dev); color:var(--dev-text); border-top:3px solid var(--amber);
+  border-radius:12px; padding:18px; box-shadow:0 8px 26px rgba(20,26,45,.16);
 }
-.devbar-inner{
-  display:flex; gap:22px; padding:12px 18px 4px; flex-wrap:wrap; align-items:flex-start;
+.test-eyebrow{
+  color:var(--amber); font-size:10.5px; font-weight:700; letter-spacing:1.1px;
+  text-transform:uppercase;
 }
-.dev-group{display:flex; flex-direction:column; gap:6px}
-.dev-tail{margin-left:auto}
-.dev-label{
-  font-size:10px; letter-spacing:1.1px; text-transform:uppercase; color:#8894AE;
+.testpanel h2{font-size:20px; line-height:1.2; margin:5px 0 7px; color:#fff}
+.testpanel > p{font-size:13px; color:#AEB8CB; margin:0; line-height:1.45}
+.test-state{
+  margin:15px 0; padding:10px 11px; background:var(--dev2); border-radius:7px;
+  border:1px solid var(--dev-line);
 }
-.dev-row{display:flex; gap:7px; align-items:center; flex-wrap:wrap}
-.dev-row strong{font-size:14px; color:var(--amber); margin-right:4px}
-.devbar button{
+.test-state span{display:block; color:#8894AE; font-size:10px; text-transform:uppercase; letter-spacing:.8px}
+.test-state strong{display:block; margin-top:3px; color:#fff; font-size:13.5px}
+.test-actions{display:flex; flex-direction:column; gap:8px}
+.test-actions button{
+  min-height:48px; width:100%; text-align:left; padding:9px 11px;
   background:var(--dev2); border:1px solid var(--dev-line); color:var(--dev-text);
-  border-radius:5px; padding:5px 10px; font-size:12.5px;
+  border-radius:7px;
 }
-.devbar button:hover{background:#39435C}
-.devbar button.danger{border-color:#7A3B44; color:#F2A6B1}
-.devbar button.armed{background:#5A3C10; border-color:var(--amber); color:#FFD98A}
-.devbar button.blocked{border-color:#5C4A6B}
-.devbar-caption{
-  margin:0; padding:2px 18px 9px; font-size:11px; color:#77839C;
+.test-actions button:hover:not(:disabled){background:#39435C}
+.test-actions button:disabled{opacity:.42; cursor:not-allowed}
+.test-actions button b{display:block; font-size:13px}
+.test-actions button small{display:block; margin-top:2px; color:#929DB4; font-size:11.5px}
+.test-actions button.danger{min-height:42px; border-color:#7A3B44; color:#F2A6B1}
+.testpanel .test-feedback{
+  min-height:38px; margin-top:14px; padding-top:12px; border-top:1px solid var(--dev-line);
+  color:#CFD6E4; font-size:12px;
 }
 
 /* --- event log ----------------------------------------------------------- */
@@ -443,6 +473,6 @@ button{font-family:inherit;cursor:pointer}
 }
 
 @media (max-width:880px){
-  .sidecar{width:390px; max-width:100%}
-  body{padding-bottom:260px}
+  .stage{flex-direction:column; align-items:center}
+  .testpanel{width:390px; max-width:100%; flex-basis:auto; position:static; order:2}
 }

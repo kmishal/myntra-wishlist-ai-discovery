@@ -79,7 +79,7 @@ Myntra's wishlist is organised into named collections. The prototype shows a sin
 |---|---|---|
 | 1 | **Size prompt** | *"Which size are you considering?"* — neutral, no inference, appears when a save carried no size |
 | 2 | **Evidence module** | The strongest existing verified evidence for the chosen size, shown **before** anything is offered |
-| 3 | **Follow offer** | `Follow fit updates` / `Not now`. Only appears when the evidence is thin |
+| 3 | **Follow offer** | `Follow fit updates` / `Not now`. Remains visible whether evidence is sufficient, thin or absent |
 | 4 | **Consent** | Two variants — lightweight reuse of existing consent, or a fresh one-tap opt-in |
 | 5 | **Watch confirmed** | *"We'll watch size M for 30 days and alert you once if meaningful new fit evidence appears"* |
 | 6 | **Time control** | The demo's clock. Advance days, inject an event, trigger a suppression |
@@ -95,9 +95,8 @@ flowchart TD
     A[Listing grid or PDP] -->|tap heart| B{Size selected?}
     B -->|yes| D[Evidence module]
     B -->|no| C[Size prompt] --> D
-    D --> E{Evidence sufficient?}
-    E -->|yes| F[Shopper decides now<br/>no watch created]
-    E -->|no| G[Follow offer]
+    D --> E[Evidence state explained]
+    E --> G[Follow offer remains visible]
     G -->|Not now| H[Saved, no watch]
     G -->|Follow| I{Auditable WhatsApp consent?}
     I -->|yes| J[Lightweight confirm]
@@ -114,7 +113,7 @@ flowchart TD
     S --> T[Buy · keep saved · stop updates]
 ```
 
-**The two branches most demos would skip, and this one must not:** `E → F` (the evidence was already good enough, so nothing is offered — the feature declining to sell itself) and `P → Q` (the evidence qualified but the message was suppressed, and the wishlist still updated). Both are in `edgecases.md`.
+**The branch most demos would skip, and this one must not:** `P → Q` (the evidence qualified but the message was suppressed, and the wishlist still updated). It is covered in `edgecases.md`.
 
 ---
 
@@ -172,20 +171,21 @@ stateDiagram-v2
 
 ---
 
-## 6. The simulated clock
+## 6. The reviewer test panel
 
-There is no real 30-day wait, so time is a number the demo controls.
+There is no real 30-day wait, so the prototype exposes a small set of reviewer controls.
 
-**Design:** a persistent strip at the bottom of the prototype — visually separate from the app, styled as a developer tool, never mistaken for Myntra UI. It carries:
+**Design:** a persistent panel to the left of the phone on desktop and below it on small screens. It is visually separate from the app and carries only the cases needed for a short review:
 
-- **Day counter** — `Day 0 of 30`.
-- **Advance** — +1 day, +7 days.
-- **Inject event** — post a new verified size-M review · post a size-L review (should not trigger) · post a rating-only review (should not trigger).
-- **Force a condition** — mark item purchased · remove from wishlist · withdraw consent · mark size M sold out.
+- **Matching review** — opens the simulated WhatsApp message.
+- **Wrong-size review** — is correctly ignored.
+- **Purchased before review** — suppresses the message.
+- **Consent withdrawn** — suppresses the message.
+- **Start over** — returns to a clean state.
 
 **Why a visible control rather than a scripted animation:** a scripted demo shows the story you chose. A control lets a reviewer try to break it — inject the size-L review and watch nothing happen. The non-triggers are the proof that the rules exist, and you cannot show a non-trigger without letting someone attempt it.
 
-**Cost:** it is more work than a linear click-through, and a reviewer can reach a dull state. Accepted.
+The deeper qualification and suppression checks still run in the engine but are hidden from the reviewer-facing interface.
 
 ---
 
@@ -233,7 +233,7 @@ prototype/fit-watch/
 ├── edgecases.md
 └── app/
     ├── index.html      screens as hidden sections, one shown at a time
-    ├── styles.css      Myntra-matched tokens, WhatsApp card, demo strip
+    ├── styles.css      Myntra-matched tokens, WhatsApp card, reviewer panel
     ├── data.js         the invented product, reviews, consent, shopper
     ├── engine.js       watch state machine, qualification, suppression, clock
     └── app.js          screen routing, rendering, event log
@@ -258,5 +258,5 @@ ROADMAP 7.3 requires a public URL that works logged out.
 | # | Question | Blocks |
 |---|---|---|
 | 1 | The real Collections layout is unseen (`context.md` §7.2) | Nothing — cosmetic |
-| 2 | Does the demo strip stay visible in the deployed version, or hide behind a keypress? | Phase 6. Leaning visible — a reviewer who cannot find the controls sees a broken prototype |
+| 2 | ~~Do the test controls stay visible in the deployed version?~~ | Decided: a compact reviewer panel stays visible outside the phone |
 | 3 | Desktop-width behaviour: centre a phone frame, or let it stretch? | Phase 1. Leaning phone frame — both screenshots are mobile and the WhatsApp story is mobile |

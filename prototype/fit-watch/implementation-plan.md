@@ -127,7 +127,7 @@ The second reason: if time runs short, an ugly prototype with honest logic is a 
 
 **Output:** three screens; `renderEvidence()` in `app.js`.
 
-**Gate:** save from the grid → get asked for a size → see size-specific evidence. Switch the data so the item has four good size-M reviews and the module shows the **enough evidence** state, in which no Follow offer is made at all.
+**Gate:** save without a size → get asked for a size → see size-specific evidence. Verify that the Follow offer remains visible in the **enough evidence**, **thin evidence** and **no evidence** states.
 
 ---
 
@@ -158,34 +158,34 @@ The second reason: if time runs short, an ugly prototype with honest logic is a 
 
 **Steps:**
 
-1. Demo strip: day counter, advance controls, the three event injectors, the four forced conditions (`architecture.md` §6). Styled as a developer tool — it must never read as Myntra UI.
+1. Reviewer panel: keep only matching review, wrong-size review, purchased-before-review, consent-withdrawn and reset (`architecture.md` §6). Place it left of the phone and style it as a developer tool — it must never read as Myntra UI.
 2. On each advance, run every active watch through `qualifies()` then `suppressionReason()`.
 3. Qualifying and unsuppressed → update the wishlist badge **and** show the WhatsApp alert card.
 4. Qualifying and suppressed → update the wishlist badge, show **no** alert, and name the suppression reason in the event log.
 5. WhatsApp card: product thumbnail only — **no customer photo in the message**, per the brief — the correct wording for a text-only versus photo review, `See the new review` and `Stop fit updates`.
 6. Evidence destination: exact product, size preselected, the new review highlighted and dated, contradicting reviews still on screen, and `Buy` / `Keep saved` / `Stop updates` all live.
 
-**Output:** three screens; the demo strip; `runTriggers()`.
+**Output:** three screens; the reviewer test panel; `runTriggers()`.
 
 **Gate:** inject a size-M review → one alert. Inject a second → **no second alert**, badge updates silently. Restart, mark the item purchased, then inject a size-M review → no alert, and the log says `suppressed: purchased`.
 
 ---
 
-## Phase 6 — Event log
+## Phase 6 — Instrumentation feedback
 
-**Goal:** make the instrumentation plan visible instead of asserted.
+**Goal:** keep the instrumentation real without crowding the reviewer-facing interface.
 
 **Entry:** Phase 5 gate passed.
 
 **Steps:**
 
-1. A collapsible panel listing events as they fire, newest first, each with its properties.
+1. Record events internally through `logEvent()`.
 2. Emit the events from the brief §10 that a prototype can honestly emit: `wishlist_item_saved`, `fit_evidence_impression`, `fit_watch_cta_viewed`, `fit_watch_started`, `whatsapp_consent_decision`, `fit_evidence_qualified`, `fit_alert_suppressed`, `fit_alert_sent`, `fit_alert_clicked`, `fit_evidence_opened`, `saved_item_add_to_bag`, `saved_item_purchased`, `fit_watch_stopped`.
-3. Mark the panel clearly as a demo instrument.
+3. Surface only the outcome needed to understand each retained test in the reviewer panel.
 
-**Output:** the panel; `logEvent()`.
+**Output:** compact reviewer feedback; `logEvent()`.
 
-**Gate:** one full happy-path walkthrough produces a log a data analyst could read top to bottom and follow the story.
+**Gate:** the retained reviewer tests show a plain-language outcome while their underlying events still fire.
 
 ---
 
@@ -231,7 +231,7 @@ Cut in this order, from the first thing to go:
 
 | Cut | Why it goes first |
 |---|---|
-| 1. Event log (Phase 6) | Impressive, but the brief's §10 instrumentation plan already exists in writing |
+| 1. Full Event Log interface (Phase 6) — cut | Impressive, but the brief's §10 instrumentation plan already exists in writing |
 | 2. Listing-grid screen (Phase 2) | The PDP alone can carry the save, and the size prompt can be reached by not selecting a size on the PDP |
 | 3. The consent-reuse variant (Phase 4) | Showing only the one-tap opt-in is the more conservative of the two and still makes the point |
 | 4. Collections screen (Phase 3) | It is the reconstructed one; a badge could sit on the PDP instead |

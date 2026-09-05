@@ -54,17 +54,18 @@ The wording is fixed and non-negotiable:
 
 ## 3. Evidence availability
 
-The module that runs **before** anything is offered. Its job is to make the watch unnecessary whenever it can.
+The module runs **before** Follow is offered, so the shopper sees the available evidence before deciding whether future updates would help.
 
 | # | State | What the shopper sees | Built? |
 |---|---|---|---|
-| 3.1 | **Plenty of evidence** for the size — several verified size-M reviews with fit outcomes | The evidence, and **no Follow offer at all**. The question is already answered; offering a 30-day watch would be selling a subscription to a solved problem |  yes |
+| 3.1 | **Plenty of evidence** for the size — several verified size-M reviews with fit outcomes | Show the evidence and keep Follow visible. Explain that the current evidence may already be enough, while leaving the choice to the shopper |  yes |
 | 3.2 | **Thin evidence** — one or two size-M reviews | Show them, labelled with the count, then offer Follow |  yes |
 | 3.3 | **No evidence for this size**, though the product has reviews in other sizes | *"No fit reviews yet for size M."* Do **not** show size-L reviews as a substitute. Offer Follow |  yes |
 | 3.4 | **Reviews disagree** — one says tight, one says loose | Show the disagreement, not an average. *"2 reviews for size M: 1 tighter than expected, 1 as expected."* Averaging two contradictory reports into a single reassurance is the most tempting and most dishonest thing this module could do |  yes |
 | 3.5 | Evidence exists but has **no fit information** — rating-only, or "nice product" | Counts as no evidence. Show the empty state, offer Follow |  yes |
 | 3.6 | A customer photograph exists | Show it, labelled *"Customer-submitted photograph"*. Never *"someone with your body type"* |  yes |
 | 3.7 | Product is brand new — no reviews in any size | *"Not enough evidence yet."* Offer Follow. This is the case Follow is most useful for and least likely to pay off in 30 days |  yes |
+| 3.8 | Shopper taps **Try another size** after seeing evidence | Remove the current wishlist save and return to *"Which size are you considering?"*. Choosing a size shows its evidence without silently saving the product again |  yes |
 
 ---
 
@@ -176,7 +177,7 @@ Cases that exist only because this is a prototype, and that a reviewer will prob
 |---|---|---|---|
 | 9.1 | A reviewer thinks the WhatsApp message is real | The card is visibly labelled as a simulation. Nothing that looks like a send confirmation |  yes |
 | 9.2 | A reviewer asks whether the numbers are real | Every review, rating and count is labelled invented, on screen and in `context.md` §4 |  yes |
-| 9.3 | The demo strip is mistaken for a Myntra feature | It is styled as a developer tool, sits outside the phone frame, and is captioned |  yes |
+| 9.3 | The reviewer panel is mistaken for a Myntra feature | It is styled as a developer tool, sits outside the phone frame, and is explicitly labelled *Reviewer tools* |  yes |
 | 9.4 | A reviewer reaches a dead end after injecting an odd combination | A reset control returns to Day 0 with a clean state |  yes |
 | 9.5 | Someone reloads the page mid-flow | State is held in memory and resets to Day 0. Documented rather than fixed — persistence is not worth the complexity here |  documented, not fixed |
 
