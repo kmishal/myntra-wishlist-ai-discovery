@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Fit Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="banner">
+  <strong>Prototype.</strong> Not Myntra, not WhatsApp. Every review, rating and name below is invented.
+  No message is sent and nothing leaves this browser.
+  <button class="banner-help" id="btn-help">What am I looking at?</button>
+</header>
+
+<main class="stage">
+  <aside class="testpanel" aria-label="Reviewer test panel">
+    <span class="test-eyebrow">Reviewer tools</span>
+    <h2>Test scenarios</h2>
+    <p>Choose a size and Follow first. Then test one case at a time.</p>
+
+    <div class="test-state">
+      <span>Current state</span>
+      <strong id="test-status">Not watching yet</strong>
+    </div>
+
+    <div class="test-actions">
+      <button data-inject="good-photo" data-test-needs-watch>
+        <b>Matching review</b><small>Opens WhatsApp</small>
+      </button>
+      <button data-inject="wrong-size" data-test-needs-watch>
+        <b>Wrong-size review</b><small>Correctly ignored</small>
+      </button>
+      <button data-scenario="purchased" data-test-needs-watch>
+        <b>Purchased before review</b><small>No WhatsApp sent</small>
+      </button>
+      <button data-scenario="consent" data-test-needs-watch>
+        <b>Consent withdrawn</b><small>No WhatsApp sent</small>
+      </button>
+      <button id="btn-reset" class="danger"><b>Start over</b></button>
+    </div>
+
+    <p class="test-feedback" id="test-feedback" role="status" aria-live="polite">
+      Follow an item to unlock these tests.
+    </p>
+  </aside>
+
+  <div class="phone">
+    <div class="statusbar">
+      <span>11:05</span>
+      <span class="statusbar-right">▮▮▮ &nbsp;⌾&nbsp; <span class="batt">74</span></span>
+    </div>
+    <div class="viewport" id="viewport">
+      <section class="screen" id="s-pdp"></section>
+      <section class="screen" id="s-sizeprompt"></section>
+      <section class="screen" id="s-evidence"></section>
+      <section class="screen" id="s-confirmed"></section>
+      <section class="screen" id="s-whatsapp"></section>
+      <section class="screen" id="s-destination"></section>
+      <section class="screen" id="s-bought"></section>
+      <section class="screen" id="s-collections"></section>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="helpmodal" hidden>
+  <div class="modal-card">
+    <h2>WhatsApp Fit Watch</h2>
+    <p>A shopper wants a T-shirt but can’t tell how it will fit. Before offering anything, the app shows whatever verified evidence already exists <em>for the size they’re considering</em>. They can then <strong>Follow fit updates</strong> — and get told once, on WhatsApp, if a verified buyer of that exact size posts new fit feedback within 30 days.</p>
+    <h3>Walk it</h3>
+    <ol>
+      <li>Pick a size on the product page, then tap ♡.</li>
+      <li>Read what buyers of <em>that</em> size said. Each size tells a different story.</li>
+      <li>Follow the size, then jump ahead to the WhatsApp message and the review it opens.</li>
+    </ol>
+    <h3>Try all four sizes</h3>
+    <p><strong>S</strong> — one review, and it’s a warning. <strong>M</strong> — two reviews that contradict each other. <strong>L</strong> — four reviews, enough to decide on. <strong>XL</strong> — nobody has reviewed it yet. Follow remains available in every case.</p>
+    <button id="btn-help-close">Start</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
