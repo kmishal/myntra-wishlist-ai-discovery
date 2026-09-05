@@ -29,8 +29,8 @@ Written once here so no step has to restate them.
 | **Stage 2** — Selection rule | **Done, pre-survey.** Two gates, five criteria, tiered scoring in `synthesis/problem-selection.md`; 12 of 14 drivers carried forward |
 | **Stage 4** — the choice | **Done.** `synthesis/problem-selection.md` §7. Fourteen candidates scored (twelve drivers + two the free text raised). Chosen: **fit and appearance-on-me confidence** — the shopper cannot tell from the listing how it will fit or look on a body like theirs. Decided at C3, buildability. Every runner-up has a written losing criterion |
 | **Stage 5** — the problem defined *(Part 4)* | **Done.** `synthesis/problem-definition.md`. All six required elements evidenced, the segment settled as a **behaviour** (savers who verify) with the reason no demographic is named, and the five-stage evolution-of-thinking chain |
-| **Stage 10** — the deck *(Deliverable 2)* | **Part-built, two versions.** `deck/deck.html` (submission) and `deck/deck-playful.html` (a warmer version of the same ten slides for a live walk-through), each printed to PDF at 16:9. Both are written in **plain English** and carry three behaviour personas. **The palette is swappable** — `deck/palettes.css` holds four measured palettes and the contract any palette must clear; default is Editorial neutral. Slides 1–6 written in full; 7–10 marked shells waiting on Stages 6–9. **`deck/deck-plan.md` is the self-contained build spec.** `deck/check-deck.py` passes on both, palette contract included |
-| **Parts 5–7** | **Not started** — Stage 6 solution options is the next unticked step |
+| **Stage 10** — the deck *(Deliverable 2)* | **All ten slides written in two versions.** `deck/deck.html` is the submission deck; `deck/deck-playful.html` is the warmer live version. Slides 7–10 now carry the solution RICE, the live MVP journey, success measures, and risks plus rollout. The palette remains swappable through `deck/palettes.css`; `deck/deck-plan.md` is the self-contained build spec |
+| **Parts 5–7** | **Done.** Three solution options scored; WhatsApp Fit Watch chosen and deployed; success measures and risks written. Live MVP: <https://myntra-wishlist-q4em.vercel.app/> |
 
 **The finding the whole roadmap has to resolve:** the top four fashion blockers — return safety net unreliable (14.7%), quality & durability doubt (14.7%), size & fit uncertainty (14.1%), fulfilment track record (12.6%) — are **statistically inseparable at n=191**, and severity was dropped, so nothing in the engine breaks the tie. Choosing one is a judgement call the rest of this roadmap has to make defensible. Price is 3.1% of fashion mentions; the expected story was price, and it is not price.
 
@@ -149,49 +149,54 @@ Written once here so no step has to restate them.
 
 ## Stage 6 — Solution space *(Part 5 rationale)*
 
-- [ ] **6.1 — Generate 3–4 genuinely different options**
+- [x] **6.1 — Generate 3–4 genuinely different options**
   - *Why:* the eight workaround themes are the cheapest source — each is a job the user is already doing by hand, which is close to a free specification.
   - *Inputs:* `synthesis/problem-definition.md`, `analysis/workaround-themes.md`.
   - *Output:* `synthesis/solution-options.md`.
   - *Done when:* the options differ in mechanism, not just in wording, and none relies on a discount, coupon or cashback.
-  - *Started 3 Sep 2026 — inputs written, options not yet.* The file holds the job statement with a count under every clause, the four inherited constraints, the two levers (intercept at the save · earn the return with new evidence), a market scan marked for crowding, and the evidence gap that cannot be closed — the survey never asked *where* the hunting happens. **This step stays unticked until the 3–4 options themselves are written.**
+  - **Done 5 Sep 2026.** Three mechanisms: WhatsApp Fit Watch · Wishlist Fit-Evidence Drawer · Kept-Purchase Size Memory. Every RICE input is labelled `[assumed]`; the alert-coverage sensitivity is printed rather than hidden.
 
-- [ ] **6.2 — Pick one, with the rationale shown**
+- [x] **6.2 — Pick one, with the rationale shown**
   - *Done when:* the chosen option is scored against the same criteria as the rejected ones, and each rejection has a stated reason. Options rejected *on the constraint* are worth showing rather than hiding.
+  - **Done 5 Sep 2026.** Fit Watch is the chosen proposition; the Evidence Drawer is its same-session foundation and first experiment; Size Memory is the fallback if new-review arrival is too sparse.
 
 ---
 
 ## Stage 7 — Build and deploy the MVP *(Part 5)*
 
-- [ ] **7.1 — Decide the MVP's shape**
+- [x] **7.1 — Decide the MVP's shape**
   - *Inputs:* `synthesis/solution-options.md`. The brief accepts a platform feature, an AI workflow, an agent, or a standalone experience.
   - *Done when:* the shape is recorded in `docs/open-decisions.md` D2, scoped to what is genuinely buildable in the time left.
+  - **Done 5 Sep 2026.** D2 records the layered Fit Watch feature and its real-versus-mocked boundary.
 
 - [x] **7.2 — Build it**
   - *Output:* `prototype/fit-watch/` — four spec docs plus `app/` (five files, no build step) and `dist/index.html` (the same thing bundled into one standalone page).
   - *Done when:* it does the thing end to end for at least one real path — the bar is *interactable*, not impressive.
   - **Done 5 Sep 2026.** **WhatsApp Fit Watch:** save a fashion item → get asked the size you're considering → see the verified evidence that already exists for *that size* → follow it for 30 days → one WhatsApp alert when a verified buyer of that size posts new fit feedback → land on the exact review. Eleven screens. The trigger logic is real, not staged: the evidence snapshot taken at Follow, the size-match rule, seven qualification checks and eight suppression checks all genuinely run, and **47 of 47 assertions pass** — every non-trigger fails with its correct named reason. A demo strip drives a simulated clock, injects seven kinds of review (four designed to be blocked) and forces seven world conditions, so a reviewer can *try to break the rules and watch them hold*. An event log shows the brief's instrumentation firing. Verified-purchase status and moderation are mocked flags; WhatsApp delivery is theatre and is labelled as such on screen.
 
-- [ ] **7.3 — Deploy it and verify logged out**
+- [x] **7.3 — Deploy it and verify logged out**
   - *Why:* the brief requires production deployment and public access. A private link fails the deliverable however good the build is.
   - *Done when:* the URL is opened in a private browser window with no account and works. **This is a human check — it cannot be done from the terminal.**
+  - **Done 5 Sep 2026.** Kaustubh completed the journey logged out at <https://myntra-wishlist-q4em.vercel.app/>.
 
 ---
 
 ## Stage 8 — Define success *(Part 6)*
 
-- [ ] **8.1 — Write the metrics**
+- [x] **8.1 — Write the metrics**
   - *Why:* the brief says the **definitions and rationale matter more than the list**.
   - *Output:* `synthesis/success-metrics.md`.
   - *Done when:* it starts at the business metric and works down through leading indicators to guardrails, and every single metric carries both a definition and a reason it was chosen.
+  - **Done 5 Sep 2026.** One user-level outcome; early diagnostics; later proof; purchase-quality, trust, evidence-integrity and journey guardrails. No target invented without a baseline.
 
 ---
 
 ## Stage 9 — Risks and mitigation *(Part 7)*
 
-- [ ] **9.1 — Write risks specific to this solution**
+- [x] **9.1 — Write risks specific to this solution**
   - *Output:* `synthesis/risks.md`.
   - *Done when:* each risk is paired with a mitigation, and the honest methodological ones are included — 19 self-selected respondents from a personal network (17 with a free-text story), no interviews, a segment field the engine itself rates as its weakest output, and a corpus where the topic screen kept proportionally less Reddit than app-store text.
+  - **Done 5 Sep 2026.** Five product risks carry a cost, mitigation and warning signal; the rollout has four gates and explicit stop conditions; the research weaknesses remain visible.
 
 ---
 
@@ -201,16 +206,16 @@ Written once here so no step has to restate them.
   - *Why:* Deliverable 1 requires one slide explaining the engine, and no diagram existed.
   - *Output:* `synthesis/engine-pipeline.mmd` — the eleven stages with the funnel on them, Mermaid, matching `synthesis/metric-tree.mmd`'s palette. Redrawn in HTML/CSS on deck slide 2 so it prints at exact type size.
 
-- [~] **10.2 — Build the 10 slides** *(slides 1–6 written; 7–10 are shells)*
+- [~] **10.2 — Build the 10 slides** *(all ten written; final render inspection in progress)*
   - *Inputs:* every `synthesis/` file plus `analysis/ranked-table.csv`, `research/survey/findings.md`, and the market-context findings added to `research/track-b-findings.md`.
   - *Output:* `deck/deck.html` and `deck/deck-playful.html`, each printed to PDF (13.333in × 7.5in, ten pages). Checker: `deck/check-deck.py` — with no argument it checks both and proves the palette contract.
   - **`deck/deck-plan.md` is the build spec** — self-contained, so the deck can be continued in another tool or with no access to this repo. Read it before touching either deck.
   - *The palette is swappable.* `deck/palettes.css` holds four measured palettes and the contract any palette must clear; `deck/make-samples.py` renders a sample page of each. Default is **Editorial neutral**; Myntra's is kept as one option among four (decision G5).
-  - *Allocation as built:* 1 the opportunity and the metric decomposed · 2 how the engine works · 3 what it found, and that it is not price · 4 where the survey confirmed the engine and where it broke it · 5 the problem and who has it · 6 the problem-framing canvas, three problems narrowed to one · 7 solution rationale *(shell)* · 8 the MVP *(shell)* · 9 success metrics *(shell)* · 10 risks and rollout *(shell)*. The evolution-of-thinking chain runs across slides 1→6.
+  - *Allocation as built:* 1 the opportunity and the metric decomposed · 2 how the engine works · 3 what it found, and that it is not price · 4 where the survey confirmed the engine and where it broke it · 5 the problem and who has it · 6 the problem-framing canvas, three problems narrowed to one · 7 solution rationale · 8 the live MVP journey · 9 success metrics · 10 risks and rollout. The evolution-of-thinking chain runs across slides 1→6.
   - *Structure decisions taken from four top-graded cohort decks:* market context and a "why now" · a six-box problem-framing canvas · an engine-versus-primary-research verdict table · behavioural personas with illustrated avatars · opportunity sizing labelled `[assumed]` · a phased rollout folded into the risks slide · a section nav strip. Recorded as decisions **G1–G8** in `docs/open-decisions.md`.
   - *Written for a reader who is not in the research.* Method words are replaced with what they mean — "we locked the list of reasons before counting" rather than "the codebook was frozen"; "too close to call" rather than "statistically inseparable at n=191". The rigour moves to a footnote line, it is never dropped.
   - *The three personas* — Priya the photo hunter (14 of 19), Aditya the size-map keeper (8 of 19), Neha the two-sizes orderer (5 of 19) — carry real counts and real quotes, with **no invented age, city or income** (decision G7). They also discharge the brief's "existing user workarounds" requirement.
-  - *Done when:* ≤10 slides · no text below 14pt · no name anywhere · every title states the slide's key message · palette checked for colour-blind readers. **The first four hold now** (`python3 deck/check-deck.py` passes; contrast checked at AA). The step stays open until slides 7–10 carry real content.
+  - *Done when:* ≤10 slides · no text below 14pt · no name anywhere · every title states the slide's key message · palette checked for colour-blind readers · both PDFs rendered and every page inspected.
 
 ---
 

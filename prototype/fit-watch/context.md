@@ -43,19 +43,20 @@ User-level, not item-level (`docs/glossary.md`). A person with forty saves and o
 - **Not connected to Myntra.** No Myntra API, no real catalogue, no real reviews, no login.
 - **Not a size recommender.** It never predicts a size and never says an item will fit. It shows what verified buyers of a stated size reported. That distinction is the ethical spine of the feature and the prototype must not blur it.
 - **Not proof the problem is real.** The prototype demonstrates the proposed fix. The evidence that the problem exists lives in `analysis/`, `research/` and `synthesis/`, and is separate.
-- **Not the experiment.** The randomised test that would decide whether to build this for real is designed in the source brief §12 and will be specified in `synthesis/success-metrics.md` (ROADMAP Stage 8, not yet written).
+- **Not the experiment.** The randomised test that would decide whether to build this for real is specified in `synthesis/success-metrics.md`. The prototype demonstrates the journey; it does not measure an outcome.
 
 ## 6. Where the source brief lives
 
 The full product brief — 15 sections covering consent, evidence-quality rules, suppression, instrumentation, metrics, experiment design, risks and a pre-launch checklist — is the input to this folder. It describes a **production** feature. This folder describes a **prototype of it**. Wherever the two differ, the difference is stated explicitly in `architecture.md` §7 rather than quietly dropped.
 
-## 7. Three things that are open, and honest about being open
+## 7. Decisions and remaining limitations
 
-### 7.1 The rejected alternatives are not yet written
+### 7.1 The rejected alternatives and test order are written
 
-ROADMAP Stage 6 asks for three or four genuinely different solution options, scored, with a written reason each loser lost. `synthesis/solution-options.md` currently holds the inputs — the job statement, the constraints, the two levers, the market scan — but **not the options themselves**. The brief arrives at Fit Watch without that working shown.
-
-**What this means:** a reviewer can reasonably ask *"why this and not a size recommender, a returns guarantee, or a buyer-photo gallery?"* The raw material for an answer sits in the brief's exclusion list, but it has not been written as a comparison. **Stage 6 is a separate piece of work and is deliberately not backfilled here.**
+`synthesis/solution-options.md` compares three mechanisms: WhatsApp Fit Watch, the Wishlist
+Fit-Evidence Drawer and Kept-Purchase Size Memory. Fit Watch is the chosen proposition. The Drawer
+is its same-session foundation and the first experiment; Size Memory is the fallback if new-review
+arrival is too sparse. Every RICE input is labelled `[assumed]`.
 
 ### 7.2 The wishlist Collections view has not been seen
 

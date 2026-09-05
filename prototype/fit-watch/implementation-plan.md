@@ -10,7 +10,7 @@ Build order. Turns `architecture.md` (what we are building and why) into a seque
 
 ## Status — 5 September 2026
 
-**Phases 0–7 are built and their gates pass.** The prototype lives in `app/` (five files, no build step) and bundles to a single standalone page with `python3 prototype/fit-watch/build.py` → `dist/index.html`.
+**Phases 0–8 are complete and their gates pass.** The prototype lives in `app/` (five files, no build step), bundles to a single standalone page with `python3 prototype/fit-watch/build.py` → `dist/index.html`, and is deployed at <https://myntra-wishlist-q4em.vercel.app/>.
 
 | Gate | Result |
 |---|---|
@@ -20,7 +20,7 @@ Build order. Turns `architecture.md` (what we are building and why) into a seque
 | Phase 7 — banned phrases | Clean. The sweep runs inside `build.py`, so it cannot be skipped |
 | Phase 7 — edge-case coverage | `edgecases.md` **Built?** column filled: every row is reachable, or marked out of scope with a reason |
 
-**Phase 8 (deploy) is the only one outstanding**, and its gate is a human check that cannot be run from a terminal.
+**Phase 8 passed on 5 September 2026.** Kaustubh completed the full journey in a private browser with no account.
 
 **One addition beyond the brief:** a `fit_evidence_rejected` event, not in the brief's list of fifteen. The brief asks for a size-linkage accuracy metric, and a rejection rate cannot be computed without recording rejections.
 
@@ -215,13 +215,13 @@ The second reason: if time runs short, an ugly prototype with honest logic is a 
 
 **Steps:**
 
-1. Enable GitHub Pages on the repo, serving `prototype/fit-watch/app/`.
+1. Deploy the static app to Vercel.
 2. Open the deployed URL on a phone and walk the whole flow.
 3. Record the URL in `README.md` and tick ROADMAP 7.2 and 7.3.
 
-**Output:** a live URL.
+**Output:** <https://myntra-wishlist-q4em.vercel.app/>.
 
-**Gate:** **human check, cannot be done from a terminal.** Open the URL in a private browser window, signed out of everything, and complete the flow end to end.
+**Gate: passed 5 September 2026.** Kaustubh opened the URL in a private browser, signed out, and completed the flow end to end.
 
 ---
 

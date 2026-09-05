@@ -1,11 +1,11 @@
 # Solution space — Part 5 rationale
 
-**ROADMAP Stage 6. Started 3 September 2026.**
+**ROADMAP Stage 6. Completed 5 September 2026.**
 
-> **Status: step 6.1 is NOT complete.** This file currently holds the *inputs* to the option
-> set — the job, the constraints, the market scan and the two levers. The 3–4 options
-> themselves, and the pick with its rationale, are still to be written. ROADMAP 6.1 and 6.2
-> stay unticked until they are.
+> **Decision:** build **WhatsApp Fit Watch** as a layered proposition. The first layer shows
+> size-specific buyer evidence in the same visit. The second lets an undecided shopper ask for
+> one WhatsApp alert if meaningful new evidence for that product and size arrives within 30 days.
+> The evidence layer is tested first because the alert cannot create value without it.
 
 **The three rules this file inherits** (`ROADMAP.md`): the business metric is user-level, not
 item-level · the three evidence tiers never share a table or a sentence · no percentage is
@@ -139,18 +139,111 @@ as a limitation and is not resolved by assumption anywhere in Stage 6.**
 
 ---
 
-## 6. What must not be claimed from this file
+## 6. Three genuinely different options
 
-- ❌ **That the option set exists.** It does not yet. This file holds inputs; 6.1 is unwritten.
-- ❌ **That the job statement is a user quote.** It is a synthesis, and each clause names the
-  question and base the count comes from.
-- ❌ **That vendor conversion or returns figures support anything here.** They are recorded in
-  §4 as market context and explicitly excluded from the evidence.
-- ❌ **That the survey says the hunt happens off-platform.** It does not ask. See §5.
+The options differ in mechanism. They are not three wordings for a size recommender.
+
+| Option | What the shopper receives | Mechanism | What it cannot do |
+|---|---|---|---|
+| **A · WhatsApp Fit Watch** | Existing verified evidence for the size under consideration, then one requested alert if meaningful new evidence appears within 30 days | Same-session evidence plus event-triggered reactivation | Cannot guarantee that a new review arrives. The alert layer may have sparse reach |
+| **B · Wishlist Fit-Evidence Drawer** | One compact view of existing measurements, verified fit feedback, disagreement and customer photographs filtered to the considered size | Evidence aggregation inside the current or revisit session | Cannot restore the decision after the shopper leaves and forgets |
+| **C · Kept-Purchase Size Memory** | A private reminder such as *"You previously kept size M in this brand and category"* | Translates the shopper's own retained purchase history | Reaches only repeat buyers with a comparable, mature purchase; *kept* does not prove *fit well* |
+
+All three exclude discounts, coupons and cashback. None predicts a body match or promises that an
+item will fit.
+
+### 6.1 The comparison unit
+
+RICE ranks work by **Reach × Impact × Confidence ÷ Effort**. Here it compares complete product
+propositions, not isolated interface elements. Reach means users per 100 eligible savers who
+receive the proposition's core experience inside 30 days. Effort means cross-functional
+person-months for a credible experiment.
+
+Every input below is **`[assumed]`**. None is a measured Myntra result, and the decimal outputs are
+formula results rather than precise forecasts.
+
+| Rank | Complete proposition | Reach `[assumed]` | Impact `[assumed]` | Confidence `[assumed]` | Effort `[assumed]` | RICE |
+|---:|---|---:|---:|---:|---:|---:|
+| **1** | **WhatsApp Fit Watch** | 60 | 1.0 | 60% | 5 | **7.2** |
+| **2** | **Wishlist Fit-Evidence Drawer** | 60 | 0.25 | 65% | 2.5 | **3.9** |
+| **3** | **Kept-Purchase Size Memory** | 30 | 1.0 | 55% | 5 | **3.3** |
+
+Calculations:
+
+- Fit Watch: `(60 × 1.0 × 0.60) ÷ 5 = 7.2`
+- Evidence Drawer: `(60 × 0.25 × 0.65) ÷ 2.5 = 3.9`
+- Size Memory: `(30 × 1.0 × 0.55) ÷ 5 = 3.3`
+
+### 6.2 What the scores do and do not decide
+
+The arithmetic is correct, but the ranking is fragile.
+
+- **Fit Watch borrows its reach from the Evidence Drawer.** Its score covers the complete
+  proposition: immediate evidence plus the chance to Follow plus a later alert. The distinctive
+  alert layer alone has unknown reach.
+- **The alert has to reach more than 32.5 users per 100 eligible savers to beat the Drawer's 3.9**
+  if every other Fit Watch assumption stays fixed. That break-even point is arithmetic, but the
+  event rate itself is unmeasured.
+- **Second and third are within assumption noise.** If the Drawer's impact moves from 0.25 to about
+  0.21, Size Memory overtakes it. RICE cannot manufacture certainty that the inputs do not hold.
+
+So RICE determines neither the build order nor causal proof. It shows that Fit Watch is attractive
+*if* new-evidence coverage exists, and that the Drawer is the cheaper way to test the mechanism.
 
 ---
 
-## 7. Sources
+## 7. The decision
+
+### 7.1 Chosen proposition: WhatsApp Fit Watch
+
+Fit Watch is the only option that covers both moments in the shopper's real workaround:
+
+1. **Settle what can be settled now.** On save or revisit, show the strongest verified evidence
+   already available for the size being considered.
+2. **Earn one return if the answer changes.** After an explicit Follow action, watch that exact
+   product-size pair for 30 days and send at most one WhatsApp message when meaningful new evidence
+   qualifies.
+
+The alert opens the exact evidence with the size filter preserved. It does not land at the top of
+the product page and it does not show a customer photograph on the lock screen.
+
+### 7.2 Why the two alternatives lose
+
+| Alternative | What we gain | Why it does not lead |
+|---|---|---|
+| **Wishlist Fit-Evidence Drawer** | Fastest test, same-session value, no outside-channel consent | It cannot bring back the shopper who has left. It remains the first layer of Fit Watch and the first experiment, not discarded work |
+| **Kept-Purchase Size Memory** | Personal evidence without waiting for another review | Eligibility is narrower and the inference is weaker: a retained purchase may be a gift, altered, old, shared or merely tolerated. Keep it as the fallback if new-review coverage is too sparse |
+
+### 7.3 Solution choice versus experiment order
+
+The **solution** is Fit Watch. The **test order** is layered:
+
+1. historical audit of size-linked evidence and new-review arrival;
+2. Evidence Drawer against today's experience;
+3. one Fit Watch alert against no evidence alert, only where a qualifying event exists;
+4. Size Memory only if the event audit makes reactivation too sparse.
+
+This distinction resolves the apparent conflict with the one-session rule. Immediate evidence is
+the core value. The later alert is a fallback for cases the current evidence cannot settle, not a
+claim that waiting is better than answering now.
+
+---
+
+## 8. What must not be claimed from this file
+
+- ❌ **That RICE proves Fit Watch will lift purchase.** Every input is `[assumed]`.
+- ❌ **That the alert reaches 60 of every 100 eligible savers.** Sixty is the complete proposition's
+  assumed reach; the qualifying-event rate is unknown.
+- ❌ **That the job statement is a user quote.** It is a synthesis, and each clause names the
+  question and base the count comes from.
+- ❌ **That vendor conversion or returns figures support anything here.** They are recorded in
+  §4 as market context and excluded from the evidence.
+- ❌ **That the survey says the hunt happens off-platform.** It does not ask. See §5.
+- ❌ **That Fit Watch reduces returns.** Returns are a guardrail to measure.
+
+---
+
+## 9. Sources
 
 - `research/survey/findings.md` — Q8, Q10, Q11, Q13, Q15; bases of 19 qualifying and 17 savers
 - `research/survey/responses.csv` — the Q10 union counts, recomputed per person
@@ -158,4 +251,6 @@ as a limitation and is not resolved by assumption anywhere in Stage 6.**
 - `synthesis/problem-definition.md` — the problem in the brief's six terms
 - `analysis/workaround-themes.md` — the eight workarounds, with quotes
 - `docs/open-decisions.md` — C7 (price alerts allowed), F1 (three problems, one built), F2 (no returns promise), F4 (RICE as a cross-check)
+- `prototype/fit-watch/` — the built end-to-end MVP and its explicit real-versus-mocked boundary
+- `Fit_Solutions_RICE_Deck_Content.md`, 5 September 2026 — option definitions and provisional RICE inputs supplied for the decision
 - Market scan, September 2026: [Immerss](https://www.immerss.live/content/fashion-ecommerce-conversion-guide-fix-size-fit-issues/) · [ConvertCart](https://www.convertcart.com/blog/apparel-product-page-examples) · [Shopify](https://www.shopify.com/enterprise/blog/virtual-fitting-rooms) · [Zepic](https://blog.zepic.com/article/how-to-convert-wishlist-saves-into-revenue-complete-guide-for-ecommerce-brands) · [Flits](https://www.getflits.com/blog/7-ways-to-use-wishlists-for-retargeting-campaigns). **Trade press and vendor material, not qualifying Track B findings.**

@@ -23,9 +23,9 @@ It also carries **Deliverable 1's required slide** explaining how the engine wor
 | `check-deck.py` | Proves every mechanical rule. Run it after any change |
 | `make-samples.py` | Renders one sample page per palette, for picking colours by eye |
 
-**Status:** **slides 1–6 are written.** **Slides 7–10 are marked shells** — each already has its
-final title, the claim it will make, the layout reserved for it and the constraints it must
-respect. Filling them is a content pass, not a design pass.
+**Status:** **all ten slides are written.** Slides 7–10 now carry the solution decision, the live
+prototype journey, the success framework, and the solution-specific risks and rollout. Both HTML
+decks pass `deck/check-deck.py`; the PDFs must be re-rendered and inspected after any change.
 
 **The one standing instruction.** Every figure in this document has a source. **Do not invent
 numbers, quotes, respondent details or research findings.** If you need a figure that is not in
@@ -203,8 +203,7 @@ certain than the evidence is.
 
 ## 6. The ten slides
 
-Titles below are the message-style titles the brief asks for. **Slides 1–6 are written; 7–10 are
-specifications.**
+Titles below are the message-style titles the brief asks for. **All ten slides are written.**
 
 ### Slide 1 — the goal *(Part 2 · written)*
 **Title:** *Myntra doesn't need more shoppers. It needs the ones who already saved something to
@@ -343,40 +342,55 @@ the policy **before** deciding, so it's working).
 **Footnote:** chosen on **whether a product change can fix it**, not comment counts, since those
 four are tied — and the rule was locked **before** we read the survey.
 
-### Slide 7 — the solution *(Part 5 · SHELL)*
-**Must assert:** which approach was chosen — **stop the hunt leaving the page**, or **win them back
-once they've gone** — and why that shape beat the others.
-**Layout reserved:** a scoring table across the options (Reach · Impact · Confidence · Effort ·
-score), plus a **"why the others don't work"** column. Options rejected *because of the four rules*
-are shown, not hidden.
-**Must respect the four locked constraints in §9.**
+### Slide 7 — the solution *(Part 5 · written)*
+**Title:** *Fit Watch ranks first, but its evidence layer has to prove the mechanism before
+WhatsApp is tested.*
 
-### Slide 8 — the prototype *(Part 5 · SHELL)*
-**Must assert:** what was built, the **one journey it does end to end**, and what to try. The bar is
-that you can click it, not that it's finished.
-**Layout reserved:** numbered screenshots across the slide, with the live link on it.
-**Cannot be ticked from a terminal:** the brief requires it to be publicly reachable. The URL must
-open in a private browser window with **no account**.
+- **Three-option RICE table, all inputs `[assumed]`:** Fit Watch 7.2 · Fit-Evidence Drawer 3.9 ·
+  Kept-Purchase Size Memory 3.3.
+- **Decision:** Fit Watch is the full proposition; the Drawer is the first experiment and its
+  same-session foundation; Size Memory is the fallback if new-review coverage is too sparse.
+- **Sensitivity printed rather than hidden:** at the other assumptions shown, the alert must reach
+  more than 32.5 per 100 eligible savers to beat the Drawer's 3.9. That rate is unmeasured.
+- **Four rules remain visible:** no monetary incentive · immediate evidence first · returns
+  unchanged · no promise that returns fall.
 
-### Slide 9 — success measures *(Part 6 · SHELL)*
-**Must assert:** four named tiers — **the one number** (the business goal itself) · **early signs**
-(what moves week to week) · **later proof** (that the habit stuck rather than spiked) ·
-**what must not get worse**. The brief is explicit that **the definitions and the reasoning matter
-more than the list**, so no measure appears without both.
-**Two things this slide has to admit:** we must not promise fewer returns (§9), and **three of the
-six steps on slide 1 can't be measured today**, so building that tracking is part of the plan, not
-an assumption inside it.
+### Slide 8 — the prototype *(Part 5 · written)*
+**Title:** *The prototype turns one saved item into one size-specific evidence watch, end to end.*
 
-### Slide 10 — risks and rollout *(Part 7 · SHELL)*
-**Must assert:** risk · what it costs · what we do about it · **and the signal that would tell us
-it's happening**. A fix with nothing watching it is a hope.
-**Plus a rollout strip:** prove the journey · small pilot · test against a control group · scale,
-each with a goal and the thing that would stop it.
-**The weaknesses in our own research go on the slide, not in a footnote:** 19 volunteers from a
-personal network · **no interviews** (the survey replaced them, and we wrote down beforehand which
-questions a form can't reach) · **the engine's weakest output is its guess at what kind of shopper
-wrote a comment** — half the fashion comments carry none, and two AIs agreed only 60% of the time ·
-the first filter kept proportionally less Reddit than app-store text.
+- **Four real screenshots:** choose size M · see today's size-specific evidence · receive one
+  simulated WhatsApp alert · land on the exact new review with disagreement still visible.
+- **Live link:** <https://myntra-wishlist-q4em.vercel.app/>. Kaustubh confirmed the complete journey
+  in a private browser on 5 September 2026.
+- **Boundary:** evidence snapshot, size match, qualification, eight send-time suppressions and the
+  one-message cap are real logic; product data, verification flags, moderation and delivery are
+  mocked. The engine's 47 assertions all pass.
+
+### Slide 9 — success measures *(Part 6 · written)*
+**Title:** *Only one number decides success; the rest explain it or catch harm.*
+
+- **The one number:** percentage of assigned eligible users who buy at least one saved item within
+  30 days. Every assigned user stays in the denominator, including non-followers and people who
+  never receive an alert.
+- **Early signs:** usable evidence coverage · qualifying new-evidence incidence · Follow acceptance.
+- **Later proof:** treatment-control difference across later entry cohorts and inside the
+  pre-defined *savers who verify* behaviour group.
+- **Guardrails:** cancellations, multi-size ordering and fit returns · WhatsApp opt-outs, blocks and
+  post-withdrawal sends · incorrect links and failed destinations.
+- **Admission:** no target until the baseline and required test size are known. Three of the six
+  steps on slide 1 cannot be measured today. Returns are a guardrail, never a claimed benefit.
+
+### Slide 10 — risks and rollout *(Part 7 · written)*
+**Title:** *Sparse evidence can kill Fit Watch before the interface does.*
+
+- **Four watched risks:** sparse product-size review arrival · wrong evidence · WhatsApp fatigue ·
+  purchase-quality harm. Each names its cost, signal and response.
+- **Four rollout gates:** audit coverage · test the Evidence Drawer · test one reactivation alert in
+  high-review-velocity categories · scale only proven product-size pairs. Each carries a stop rule.
+- **Research limits stay on-slide in separate tiers:** primary research had 19 qualifying
+  volunteers from a personal network, 17 with a saver story, and no interviews. In the engine,
+  about half of 191 fashion mentions have no segment, two models agreed only 60% on the field, and
+  the topic screen changed the source mix.
 
 ---
 
@@ -588,7 +602,7 @@ on its own.
 
 - Published findings page (Deliverable 1): <https://claude.ai/code/artifact/98b675c1-9efd-4d50-96ff-fdefcbc899ad>
 - Survey responses: <https://docs.google.com/spreadsheets/d/1e6UKDGZV2g3t2K7Z7Isqvxsr5JFM9He9w_ju5XdQkJw/edit>
-- Prototype: to be added at slide 8
+- Prototype: <https://myntra-wishlist-q4em.vercel.app/>
 
-Both existing links are **still private** and must be opened up and checked logged out before
-submission.
+The prototype has been checked logged out. The findings page and survey sheet still need the same
+private-browser access check before submission.

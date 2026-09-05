@@ -247,9 +247,13 @@ prototype/fit-watch/
 
 ROADMAP 7.3 requires a public URL that works logged out.
 
-**Choice: GitHub Pages**, serving `prototype/fit-watch/app/`. No account to create, no build to configure, and the repo already exists.
+**Deployed on Vercel:** <https://myntra-wishlist-q4em.vercel.app/>.
 
-**The check is human and cannot be done from a terminal:** open the URL in a private browser window with no account and walk the whole flow. A private link fails the deliverable however good the build is.
+The deployment serves the same static HTML, CSS and JavaScript as `prototype/fit-watch/app/`.
+Kaustubh completed the full journey in a private browser with no account on 5 September 2026.
+
+**Human access check: passed.** A private link would still fail the deliverable, so repeat this check
+after any future deployment change.
 
 ---
 
