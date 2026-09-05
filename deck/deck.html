@@ -11,12 +11,14 @@
    The brief requires font size 14. --fs-body is therefore 18.67px, which IS
    14pt at this page size. NOTHING on any slide is smaller than --fs-body.
 
-   PALETTE — Myntra's own brand colours.
-   Midnight #29303E is their lettering colour (13.2 contrast on white).
-   Maroon  #9F163C carries accent TEXT because it passes AA at body size (7.9).
-   Spicy Pink #F13AB1 and Flamingo #F05524 are 3.5 — bold headings, big
-   numbers, borders and fills only, never body-size text.
-   Spring Orange #FD913C is 2.3 — decoration only, never text.
+   PALETTE — swappable. The colours below are one of four blocks in
+   deck/palettes.css, which also carries the contract every palette must clear:
+   --ink, --muted and --accent must reach 4.5 contrast on the page and on every
+   tint; --brand and --alt must reach 3.0; and --accent and --alt must stay 0.30
+   apart under simulated colour blindness. To change the look, copy another
+   block from palettes.css over the colour half of :root below and run
+   python3 deck/check-deck.py — it proves the contract rather than trusting it.
+   The --fs-* tokens are type, not palette, and must not change.
 --------------------------------------------------------------------------- */
 :root{
   --fs-body: 18.67px;      /* 14pt — the floor. Never go below this. */
@@ -24,21 +26,20 @@
   --fs-stat: 42.67px;      /* 32pt */
   --fs-stat-sm: 30.67px;   /* 23pt */
 
-  --ink:#29303E;
-  --muted:#5A6070;
-  --accent:#9F163C;
-  --brand:#F13AB1;
-  --warm:#F05524;
-
-  --pink-bg:#FDEBF7;
-  --warm-bg:#FFF1E6;
-  --quiet-bg:#F2F3F5;
-  --line:#D3D6DE;
-  --paper:#FFFFFF;
+  --ink:#1A1D23;
+  --muted:#545A66;
+  --accent:#0F5C6B;
+  --brand:#1C7C8C;
+  --alt:#8A5A1F;
+  --paper:#FBFAF8;
+  --tint-a:#E7F1F2;
+  --tint-b:#F7F0E4;
+  --quiet:#F1F0ED;
+  --line:#D8D5CF;
 }
 
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;background:#5A6070;}
+html,body{margin:0;padding:0;background:#6B6F78;}
 body{
   font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
   font-size:var(--fs-body);
@@ -79,30 +80,30 @@ h1 em{font-style:normal;color:var(--accent);}
   border-top:2px solid var(--brand);
   padding-top:6px;
   font-size:var(--fs-body);
-  color:#6E7484;
+  color:var(--muted);
 }
 .nav span{padding-right:11px;margin-right:11px;border-right:1px solid var(--line);white-space:nowrap;}
 .nav span:last-child{border-right:none;}
 .nav .on{color:var(--accent);font-weight:700;}
-.pageno{position:absolute;right:40px;bottom:11px;padding-top:6px;padding-left:10px;font-size:var(--fs-body);color:#6E7484;background:var(--paper);}
+.pageno{position:absolute;right:40px;bottom:11px;padding-top:6px;padding-left:10px;font-size:var(--fs-body);color:var(--muted);background:var(--paper);}
 
 .body{flex:1;min-height:0;overflow:hidden;}
 
 .row{display:flex;gap:11px;}
 .col{flex:1;min-width:0;}
 .card{
-  background:var(--quiet-bg);
+  background:var(--quiet);
   border:1px solid var(--line);
   border-radius:8px;
   padding:9px 11px;
 }
-.card.pink{background:var(--pink-bg);border-color:var(--brand);border-width:2px;}
-.card.warm{background:var(--warm-bg);border-color:var(--warm);}
+.card.pink{background:var(--tint-a);border-color:var(--brand);border-width:2px;}
+.card.warm{background:var(--tint-b);border-color:var(--alt);}
 .card h3{
   margin:0 0 5px;font-size:var(--fs-body);font-weight:700;
   letter-spacing:.03em;text-transform:uppercase;color:var(--accent);
 }
-.card.warm h3{color:var(--warm);}
+.card.warm h3{color:var(--alt);}
 .card p{margin:0 0 5px;}
 .card p:last-child{margin-bottom:0;}
 
@@ -123,12 +124,12 @@ td.v{font-weight:700;white-space:nowrap;}
 .tier{border-left:4px solid var(--line);padding-left:10px;margin-bottom:3px;}
 .tier b{text-transform:uppercase;letter-spacing:.04em;}
 .tier.ours{border-left-color:var(--brand);}
-.tier.survey{border-left-color:var(--warm);}
-.tier.cited{border-left-color:#4A6FA5;}
+.tier.survey{border-left-color:var(--alt);}
+.tier.cited{border-left-color:var(--muted);}
 
 blockquote{
   margin:0;padding:9px 13px;
-  background:var(--pink-bg);
+  background:var(--tint-a);
   border-left:5px solid var(--brand);
   border-radius:0 6px 6px 0;
 }
@@ -144,15 +145,15 @@ a{color:var(--accent);}
   padding:7px 8px;background:var(--paper);
   display:flex;flex-direction:column;
 }
-.step.key{border-color:var(--brand);border-width:2.5px;background:var(--pink-bg);}
-.step.quiet{background:var(--quiet-bg);}
+.step.key{border-color:var(--brand);border-width:2.5px;background:var(--tint-a);}
+.step.quiet{background:var(--quiet);}
 .step b{display:block;color:var(--accent);}
 .step.quiet b{color:var(--muted);}
 .step span{display:block;color:var(--muted);line-height:1.22;}
 .step .n{margin-top:auto;padding-top:4px;font-weight:700;color:var(--ink);line-height:1.15;}
 .arrow{display:flex;align-items:center;color:var(--brand);padding:0 5px;font-weight:700;}
 
-.tiegroup{border:2.5px solid var(--brand);border-radius:9px;background:var(--pink-bg);padding:11px 14px;}
+.tiegroup{border:2.5px solid var(--brand);border-radius:9px;background:var(--tint-a);padding:11px 14px;}
 .tiegroup .four{display:flex;gap:14px;}
 .tiegroup .four div{flex:1;}
 .vs{border:2px dashed var(--line);border-radius:9px;padding:11px 14px;background:var(--paper);}
@@ -167,21 +168,21 @@ a{color:var(--accent);}
 .phead{display:flex;align-items:center;gap:9px;margin-bottom:6px;}
 .phead .who b{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.03em;}
 .phead .who span{display:block;color:var(--muted);}
-.pq{margin-top:auto;padding:6px 9px;border:2px dashed var(--brand);border-radius:6px;background:var(--pink-bg);font-style:italic;}
+.pq{margin-top:auto;padding:6px 9px;border:2px dashed var(--brand);border-radius:6px;background:var(--tint-a);font-style:italic;}
 .pq span{font-style:normal;color:var(--muted);}
 
 .canvas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
 .canvas .card{border-style:dashed;border-width:2px;border-color:var(--brand);background:var(--paper);}
-.canvas .card.fill{background:var(--pink-bg);}
+.canvas .card.fill{background:var(--tint-a);}
 
 .shell{
   border:2px dashed var(--line);border-radius:9px;
-  background:repeating-linear-gradient(135deg,#FAFAFB,#FAFAFB 12px,#F2F3F5 12px,#F2F3F5 24px);
+  background:repeating-linear-gradient(135deg,var(--paper),var(--paper) 12px,var(--quiet) 12px,var(--quiet) 24px);
   padding:13px 15px;
   flex:1;display:flex;flex-direction:column;gap:9px;
 }
 .shell .tag{
-  display:inline-block;background:var(--warm);color:#fff;
+  display:inline-block;background:var(--alt);color:#fff;
   padding:2px 9px;border-radius:4px;font-weight:700;
   letter-spacing:.05em;text-transform:uppercase;
 }
@@ -362,8 +363,8 @@ a{color:var(--accent);}
         <table>
           <tr><th style="width:29%">What the comments said</th><th style="width:44%">What the 19 people said</th><th>Verdict</th></tr>
           <tr><td>Fit and "how will it look on me" really do stop people</td><td><strong>12 of 19</strong> ticked one of the two; <strong>8 of 19</strong> picked one as what mattered most</td><td class="v" style="color:var(--accent)">Confirmed</td></tr>
-          <tr><td>Price is a small reason — 3.1%</td><td>Money wins when we ask an <em>open question</em> (9 of 17), but drops to <strong>2 of 19</strong> when people choose from a list</td><td class="v" style="color:var(--warm)">Refined</td></tr>
-          <tr><td>Waiting for the right occasion is almost never mentioned</td><td><strong>3 of 17</strong> raised weather or an event without being asked</td><td class="v" style="color:var(--warm)">We missed it</td></tr>
+          <tr><td>Price is a small reason — 3.1%</td><td>Money wins when we ask an <em>open question</em> (9 of 17), but drops to <strong>2 of 19</strong> when people choose from a list</td><td class="v" style="color:var(--alt)">Refined</td></tr>
+          <tr><td>Waiting for the right occasion is almost never mentioned</td><td><strong>3 of 17</strong> raised weather or an event without being asked</td><td class="v" style="color:var(--alt)">We missed it</td></tr>
           <tr><td>There is no single reason everyone shares</td><td>Correct — people ranked the reasons very differently from one another</td><td class="v" style="color:var(--accent)">Confirmed</td></tr>
           <tr><td>Maybe it's trust in Myntra, not the product</td><td>A form can't answer that. We left it open rather than guess</td><td class="v" style="color:var(--muted)">Can't tell</td></tr>
         </table>
@@ -420,7 +421,7 @@ a{color:var(--accent);}
     <div class="row">
       <div class="persona">
         <div class="phead">
-          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#F13AB1"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="#29303E"/><circle cx="26" cy="18" r="1.4" fill="#29303E"/><path d="M20 22.5c1.6 1.4 4.4 1.4 6 0" stroke="#29303E" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--brand)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M20 22.5c1.6 1.4 4.4 1.4 6 0" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
           <div class="who"><b>Priya · the photo hunter</b><span><strong>14 of 19</strong> — the most common</span></div>
         </div>
         <p>Scrolls past the brand's photos to find pictures from real buyers, looking for someone her size wearing it.</p>
@@ -428,7 +429,7 @@ a{color:var(--accent);}
       </div>
       <div class="persona">
         <div class="phead">
-          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#F05524"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="#29303E"/><circle cx="26" cy="18" r="1.4" fill="#29303E"/><path d="M20 22.5h6" stroke="#29303E" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--alt)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M20 22.5h6" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
           <div class="who"><b>Aditya · the size-map keeper</b><span><strong>8 of 19</strong> track size across brands</span></div>
         </div>
         <p>Carries a private size chart in his head — <em>large in this brand, medium in that one</em> — because the label can't be trusted.</p>
@@ -436,7 +437,7 @@ a{color:var(--accent);}
       </div>
       <div class="persona">
         <div class="phead">
-          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#9F163C"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="#29303E"/><circle cx="26" cy="18" r="1.4" fill="#29303E"/><path d="M19.5 21.5c1.8 2 6.2 2 8 0" stroke="#29303E" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--accent)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M19.5 21.5c1.8 2 6.2 2 8 0" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
           <div class="who"><b>Neha · the two-sizes orderer</b><span><strong>5 of 19</strong> buy both, send one back</span></div>
         </div>
         <p>Uses the return policy as a fitting room — orders more than she wants, keeps what fits, and pays for it in hassle.</p>

@@ -6,28 +6,33 @@
 <style>
 /* Same page and font rules as deck.html: 1280x720 = 13.333in x 7.5in, and
    --fs-body 18.67px IS 14pt at that size. Nothing goes below it.
-   Same Myntra palette; used at full strength here rather than as tints. */
+   PALETTE — swappable. The colours below are one of four blocks in
+   deck/palettes.css, which also carries the contract every palette must clear:
+   --ink, --muted and --accent must reach 4.5 contrast on the page and on every
+   tint; --brand and --alt must reach 3.0; and --accent and --alt must stay 0.30
+   apart under simulated colour blindness. To change the look, copy another
+   block from palettes.css over the colour half of :root below and run
+   python3 deck/check-deck.py — it proves the contract rather than trusting it.
+   The --fs-* tokens are type, not palette, and must not change. */
 :root{
   --fs-body: 18.67px;      /* 14pt floor */
   --fs-title: 33.33px;     /* 25pt */
   --fs-huge: 64px;         /* 48pt */
   --fs-stat: 44px;         /* 33pt */
 
-  --ink:#29303E;
-  --muted:#5A6070;
-  --accent:#9F163C;
-  --brand:#F13AB1;
-  --warm:#F05524;
-  --sun:#FD913C;
-
-  --pink-bg:#FDEBF7;
-  --warm-bg:#FFF1E6;
-  --quiet-bg:#F2F3F5;
-  --line:#D3D6DE;
-  --paper:#FFFFFF;
+  --ink:#1A1D23;
+  --muted:#545A66;
+  --accent:#0F5C6B;
+  --brand:#1C7C8C;
+  --alt:#8A5A1F;
+  --paper:#FBFAF8;
+  --tint-a:#E7F1F2;
+  --tint-b:#F7F0E4;
+  --quiet:#F1F0ED;
+  --line:#D8D5CF;
 }
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;background:#5A6070;}
+html,body{margin:0;padding:0;background:#6B6F78;}
 body{
   font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
   font-size:var(--fs-body);line-height:1.3;color:var(--ink);
@@ -38,9 +43,9 @@ body{
   margin:24px auto;padding:26px 44px 40px;overflow:hidden;
   display:flex;flex-direction:column;
 }
-.slide.tint{background:var(--pink-bg);}
+.slide.tint{background:var(--tint-a);}
 .slide.tint .card{background:rgba(255,255,255,.82);}
-.slide.warmtint{background:var(--warm-bg);}
+.slide.warmtint{background:var(--tint-b);}
 .slide.warmtint .card{background:rgba(255,255,255,.82);}
 
 .kicker{
@@ -48,7 +53,7 @@ body{
   padding:3px 12px;border-radius:20px;font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px;
 }
-.kicker.orange{background:var(--warm);}
+.kicker.orange{background:var(--alt);}
 h1{
   font-size:var(--fs-title);line-height:1.14;font-weight:700;
   margin:0 0 12px;max-width:1160px;letter-spacing:-.015em;
@@ -64,12 +69,12 @@ h1 em{font-style:normal;color:var(--accent);}
   padding:11px 13px;
 }
 .card.brand{border-color:var(--brand);}
-.card.warm{border-color:var(--warm);}
+.card.warm{border-color:var(--alt);}
 .card h3{
   margin:0 0 6px;font-size:var(--fs-body);font-weight:700;
   text-transform:uppercase;letter-spacing:.04em;color:var(--accent);
 }
-.card.warm h3{color:var(--warm);}
+.card.warm h3{color:var(--alt);}
 .card p{margin:0 0 6px;}
 .card p:last-child{margin-bottom:0;}
 
@@ -82,12 +87,12 @@ h1 em{font-style:normal;color:var(--accent);}
 .nav{
   position:absolute;left:44px;right:44px;bottom:12px;
   display:flex;align-items:center;border-top:3px solid var(--brand);
-  padding-top:6px;color:#6E7484;
+  padding-top:6px;color:var(--muted);
 }
 .nav span{padding-right:11px;margin-right:11px;border-right:1px solid var(--line);white-space:nowrap;}
 .nav span:last-child{border-right:none;}
 .nav .on{color:var(--accent);font-weight:700;}
-.pageno{position:absolute;right:44px;bottom:12px;padding:6px 0 0 10px;color:#6E7484;}
+.pageno{position:absolute;right:44px;bottom:12px;padding:6px 0 0 10px;color:var(--muted);}
 .slide.tint .pageno,.slide.warmtint .pageno{background:transparent;}
 
 /* journey strip */
@@ -96,7 +101,7 @@ h1 em{font-style:normal;color:var(--accent);}
   flex:1;border:2px solid var(--line);border-radius:12px;background:var(--paper);
   padding:9px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;
 }
-.beat.stop{border-color:var(--brand);border-width:3px;background:var(--pink-bg);}
+.beat.stop{border-color:var(--brand);border-width:3px;background:var(--tint-a);}
 .beat b{color:var(--accent);}
 .beat span{color:var(--muted);line-height:1.22;}
 .gap{display:flex;align-items:center;color:var(--brand);font-weight:700;padding:0 6px;font-size:26px;}
@@ -109,18 +114,18 @@ h1 em{font-style:normal;color:var(--accent);}
 .phead{display:flex;align-items:center;gap:10px;margin-bottom:7px;}
 .phead b{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.03em;}
 .phead span{display:block;color:var(--muted);}
-.pq{margin-top:auto;padding:8px 10px;border:2px dashed var(--brand);border-radius:8px;background:var(--pink-bg);font-style:italic;}
+.pq{margin-top:auto;padding:8px 10px;border:2px dashed var(--brand);border-radius:8px;background:var(--tint-a);font-style:italic;}
 .pq span{font-style:normal;color:var(--muted);}
 
 .canvas{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
 .canvas .card{border-style:dashed;border-color:var(--brand);}
 
 .shell{
-  border:3px dashed var(--brand);border-radius:14px;background:var(--pink-bg);
+  border:3px dashed var(--brand);border-radius:14px;background:var(--tint-a);
   padding:15px 17px;flex:1;display:flex;flex-direction:column;gap:11px;
 }
 .shell .tag{
-  display:inline-block;background:var(--warm);color:#fff;padding:3px 12px;
+  display:inline-block;background:var(--alt);color:#fff;padding:3px 12px;
   border-radius:20px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
 }
 
@@ -157,7 +162,7 @@ h1 em{font-style:normal;color:var(--accent);}
     </div>
 
     <div class="row">
-      <div class="col card brand" style="background:var(--pink-bg);">
+      <div class="col card brand" style="background:var(--tint-a);">
         <h3>Step 4 is the whole story</h3>
         <p><span class="stat">148 of 191</span></p>
         <p class="cap">Nearly four in five of the problems shoppers wrote about are about <strong>not being sure</strong>. Not price. Not checkout.</p>
@@ -309,23 +314,23 @@ h1 em{font-style:normal;color:var(--accent);}
     <div class="row">
       <div class="persona">
         <div class="phead">
-          <svg width="50" height="50" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#F13AB1"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="#29303E"/><circle cx="26" cy="18" r="1.4" fill="#29303E"/><path d="M20 22.5c1.6 1.4 4.4 1.4 6 0" stroke="#29303E" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <svg width="50" height="50" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--brand)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M20 22.5c1.6 1.4 4.4 1.4 6 0" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
           <div><b>Priya · the photo hunter</b><span><strong>14 of 19</strong> — the most common of all</span></div>
         </div>
         <p>Scrolls straight past the brand's photos, hunting for pictures from real buyers — someone her size, actually wearing it.</p>
         <p class="pq">“Got to know about the quality through reviews… found something else, forgot about the product altogether.” <span>— R17</span></p>
       </div>
-      <div class="persona" style="border-color:var(--warm);">
+      <div class="persona" style="border-color:var(--alt);">
         <div class="phead">
-          <svg width="50" height="50" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#F05524"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="#29303E"/><circle cx="26" cy="18" r="1.4" fill="#29303E"/><path d="M20 22.5h6" stroke="#29303E" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <svg width="50" height="50" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--alt)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M20 22.5h6" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
           <div><b>Aditya · the size-map keeper</b><span><strong>8 of 19</strong> track their size across brands</span></div>
         </div>
         <p>Keeps a private size chart in his head — <em>large in this brand, medium in that one</em> — because the label on its own can't be trusted.</p>
-        <p class="pq" style="border-color:var(--warm);background:var(--warm-bg);">“I also check my size, because sometimes I buy my actual size but it still comes loose on me.” <span>— R13</span></p>
+        <p class="pq" style="border-color:var(--alt);background:var(--tint-b);">“I also check my size, because sometimes I buy my actual size but it still comes loose on me.” <span>— R13</span></p>
       </div>
       <div class="persona" style="border-color:var(--accent);">
         <div class="phead">
-          <svg width="50" height="50" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#9F163C"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="#29303E"/><circle cx="26" cy="18" r="1.4" fill="#29303E"/><path d="M19.5 21.5c1.8 2 6.2 2 8 0" stroke="#29303E" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <svg width="50" height="50" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--accent)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M19.5 21.5c1.8 2 6.2 2 8 0" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
           <div><b>Neha · the two-sizes orderer</b><span><strong>5 of 19</strong> buy both and send one back</span></div>
         </div>
         <p>Uses the return policy as a fitting room. Orders more than she wants, keeps what fits — and pays for it in hassle every time.</p>

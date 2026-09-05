@@ -1,0 +1,136 @@
+/* ===========================================================================
+   PALETTES — drop-in :root blocks for deck.html and deck-playful.html
+   ===========================================================================
+
+   THE CONTRACT. A palette is valid if it clears all of this. deck/check-deck.py
+   reads the :root block out of each deck and proves it, so a swapped palette is
+   verified rather than assumed.
+
+   TOKEN      USED FOR                                          MUST CLEAR
+   --ink      all body text                                     4.5 on paper + every tint
+   --muted    secondary text, captions, footnotes               4.5 on paper + every tint
+   --accent   accent TEXT at body size: card headings, key      4.5 on paper + every tint
+              figures, links
+   --brand    big numbers, borders, fills, pills                3.0 (and white-on-brand 3.0
+                                                                if white text sits on it)
+   --alt      the second heading colour                         3.0
+   --paper    the page                                          --ink clears 4.5 on it
+   --tint-a   primary tinted panel (accent family)              --ink clears 4.5 on it
+   --tint-b   secondary tinted panel (alt family)               --ink clears 4.5 on it
+   --quiet    neutral panel                                     --ink clears 4.5 on it
+   --line     hairlines and card borders                        decorative, no bar
+
+   PLUS: --accent and --alt must stay >= 0.30 apart under simulated deuteranopia
+   and protanopia, so the two hues are still tellable apart by a colour-blind
+   reader. Colour never carries meaning alone in these decks — every coloured
+   element also has a word on it — but this stops the design leaning on a
+   distinction some readers cannot see.
+
+   TO SWAP: copy one block below over the :root block at the top of
+   deck/deck.html and deck/deck-playful.html, keep the --fs-* lines as they are,
+   then run  python3 deck/check-deck.py
+
+   The --fs-* type tokens are NOT part of the palette and must never change:
+   --fs-body 18.67px is exactly 14pt on a 13.333in x 7.5in page.
+--------------------------------------------------------------------------- */
+
+
+/* ---------------------------------------------------------------------------
+   1. EDITORIAL NEUTRAL  — the default. Strongest on the colour-blind test.
+   Reads like a research document; lets the numbers carry the slide.
+   Worst contrast on any background: ink 14.7 · muted 6.0 · accent 6.6
+                                     brand 4.2 · alt 5.1
+   Colour-blind separation (accent vs alt): 0.48 deuteranopia / 0.44 protanopia.
+   Teal against bronze sits on the blue-yellow axis — the axis red-green colour
+   blindness leaves intact — which is why it scores highest here.
+--------------------------------------------------------------------------- */
+:root{
+  --ink:#1A1D23;
+  --muted:#545A66;
+  --accent:#0F5C6B;
+  --brand:#1C7C8C;
+  --alt:#8A5A1F;
+  --paper:#FBFAF8;
+  --tint-a:#E7F1F2;
+  --tint-b:#F7F0E4;
+  --quiet:#F1F0ED;
+  --line:#D8D5CF;
+}
+
+
+/* ---------------------------------------------------------------------------
+   2. COOL PROFESSIONAL — the familiar enterprise-deck look, no fashion cue.
+   Worst contrast: ink 13.4 · muted 5.6 · accent 8.9 · brand 5.9 · alt 5.1
+   Colour-blind separation: 0.50 / 0.51.
+
+   ONE CORRECTION WORTH KNOWING. The obvious second accent here was teal, and it
+   fails: indigo against teal scores only 0.17 under deuteranopia — worse than
+   the Myntra pair this replaced. Bronze takes it to 0.50, three times better,
+   and the palette still reads cool overall.
+--------------------------------------------------------------------------- */
+/*
+:root{
+  --ink:#1F2430;
+  --muted:#565E6E;
+  --accent:#29388C;
+  --brand:#3F51B5;
+  --alt:#8A5A1F;
+  --paper:#FFFFFF;
+  --tint-a:#ECEEF8;
+  --tint-b:#F5EFE3;
+  --quiet:#F1F2F5;
+  --line:#D2D6DE;
+}
+*/
+
+
+/* ---------------------------------------------------------------------------
+   3. MONO + ONE COLOUR — hardest to get wrong. Black, white and greys, with a
+   single strong accent used only where the eye should go. Prints correctly in
+   black and white.
+   Worst contrast: ink 16.5 · muted 7.4 · accent 6.9 · brand 4.4 · alt 7.4
+   Colour-blind separation: 0.44 / 0.34, with a lightness gap of 0.245 — the
+   widest of the four, because the second "colour" is simply grey.
+--------------------------------------------------------------------------- */
+/*
+:root{
+  --ink:#111111;
+  --muted:#4D4D4D;
+  --accent:#A3122B;
+  --brand:#D91E3C;
+  --alt:#4D4D4D;
+  --paper:#FFFFFF;
+  --tint-a:#FCECEF;
+  --tint-b:#F2F2F2;
+  --quiet:#F5F5F5;
+  --line:#CFCFCF;
+}
+*/
+
+
+/* ---------------------------------------------------------------------------
+   4. MYNTRA BRAND — kept so the decision stays reversible. NOT the default.
+   Midnight #29303E is Myntra's lettering colour; Maroon #9F163C carries accent
+   text because it passes at body size; Spicy Pink #F13AB1 and Flamingo #F05524
+   are 3.5 and 3.15 respectively.
+
+   THE DIFFERENCE THAT MATTERS: this is the only one of the four where a colour
+   needs the large-text exemption. Its brand pink cannot carry body-size text at
+   all — it clears 3.0 but not 4.5 — so --brand is restricted to bold headings,
+   big numbers and borders. The other three palettes have no such restriction.
+   Colour-blind separation is also the weakest of the four, 0.36 / 0.40.
+--------------------------------------------------------------------------- */
+/*
+:root{
+  --ink:#29303E;
+  --muted:#5A6070;
+  --accent:#9F163C;
+  --brand:#F13AB1;
+  --alt:#F05524;
+  --paper:#FFFFFF;
+  --tint-a:#FDEBF7;
+  --tint-b:#FFF1E6;
+  --quiet:#F2F3F5;
+  --line:#D3D6DE;
+}
+*/

@@ -50,35 +50,74 @@ def contrast(a, b):
     return (hi + .05) / (lo + .05)
 
 
-# Myntra's palette, and the only place each colour is allowed to be used.
-# "body" must clear 4.5; "bold" is heading/large text and only needs 3.0.
-PALETTE = [
-    ("Midnight ink on white", "#29303E", "#FFFFFF", "body"),
-    ("Midnight ink on pink tint", "#29303E", "#FDEBF7", "body"),
-    ("Midnight ink on warm tint", "#29303E", "#FFF1E6", "body"),
-    ("Midnight ink on grey tint", "#29303E", "#F2F3F5", "body"),
-    ("Maroon accent on white", "#9F163C", "#FFFFFF", "body"),
-    ("Maroon accent on pink tint", "#9F163C", "#FDEBF7", "body"),
-    ("Muted grey on grey tint", "#5A6070", "#F2F3F5", "body"),
-    ("Nav grey on white", "#6E7484", "#FFFFFF", "body"),
-    ("Flamingo heading on warm tint", "#F05524", "#FFF1E6", "bold"),
-    # Playful deck only: the section pill is white on brand pink. Bold 14pt
-    # counts as large text, so it needs 3.0, not 4.5.
-    ("White pill text on brand pink", "#FFFFFF", "#F13AB1", "bold"),
-    ("White pill text on Flamingo", "#FFFFFF", "#F05524", "bold"),
-]
+# --- the palette contract -------------------------------------------------
+# Roles, and the contrast each must clear. See deck/palettes.css for the four
+# palettes and the full explanation.
+NEEDS = {"ink": 4.5, "muted": 4.5, "accent": 4.5, "brand": 3.0, "alt": 3.0}
+SURFACES = ["paper", "tint-a", "tint-b", "quiet"]
+CB_MIN = 0.30   # accent vs alt, under simulated colour blindness
 
 
-def check_palette():
+def read_palette(html):
+    """Pull the colour half of the :root block out of a deck."""
+    root = re.search(r":root\{(.*?)\n\}", html, re.S)
+    if not root:
+        return {}
+    return {m.group(1): m.group(2)
+            for m in re.finditer(r"--([a-z-]+)\s*:\s*(#[0-9A-Fa-f]{6})", root.group(1))}
+
+
+def simulate(rgb, kind):
+    """Rough deuteranopia / protanopia simulation, enough to catch a clash."""
+    r, g, b = rgb
+    if kind == "deuteranopia":
+        return (0.625 * r + 0.375 * g, 0.70 * r + 0.30 * g, 0.30 * g + 0.70 * b)
+    return (0.567 * r + 0.433 * g, 0.558 * r + 0.442 * g, 0.242 * g + 0.758 * b)
+
+
+def _rgb(hexcode):
+    h = hexcode.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def check_palette(deck, html):
+    """Prove the palette contract holds for one deck."""
     bad = []
-    print("\n=== palette ===")
-    for name, fg, bg, kind in PALETTE:
-        c = contrast(fg, bg)
-        need = 4.5 if kind == "body" else 3.0
-        ok = c >= need
-        print(f"  {name:32} {c:5.2f}  need {need}  {'ok' if ok else 'LOW'}")
+    pal = read_palette(html)
+    missing = [k for k in list(NEEDS) + SURFACES if k not in pal]
+    if missing:
+        return [f"{deck.name}: palette is missing {', '.join(missing)}"]
+
+    print(f"\n=== palette · {deck.name} ===")
+    for role, need in NEEDS.items():
+        worst, where = 99, ""
+        for surf in SURFACES:
+            c = contrast(pal[role], pal[surf])
+            if c < worst:
+                worst, where = c, surf
+        ok = worst >= need
+        print(f"  --{role:<7} {pal[role]}  worst {worst:5.2f} on {where:<7} "
+              f"need {need}  {'ok' if ok else 'LOW'}")
         if not ok:
-            bad.append(f"{name} is {c:.2f}, below {need}")
+            bad.append(f"{deck.name}: --{role} is {worst:.2f} on {where}, below {need}")
+
+    # White text sits on --brand in the pill and the solid cards.
+    c = contrast("#FFFFFF", pal["brand"])
+    print(f"  white on --brand         {c:5.2f}          need 3.0  "
+          f"{'ok' if c >= 3.0 else 'LOW'}")
+    if c < 3.0:
+        bad.append(f"{deck.name}: white on --brand is {c:.2f}, below 3.0")
+
+    # The two accent hues must stay tellable apart for a colour-blind reader.
+    for kind in ("deuteranopia", "protanopia"):
+        a = simulate(_rgb(pal["accent"]), kind)
+        b = simulate(_rgb(pal["alt"]), kind)
+        d = sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+        print(f"  accent vs alt, {kind:<12} {d:5.2f}          need {CB_MIN}  "
+              f"{'ok' if d >= CB_MIN else 'LOW'}")
+        if d < CB_MIN:
+            bad.append(f"{deck.name}: --accent and --alt are only {d:.2f} apart "
+                       f"under {kind}, below {CB_MIN}")
     return bad
 
 
@@ -167,7 +206,9 @@ def check(deck: Path) -> bool:
 
 
 ok = all([check(d) for d in DECKS])
-palette_bad = check_palette()
+palette_bad = []
+for d in DECKS:
+    palette_bad += check_palette(d, d.read_text(encoding="utf-8"))
 for b in palette_bad:
     print(f"  x {b}")
 
