@@ -72,6 +72,17 @@ Apply this section when working with HTML, JSX, TSX, CSS or anything under `prot
 - Use the `ui-ux-pro-max` skill before designing or building a shareable page.
 - After building, state in one line how to open and view it.
 
+## Deck work
+
+- Read `deck/deck-plan.md` before touching either deck — it is the self-contained build spec.
+- Max 10 slides, and every title states the slide's key message, not its section name.
+- Font 14 is the body-text floor: nothing below 18.67px (= 14pt on a 13.333in × 7.5in page), in a stylesheet or an inline style.
+- Never put the fellow's name, or a GitHub link, anywhere in a deck.
+- Write for a reader who is not in the research: lead with the plain sentence, move the method to a footnote line — never delete it.
+- Take colours only from a `:root` block that clears the palette contract in `deck/palettes.css`; never hardcode a hex outside it.
+- Run `python3 deck/check-deck.py` after any deck change, then render to PDF and look at every page — slides clip silently.
+- Never invent a number, quote or persona detail; if a figure is not in `deck/deck-plan.md` §8, say so instead of guessing.
+
 ## Specialist agent methodology gate
 
 - Project-scoped Codex agents live in `.codex/agents/`; Claude Code agents remain in `.claude/agents/`.
@@ -89,5 +100,5 @@ Apply this section when working with HTML, JSX, TSX, CSS or anything under `prot
 - Propose the exact one-line rule and wait for yes/no approval before writing it.
 - Keep each rule checkable and avoid near-duplicates or contradictions.
 - Mirror approved project-wide changes in both `AGENTS.md` and `CLAUDE.md`.
-- Mirror approved data- or prototype-specific changes in this file and the matching file under `.claude/rules/`.
+- Mirror approved data-, prototype- or deck-specific changes in this file and the matching file under `.claude/rules/`.
 - Put multi-step procedures in an agent or skill, not in this rulebook.

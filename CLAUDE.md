@@ -49,6 +49,7 @@ Kaustubh is a Product Manager working on a NextLeap graduation project (case stu
 - Deliverables are PM artefacts for a hiring panel/mentor — writing quality counts as much as correctness.
 - Project context (problem, scope, constraints, open questions) lives in `docs/context.md` — read it before any substantive project work.
 - Plain-English definitions live in `docs/glossary.md` — read it if a term here is unclear.
+- Deck rules live in `.claude/rules/deck.md`; the full build spec is `deck/deck-plan.md` — read it before touching `deck/`.
 
 ## Working agreements
 

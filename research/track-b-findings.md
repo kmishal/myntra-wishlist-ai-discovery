@@ -251,3 +251,46 @@ published evidence is genuinely split, and Stage 8 must instrument it rather tha
 - **The single best-matched study is a lead, not a finding** (Gallino & Moreno), purely on an unobtainable sample size. That is the bar working as designed, and it is also the bar costing us the most useful source in this pass.
 - **The diagnosis is corroborated; the fix is not.** External research agrees that fit doubt is an information problem and that the answers are visualisation and other buyers. It does **not** agree that a fit tool reduces returns — one large-sample study finds the opposite.
 - **Nothing found addresses "how it will look on me"** as distinct from "will it fit" — the appearance half of our chosen problem has no external support at all.
+
+---
+
+## Market context — scale, share and category conditions *(added 4 September 2026)*
+
+**Why this section exists, and what it is not.** Everything above answers a spec question about
+shopper behaviour. This section does not. It was added for one purpose: the deck needs to open
+by saying what Myntra is and why this problem is worth solving now, and nothing in the repo
+carried a single business number. These are **Tier 3 — cited research**, exactly like the rest of
+this file. **No figure here may be blended with our own counts, and none of them is evidence for
+the problem.** They set the stage; they do not carry the argument.
+
+### [Context] Myntra is profitable and growing — FY25 revenue ₹6,042.7 Cr, up 18%, with net profit up roughly 18x to ₹548.3 Cr
+
+- **Source:** Entrackr — [Myntra profit zooms 18X to Rs 548 Cr in FY25](https://entrackr.com/fintrackr/myntra-profit-zooms-18x-to-rs-548-cr-in-fy25-10452797); corroborated by [Business Standard](https://www.business-standard.com/companies/start-ups/myntra-net-profit-jumps-18-fold-as-fashion-ecommerce-gains-momentum-125091601670_1.html) and [Medianama](https://www.medianama.com/2025/10/223-flipkart-fy25-losses-myntra-profit-growth-earnings-report-ipo/)
+- **Sample & method:** Not a survey — consolidated financial statements filed with the Registrar of Companies (RoC), read and reported by Entrackr. Revenue from operations ₹6,042.7 Cr in FY25 against ₹5,121.8 Cr in FY24; net profit ₹548.3 Cr against ₹31 Cr in FY24 and a ₹782 Cr loss in FY23. Revenue split: logistics 48.3% (₹2,918.9 Cr), marketplace services 34% (₹2,051.8 Cr), advertising ₹914.5 Cr (+28%).
+- **Date:** FY ending March 2025; reported September–October 2025
+- **Transfer note:** This is an audited statutory filing, so the numbers are firm — but they describe the *company*, not the wishlist. Nothing here says anything about saved items converting. Its only use in the deck is the "why now" argument: **the company is past the growth-at-any-cost phase and into margin discipline, which makes a retention/conversion lever on demand it already has more attractive than buying new demand.** That inference is ours, and it is an inference, not a reported finding.
+- **Answers:** none of the ten spec questions. Deck context only.
+
+### [Context] Myntra is the largest online fashion marketplace in India by transaction share — more than 45%, against AJIO at 27.62% — with 90 million monthly active app users
+
+- **Source:** Sensor Tower, *State of eCommerce 2026*, reported via [DFU Publications](https://www.dfupublications.com/index.php/news/retail/india-s-online-fashion-market-outpaces-global-peers-on-web-traffic-growth)
+- **Sample & method:** App and web measurement panel data from Sensor Tower's commercial e-commerce tracker. The article reports Myntra at "more than 45 per cent of marketplace transactions" and AJIO at "27.62 per cent," Myntra at "90 million monthly active app users in March 2026," and a Myntra repeat purchase rate of "51.79 per cent" in Q1 2026. **The underlying panel size and methodology are not disclosed in the accessible article** — Sensor Tower's full report is commercial.
+- **Date:** Figures Q1 2026 / March 2026; article 24 July 2026
+- **Transfer note:** Panel-based measurement estimates, not company-reported figures, and the method is behind a paywall — so treat the decimal places as false precision and quote these as approximate. They are India-specific and current, which is why they are recorded despite the method gap. **Do not present the 45% and 27.62% as a like-for-like market-share table** — the article does not establish that they are measured on the same base.
+- **Answers:** none. Deck context only.
+
+### [Context] India's online fashion traffic nearly doubled year on year — 1.4 billion monthly visits in Q1 2026, up 98.3%
+
+- **Source:** Sensor Tower, *State of eCommerce 2026*, via [DFU Publications](https://www.dfupublications.com/index.php/news/retail/india-s-online-fashion-market-outpaces-global-peers-on-web-traffic-growth)
+- **Sample & method:** Same commercial panel as the finding above; India fashion websites reached 1.4 billion monthly visits in Q1 2026, against 9.2 billion globally.
+- **Date:** Q1 2026; article 24 July 2026
+- **Transfer note:** Traffic, not transactions — a visit is not a purchase and certainly not a save. Useful for one claim only: **the demand side is not the constraint.** Growth of that size makes conversion of existing intent the interesting lever, which is the deck's opening argument.
+- **Answers:** none. Deck context only.
+
+### [Context] Fashion is India's highest-return e-commerce category, and size and fit is the most-cited cause of those returns
+
+- **Source:** Aggregated in [First Resort — *Fashion E-commerce Returns & RTO in India 2026*](https://www.firstresort.in/blogs/research/fashion-ecommerce-returns-rto-india-2026), which attributes each figure to a named primary source: **GoKwik** (fashion/apparel returns 25–40%, the highest of any category; RTO averaging 23.18% across 180M+ shoppers), **Pragma** (fashion and footwear 30–35% against a ~17% all-category average; 67–73% of Indian customers select a size by guesswork rather than measurement), **Unicommerce** (RTO 39.2% at the November 2025 festive peak, falling to 21.0% by March 2026), and **Coresight Research** (53% of apparel returns caused by size and fit).
+- **Sample & method:** **This is an aggregator, not a primary study.** Each figure's own sample and method sits with the named firm and was not independently verified in this pass. GoKwik's base (180M+ shoppers) is the only one stated. The others are quoted without a disclosed base.
+- **Date:** Article 15 August 2026; underlying figures span FY23–FY26
+- **Transfer note:** Two warnings, both load-bearing. **(1)** These are commercial vendor figures, mostly from companies selling returns-reduction products, so treat direction as informative and magnitude as marketing. **(2)** **This must never be used to promise a returns reduction.** Decision F2 stands on a 496,365-item study finding that size-finder users returned *more*, not fewer — a high return rate is context for why fit doubt is real, not evidence that our solution will lower it. Any deck sentence that puts these numbers next to our solution has broken F2.
+- **Answers:** none directly; adjacent to Q-fit as external corroboration that fit doubt is a live, category-wide problem in India specifically — the only India-based support the desk research has found for it.

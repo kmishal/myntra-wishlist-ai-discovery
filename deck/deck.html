@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saved, Not Bought</title>
+<style>
+/* ---------------------------------------------------------------------------
+   SLIDE GEOMETRY AND THE FONT-14 RULE
+   The slide is 13.333in x 7.5in — the standard 16:9 deck page. At 96dpi that
+   is 1280 x 720 px, so 1pt = 1.3333px on this canvas.
+   The brief requires font size 14. --fs-body is therefore 18.67px, which IS
+   14pt at this page size. NOTHING on any slide is smaller than --fs-body.
+
+   PALETTE — swappable. The colours below are one of four blocks in
+   deck/palettes.css, which also carries the contract every palette must clear:
+   --ink, --muted and --accent must reach 4.5 contrast on the page and on every
+   tint; --brand and --alt must reach 3.0; and --accent and --alt must stay 0.30
+   apart under simulated colour blindness. To change the look, copy another
+   block from palettes.css over the colour half of :root below and run
+   python3 deck/check-deck.py — it proves the contract rather than trusting it.
+   The --fs-* tokens are type, not palette, and must not change.
+--------------------------------------------------------------------------- */
+:root{
+  --fs-body: 18.67px;      /* 14pt — the floor. Never go below this. */
+  --fs-title: 26.67px;     /* 20pt */
+  --fs-stat: 42.67px;      /* 32pt */
+  --fs-stat-sm: 30.67px;   /* 23pt */
+
+  --ink:#1A1D23;
+  --muted:#545A66;
+  --accent:#0F5C6B;
+  --brand:#1C7C8C;
+  --alt:#8A5A1F;
+  --paper:#FBFAF8;
+  --tint-a:#E7F1F2;
+  --tint-b:#F7F0E4;
+  --quiet:#F1F0ED;
+  --line:#D8D5CF;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:#6B6F78;}
+body{
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:var(--fs-body);
+  line-height:1.28;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+.slide{
+  position:relative;
+  width:1280px;height:720px;
+  background:var(--paper);
+  margin:24px auto;
+  padding:24px 40px 39px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+.eyebrow{
+  font-size:var(--fs-body);
+  letter-spacing:.10em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;
+  margin-bottom:4px;
+}
+h1{
+  font-size:var(--fs-title);
+  line-height:1.16;
+  font-weight:700;
+  margin:0 0 10px;
+  max-width:1190px;
+  letter-spacing:-.01em;
+}
+h1 em{font-style:normal;color:var(--accent);}
+
+.nav{
+  position:absolute;left:40px;right:40px;bottom:11px;
+  display:flex;align-items:center;
+  border-top:2px solid var(--brand);
+  padding-top:6px;
+  font-size:var(--fs-body);
+  color:var(--muted);
+}
+.nav span{padding-right:11px;margin-right:11px;border-right:1px solid var(--line);white-space:nowrap;}
+.nav span:last-child{border-right:none;}
+.nav .on{color:var(--accent);font-weight:700;}
+.pageno{position:absolute;right:40px;bottom:11px;padding-top:6px;padding-left:10px;font-size:var(--fs-body);color:var(--muted);background:var(--paper);}
+
+.body{flex:1;min-height:0;overflow:hidden;}
+
+.row{display:flex;gap:11px;}
+.col{flex:1;min-width:0;}
+.card{
+  background:var(--quiet);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 11px;
+}
+.card.pink{background:var(--tint-a);border-color:var(--brand);border-width:2px;}
+.card.warm{background:var(--tint-b);border-color:var(--alt);}
+.card h3{
+  margin:0 0 5px;font-size:var(--fs-body);font-weight:700;
+  letter-spacing:.03em;text-transform:uppercase;color:var(--accent);
+}
+.card.warm h3{color:var(--alt);}
+.card p{margin:0 0 5px;}
+.card p:last-child{margin-bottom:0;}
+
+.lede{max-width:1190px;margin:0 0 9px;}
+.note{color:var(--muted);}
+.foot{margin:7px 0 0;color:var(--muted);}
+
+.stat{font-size:var(--fs-stat);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ink);}
+.stat-sm{font-size:var(--fs-stat-sm);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ink);}
+.statlabel{display:block;margin-top:5px;font-size:var(--fs-body);font-weight:400;color:var(--muted);line-height:1.2;}
+
+table{border-collapse:collapse;width:100%;}
+th,td{text-align:left;padding:4px 9px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{text-transform:uppercase;letter-spacing:.04em;color:var(--accent);font-weight:700;border-bottom:2px solid var(--brand);}
+tr:last-child td{border-bottom:none;}
+td.v{font-weight:700;white-space:nowrap;}
+
+.tier{border-left:4px solid var(--line);padding-left:10px;margin-bottom:3px;}
+.tier b{text-transform:uppercase;letter-spacing:.04em;}
+.tier.ours{border-left-color:var(--brand);}
+.tier.survey{border-left-color:var(--alt);}
+.tier.cited{border-left-color:var(--muted);}
+
+blockquote{
+  margin:0;padding:9px 13px;
+  background:var(--tint-a);
+  border-left:5px solid var(--brand);
+  border-radius:0 6px 6px 0;
+}
+blockquote p{margin:0;}
+
+a{color:var(--accent);}
+.linkbar a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--brand);}
+
+.pipe{display:flex;align-items:stretch;margin:2px 0 9px;}
+.step{
+  flex:1;min-width:0;
+  border:1.5px solid var(--line);border-radius:7px;
+  padding:7px 8px;background:var(--paper);
+  display:flex;flex-direction:column;
+}
+.step.key{border-color:var(--brand);border-width:2.5px;background:var(--tint-a);}
+.step.quiet{background:var(--quiet);}
+.step b{display:block;color:var(--accent);}
+.step.quiet b{color:var(--muted);}
+.step span{display:block;color:var(--muted);line-height:1.22;}
+.step .n{margin-top:auto;padding-top:4px;font-weight:700;color:var(--ink);line-height:1.15;}
+.arrow{display:flex;align-items:center;color:var(--brand);padding:0 5px;font-weight:700;}
+
+.tiegroup{border:2.5px solid var(--brand);border-radius:9px;background:var(--tint-a);padding:11px 14px;}
+.tiegroup .four{display:flex;gap:14px;}
+.tiegroup .four div{flex:1;}
+.vs{border:2px dashed var(--line);border-radius:9px;padding:11px 14px;background:var(--paper);}
+
+.persona{
+  flex:1;min-width:0;
+  background:var(--paper);
+  border:2px solid var(--brand);border-radius:10px;
+  padding:9px 11px;
+  display:flex;flex-direction:column;
+}
+.phead{display:flex;align-items:center;gap:9px;margin-bottom:6px;}
+.phead .who b{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.03em;}
+.phead .who span{display:block;color:var(--muted);}
+.pq{margin-top:auto;padding:6px 9px;border:2px dashed var(--brand);border-radius:6px;background:var(--tint-a);font-style:italic;}
+.pq span{font-style:normal;color:var(--muted);}
+
+.canvas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.canvas .card{border-style:dashed;border-width:2px;border-color:var(--brand);background:var(--paper);}
+.canvas .card.fill{background:var(--tint-a);}
+
+.shell{
+  border:2px dashed var(--line);border-radius:9px;
+  background:repeating-linear-gradient(135deg,var(--paper),var(--paper) 12px,var(--quiet) 12px,var(--quiet) 24px);
+  padding:13px 15px;
+  flex:1;display:flex;flex-direction:column;gap:9px;
+}
+.shell .tag{
+  display:inline-block;background:var(--alt);color:#fff;
+  padding:2px 9px;border-radius:4px;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;
+}
+
+@page{ size:13.333in 7.5in; margin:0; }
+@media print{
+  html,body{background:#fff;}
+  .slide{margin:0;page-break-after:always;break-after:page;}
+  .slide:last-child{page-break-after:auto;break-after:auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ SLIDE 1 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 2 · Breaking down the business goal</div>
+  <h1>Myntra doesn't need more shoppers. <em>It needs the ones who already saved something to actually buy it.</em></h1>
+  <div class="body">
+
+    <div class="row" style="margin-bottom:8px;">
+      <div class="col card">
+        <h3>The business is healthy</h3>
+        <p><strong>₹6,042.7 Cr</strong> revenue last financial year, up 18%, and profitable — <strong>₹548.3 Cr</strong>, up from a ₹782 Cr loss two years before.</p>
+        <p class="note">Company filing, reported Sept 2025.</p>
+      </div>
+      <div class="col card">
+        <h3>The shoppers are already here</h3>
+        <p><strong>90 million</strong> people use the app each month, and India's fashion shopping traffic <strong>almost doubled</strong> last year.</p>
+        <p class="note">Sensor Tower, early 2026. An estimate, not a company figure.</p>
+      </div>
+      <div class="col card pink">
+        <h3>So the job is conversion</h3>
+        <p>When someone saves an item, they have told us they want it. <strong>That is the most interested shopper on the whole site</strong> — and they are not buying.</p>
+      </div>
+    </div>
+
+    <p class="lede" style="margin-bottom:7px;"><strong>The goal:</strong> of everyone who saves something, how many buy at least one saved item within 30 days? Two words decide everything — <strong>people</strong>, not items (forty saves and one purchase is a win), and <strong>at least one</strong> (they only have to get over the line once).</p>
+
+    <p class="lede" style="margin-bottom:5px;"><strong>Six things all have to go right for that to happen. Miss any one and there is no sale.</strong></p>
+
+    <div class="pipe">
+      <div class="step quiet"><b>1</b><span>Did they mean to buy it, or just bookmark it?</span></div>
+      <div class="arrow">›</div>
+      <div class="step quiet"><b>2</b><span>Did they come back inside the 30 days?</span></div>
+      <div class="arrow">›</div>
+      <div class="step quiet"><b>3</b><span>Is it still there, in their size?</span></div>
+      <div class="arrow">›</div>
+      <div class="step key"><b>4</b><span>Did they settle what they were unsure about?</span><span class="n">148 of 191 comments</span></div>
+      <div class="arrow">›</div>
+      <div class="step quiet"><b>5</b><span>Did they buy it here, or somewhere else?</span></div>
+      <div class="arrow">›</div>
+      <div class="step quiet"><b>6</b><span>Did checkout work?</span><span class="n note">no complaints at all</span></div>
+    </div>
+
+    <div class="row" style="margin-top:2px;">
+      <div class="col card warm">
+        <h3>Step 4 is where the money is</h3>
+        <p>Nearly four in five of the problems people wrote about are about <strong>not being sure</strong> — not price, not checkout. That is the step we go after.</p>
+      </div>
+      <div class="col card">
+        <h3>One honest gap, up front</h3>
+        <p>Three of these six steps <strong>can't be measured today</strong>. That is a finding, not an excuse: it is the first job for the success measures.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav">
+    <span class="on">1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span>9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">1</div>
+</section>
+
+<!-- ============================ SLIDE 2 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 1 · The AI discovery engine</div>
+  <h1>We read <em>58,453 public comments</em> from real shoppers, so we didn't have to guess what stops them.</h1>
+  <div class="body">
+
+    <div class="pipe">
+      <div class="step"><b>1 · Gather</b><span>What shoppers wrote in public about buying clothes online — Reddit, App Store, Google Play.</span><span class="n">58,453 comments</span></div>
+      <div class="arrow">›</div>
+      <div class="step key"><b>2 · Sift</b><span>An AI kept only the ones about wanting something and not buying it — each checked twice, against rules written beforehand.</span><span class="n">333 kept</span></div>
+      <div class="arrow">›</div>
+      <div class="step key"><b>3 · Pull out the reasons</b><span>One row per problem raised. A single comment can raise two, so we count problems, not comments.</span><span class="n">435 problems · 237 people</span></div>
+      <div class="arrow">›</div>
+      <div class="step"><b>4 · Sort into groups</b><span>We read about 150 first, wrote the list of 14 reasons, then <b>locked the list</b> before counting anything.</span><span class="n">14 reasons</span></div>
+      <div class="arrow">›</div>
+      <div class="step key"><b>5 · Count and challenge</b><span>Count the fashion ones, then write down the rival explanations that could also fit.</span><span class="n">191 fashion · 4 rivals</span></div>
+    </div>
+
+    <div class="row">
+      <div class="col card pink">
+        <h3>Why locking the list matters</h3>
+        <p>Keep editing the categories while you count and you can quietly shape the answer into whatever story you wanted. Writing the list first means <strong>the data decided, not us</strong>.</p>
+      </div>
+      <div class="col card">
+        <h3>Every number has a person behind it</h3>
+        <p>Each of the 435 problems is stored with the shopper's exact words and a link to where they wrote it. <strong>Any figure in this deck traces back to a real comment.</strong></p>
+      </div>
+      <div class="col card">
+        <h3>Nothing was overwritten</h3>
+        <p>Each step saved a new file. Anyone can start from the raw 58,453 and reach the same 191 — or find where we went wrong.</p>
+      </div>
+      <div class="col card warm">
+        <h3>What this is not</h3>
+        <p>It is <strong>what shoppers complain about</strong>, not a survey of Myntra's customers. People who post are annoyed people. That is why the next slide brings in a second source.</p>
+      </div>
+    </div>
+
+    <p class="foot"><strong>How we checked the AI:</strong> a second, different AI re-labelled a held-out sample and we report how often the two agreed. We never call it accuracy — that needs a person to mark the right answers, and no person did. &nbsp;·&nbsp; <span class="linkbar"><a href="https://claude.ai/code/artifact/98b675c1-9efd-4d50-96ff-fdefcbc899ad">Try the engine yourself ›</a></span></p>
+
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span class="on">2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span>9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">2</div>
+</section>
+
+<!-- ============================ SLIDE 3 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 1 · What the comments actually said</div>
+  <h1>The obvious guess is price. <em>Price is 3.1%</em> — and the four reasons that do dominate are too close to separate.</h1>
+  <div class="body">
+
+    <div class="row" style="margin-bottom:10px;">
+      <div class="col" style="flex:2.2;">
+        <div class="tiegroup">
+          <p style="margin:0 0 9px;"><strong>The four biggest reasons people don't buy a saved item — shown together, deliberately not ranked.</strong></p>
+          <div class="four">
+            <div><span class="stat-sm">14.7%</span><span class="statlabel">Returns feel unreliable<br>28 comments</span></div>
+            <div><span class="stat-sm">14.7%</span><span class="statlabel">Doubt about quality<br>28 comments</span></div>
+            <div><span class="stat-sm">14.1%</span><span class="statlabel">Not sure about size and fit<br>27 comments</span></div>
+            <div><span class="stat-sm">12.6%</span><span class="statlabel">Delivery has let them down<br>24 comments</span></div>
+          </div>
+          <p style="margin:9px 0 0;"><strong>Why we won't rank them:</strong> the gaps between these four are smaller than the wobble you'd get from a different sample of the same size. Calling one the winner would be reading noise. <strong>Breaking that tie is what the next two slides do.</strong></p>
+        </div>
+      </div>
+      <div class="col vs">
+        <span class="stat">3.1%</span>
+        <span class="statlabel">Price — waiting for a sale, or can't afford it right now.<br>6 comments out of 191.</span>
+        <p style="margin:9px 0 0;">The brief also rules out discounts and coupons as a solution. <strong>So the answer was never going to be a price cut anyway.</strong></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col card pink">
+        <h3>The one thing we can't say</h3>
+        <p>We can't say <em>"14.7% of Myntra's users"</em>. These are shares of <strong>problems people chose to post about</strong>, from 237 people — not a sample of customers. It shows which problems are loud, not how common they are.</p>
+      </div>
+      <div class="col card">
+        <h3>The engine refused to pick</h3>
+        <p>It ends with <strong>four rival explanations</strong> rather than one answer, each with the thing that would prove it wrong. Choosing between them is a judgement call — so we went and asked real people.</p>
+      </div>
+      <div class="col card warm">
+        <h3>What we didn't do</h3>
+        <p>No accuracy claim. No "this one hurts more" claim. No ranking inside those four. Where the data can't carry a statement, the statement isn't made.</p>
+      </div>
+    </div>
+
+    <p class="foot">All figures counted on the <strong>191 fashion comments</strong>, not the full 435 — the rest were beauty, which is outside this brief.</p>
+
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span>2 Engine</span><span class="on">3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span>9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">3</div>
+</section>
+
+<!-- ============================ SLIDE 4 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 3 · We asked real shoppers</div>
+  <h1>Ask openly and they say money. <em>Ask them to choose and they say fit.</em> That gap is the finding — and we predicted it in writing.</h1>
+  <div class="body">
+
+    <div class="row" style="margin-bottom:6px;">
+      <div class="col" style="flex:1.8;">
+        <table>
+          <tr><th style="width:29%">What the comments said</th><th style="width:44%">What the 19 people said</th><th>Verdict</th></tr>
+          <tr><td>Fit and "how will it look on me" really do stop people</td><td><strong>12 of 19</strong> ticked one of the two; <strong>8 of 19</strong> picked one as what mattered most</td><td class="v" style="color:var(--accent)">Confirmed</td></tr>
+          <tr><td>Price is a small reason — 3.1%</td><td>Money wins when we ask an <em>open question</em> (9 of 17), but drops to <strong>2 of 19</strong> when people choose from a list</td><td class="v" style="color:var(--alt)">Refined</td></tr>
+          <tr><td>Waiting for the right occasion is almost never mentioned</td><td><strong>3 of 17</strong> raised weather or an event without being asked</td><td class="v" style="color:var(--alt)">We missed it</td></tr>
+          <tr><td>There is no single reason everyone shares</td><td>Correct — people ranked the reasons very differently from one another</td><td class="v" style="color:var(--accent)">Confirmed</td></tr>
+          <tr><td>Maybe it's trust in Myntra, not the product</td><td>A form can't answer that. We left it open rather than guess</td><td class="v" style="color:var(--muted)">Can't tell</td></tr>
+        </table>
+      </div>
+      <div class="col card pink" style="flex:.85;">
+        <h3>We called this in advance</h3>
+        <p>Before the form went out we wrote down what the most interesting result would be: <em>"people write 'too expensive' in the box but tick 'wasn't sure it would fit' on the list."</em> <strong>That is exactly what happened.</strong></p>
+        <p>We trust the second answer, because <strong>behaviour backs it up</strong> — nobody keeps a mental size chart for every brand, or orders two sizes planning to send one back, because of the price.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col card">
+        <h3>A blocker we had no name for</h3>
+        <p><strong>8 of 17</strong> bought it somewhere else — 5 in a shop, 3 on another app. A lost sale we had no category for.</p>
+      </div>
+      <div class="col card">
+        <h3>Read these as counts</h3>
+        <p>20 answered · <strong>19 qualified</strong> · 17 save without buying. We never turn 19 people into a percentage — it would look far too certain.</p>
+      </div>
+      <div class="col card warm">
+        <h3>Said out loud: it is small</h3>
+        <p>8 of 19 is not a majority, and these 19 people volunteered. It points a direction. Where it can't answer something, we say so.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span class="on">4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span>9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">4</div>
+</section>
+
+<!-- ============================ SLIDE 5 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 4 · The problem, and who has it</div>
+  <h1>The page can't tell them how it will look <em>on a body like theirs</em> — so they save it and go and find out somewhere else.</h1>
+  <div class="body">
+
+    <div class="row" style="margin-bottom:8px;">
+      <div class="col" style="flex:1.45;">
+        <blockquote>
+          <p>They already <strong>want</strong> the item. What stops them is that the page can't tell them how it will fit, or how it will look on someone shaped like them. So they save it — <strong>not as a wish, but to hold it open</strong> — and go hunting for that answer themselves. The save waits until they find it, or dies while they're looking.</p>
+        </blockquote>
+      </div>
+      <div class="col card warm" style="flex:1;">
+        <h3>It's two questions, not one</h3>
+        <p><em>Will it fit me?</em> and <em>will it look right on me?</em> travel together, because people answer both the same way — by finding someone shaped like them. <strong>A size chart only answers the first.</strong></p>
+      </div>
+    </div>
+
+    <p class="lede" style="margin-bottom:6px;"><strong>Who they are: people who save, then go and check.</strong> A habit, not an age group. <strong>All 19</strong> do at least one checking behaviour before buying; <strong>not one</strong> decides from the page alone. These three are the most common — and they are the workarounds we're competing with.</p>
+
+    <div class="row">
+      <div class="persona">
+        <div class="phead">
+          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--brand)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M20 22.5c1.6 1.4 4.4 1.4 6 0" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <div class="who"><b>Priya · the photo hunter</b><span><strong>14 of 19</strong> — the most common</span></div>
+        </div>
+        <p>Scrolls past the brand's photos to find pictures from real buyers, looking for someone her size wearing it.</p>
+        <p class="pq">“Got to know about the quality through reviews… found something else, forgot about the product altogether.” <span>— R17</span></p>
+      </div>
+      <div class="persona">
+        <div class="phead">
+          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--alt)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M20 22.5h6" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <div class="who"><b>Aditya · the size-map keeper</b><span><strong>8 of 19</strong> track size across brands</span></div>
+        </div>
+        <p>Carries a private size chart in his head — <em>large in this brand, medium in that one</em> — because the label can't be trusted.</p>
+        <p class="pq">“I also check my size, because sometimes I buy my actual size but it still comes loose on me.” <span>— R13</span></p>
+      </div>
+      <div class="persona">
+        <div class="phead">
+          <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--accent)"/><circle cx="23" cy="19" r="8" fill="#fff"/><path d="M9 44c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/><circle cx="20" cy="18" r="1.4" fill="var(--ink)"/><circle cx="26" cy="18" r="1.4" fill="var(--ink)"/><path d="M19.5 21.5c1.8 2 6.2 2 8 0" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <div class="who"><b>Neha · the two-sizes orderer</b><span><strong>5 of 19</strong> buy both, send one back</span></div>
+        </div>
+        <p>Uses the return policy as a fitting room — orders more than she wants, keeps what fits, and pays for it in hassle.</p>
+        <p class="pq">“I buy one in one colour first, to see the fit and how it suits me.” <span>— R19</span></p>
+      </div>
+    </div>
+
+    <p class="foot">First names are ours; <strong>the behaviour, the count and the words are real.</strong> A fourth habit — a shop visit first — is only 2 of 19.</p>
+
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span class="on">5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span>9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">5</div>
+</section>
+
+<!-- ============================ SLIDE 6 ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 4 · Problem framing canvas</div>
+  <h1>Three problems were on the table — <em>one is built,</em> two are carried.</h1>
+  <div class="body">
+
+    <div class="canvas" style="margin-bottom:9px;">
+      <div class="card fill">
+        <h3>What is the true problem?</h3>
+        <p>People save clothes they already want, because the page can't tell them <strong>whether it will fit</strong> or <strong>how it will look on them</strong>. So they go and find that out elsewhere — or the save just sits there.</p>
+      </div>
+      <div class="card">
+        <h3>Who is facing this problem?</h3>
+        <p>Shoppers who save, then go and check before buying. A habit, not an age group. <strong>All 19</strong> people we asked do at least one checking behaviour; not one buys straight off the page.</p>
+      </div>
+      <div class="card">
+        <h3>How do we know it's real?</h3>
+        <div class="tier ours"><b>The comments</b> — 32 of 191 are about exactly this</div>
+        <div class="tier survey"><b>The 19 people</b> — 8 picked it as what mattered most</div>
+        <div class="tier cited"><b>Published research</b> — fit doubt is a missing-information problem</div>
+      </div>
+      <div class="card">
+        <h3>Value for the shopper</h3>
+        <p>The checking stops being their job. They get the answer <strong>on the page, while they're deciding</strong> — instead of leaving to hunt for it, gambling on a return, or going to a shop.</p>
+      </div>
+      <div class="card">
+        <h3>Value for the business</h3>
+        <p>Roughly <strong>₹13–191 Cr</strong> more sales a month, most likely near <strong>₹53 Cr</strong>. The range is wide on purpose — <strong>the number that matters most has never been measured</strong>, which makes it the first thing to start tracking.</p>
+      </div>
+      <div class="card">
+        <h3>Why solve it now?</h3>
+        <p>Traffic is growing faster than the site converts it, and the company is now watching margins. Getting more from shoppers already here beats paying for new ones — and today <strong>the checking happens on someone else's app.</strong></p>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:5px;">
+      <div class="col card pink">
+        <h3>Built</h3>
+        <p><strong>Will it fit and look right on me</strong> — the only one of the three a product change can settle in a single visit.</p>
+      </div>
+      <div class="col card">
+        <h3>Carried as a benefit</h3>
+        <p><strong>Is it worth the money</strong> — the same fix helps: a photo of the cloth being worn is evidence about the cloth.</p>
+      </div>
+      <div class="col card">
+        <h3>Carried as limits on the design</h3>
+        <p><strong>Can I risk it here</strong> — settle it in one visit, and don't touch returns. 10 of 19 read the policy <em>before</em> deciding, so it's working.</p>
+      </div>
+    </div>
+    <p class="foot" style="margin-top:5px;">Chosen on <strong>whether a product change can fix it</strong>, not comment counts — and the rule was locked <em>before</em> we read the survey.</p>
+
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span class="on">6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span>9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">6</div>
+</section>
+
+<!-- ============================ SLIDE 7 (SHELL) ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 5 · The solution, and why this one</div>
+  <h1>[ The fix we chose, said as a claim — what it does, and why this shape and not another ]</h1>
+  <div class="body" style="display:flex;">
+    <div class="shell">
+      <div><span class="tag">To be written — Stage 6</span></div>
+      <div class="row">
+        <div class="col card">
+          <h3>What this slide will say</h3>
+          <p>Which of the two approaches we picked — <strong>stop the hunt leaving the page</strong>, or <strong>win them back once they've gone</strong> — and why that shape beat the others.</p>
+        </div>
+        <div class="col card">
+          <h3>How it will be laid out</h3>
+          <p>A scoring table across the options, plus a <strong>"why the others don't work"</strong> column. Options rejected <em>because of the rules opposite</em> are shown, not hidden.</p>
+        </div>
+        <div class="col card warm">
+          <h3>Four rules every option has to clear</h3>
+          <p>No discounts or coupons · settle it in one visit · don't weaken returns · <strong>don't promise fewer returns</strong> — a study of 496,365 items found size tools made returns go <em>up</em>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span class="on">7 Solution</span><span>8 Prototype</span><span>9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">7</div>
+</section>
+
+<!-- ============================ SLIDE 8 (SHELL) ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 5 · The working prototype</div>
+  <h1>[ What the prototype proves, in one sentence a reader can test against the live link ]</h1>
+  <div class="body" style="display:flex;">
+    <div class="shell">
+      <div><span class="tag">To be written — Stage 7</span></div>
+      <div class="row">
+        <div class="col card">
+          <h3>What this slide will say</h3>
+          <p>What was built, the <strong>one journey it does end to end</strong>, and what to try. The bar is that you can click it, not that it's finished.</p>
+        </div>
+        <div class="col card">
+          <h3>How it will be laid out</h3>
+          <p>Numbered screenshots across the slide, with the live link on it.</p>
+        </div>
+        <div class="col card warm">
+          <h3>One thing only a person can check</h3>
+          <p>The brief requires it to be <strong>publicly reachable</strong>. The link has to open in a private browser window with <strong>no account</strong>. A private link fails, however good the build.</p>
+        </div>
+      </div>
+      <div class="card"><h3>Link goes here</h3><p>[ prototype URL ] — checked logged out before submitting.</p></div>
+    </div>
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span class="on">8 Prototype</span><span>9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">8</div>
+</section>
+
+<!-- ============================ SLIDE 9 (SHELL) ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 6 · How we'd know it worked</div>
+  <h1>[ What would count as this working — and what would count as it quietly doing harm ]</h1>
+  <div class="body" style="display:flex;">
+    <div class="shell">
+      <div><span class="tag">To be written — Stage 8</span></div>
+      <div class="row">
+        <div class="col card pink">
+          <h3>The one number</h3>
+          <p>The business goal itself: how many savers buy at least one saved item within 30 days.</p>
+        </div>
+        <div class="col card">
+          <h3>Early signs</h3>
+          <p>What moves week to week and says it's working before the big number does.</p>
+        </div>
+        <div class="col card">
+          <h3>Later proof</h3>
+          <p>What shows the habit stuck rather than spiked once.</p>
+        </div>
+        <div class="col card warm">
+          <h3>What must not get worse</h3>
+          <p>Two of these are already fixed and non-negotiable.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col card">
+          <h3>Every measure gets a definition <em>and</em> a reason</h3>
+          <p>The brief says the reasoning matters more than the list. No number goes on this slide without both.</p>
+        </div>
+        <div class="col card warm">
+          <h3>Two things this slide has to admit</h3>
+          <p><strong>We must not promise fewer returns</strong> — a 496,365-item study found the opposite. And <strong>three of the six steps on slide 1 can't be measured today</strong>, so setting that up is part of the plan, not an assumption inside it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span class="on">9 Success</span><span>10 Risks</span>
+  </div>
+  <div class="pageno">9</div>
+</section>
+
+<!-- ============================ SLIDE 10 (SHELL) ============================ -->
+<section class="slide">
+  <div class="eyebrow">Part 7 · What could go wrong</div>
+  <h1>[ The risk that would actually kill this, and what we do about it ]</h1>
+  <div class="body" style="display:flex;">
+    <div class="shell">
+      <div><span class="tag">To be written — Stage 9</span></div>
+      <div class="row">
+        <div class="col card">
+          <h3>How it will be laid out</h3>
+          <p>Risk · what it costs · what we do about it · <strong>and the signal that tells us it's happening</strong>. A fix with nothing watching it is just a hope.</p>
+        </div>
+        <div class="col card">
+          <h3>Rollout</h3>
+          <p>Prove the journey · small pilot · test against a control group · scale — each with a goal and the thing that would stop it.</p>
+        </div>
+      </div>
+      <div class="card warm">
+        <h3>The weaknesses in our own research go on the slide, not in a footnote</h3>
+        <p><strong>19 people who volunteered, from a personal network.</strong> <strong>No interviews</strong> — the survey replaced them, and we wrote down in advance which questions a form can't answer. <strong>The engine's weakest output is the one guessing what kind of shopper wrote a comment</strong> — half have none, and two AIs agreed only 60% of the time. <strong>And the first filter kept proportionally less Reddit than app-store text.</strong> Named by us, not found by the reader.</p>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <span>1 Goal</span><span>2 Engine</span><span>3 Findings</span><span>4 Shoppers</span><span>5 Problem</span><span>6 Framing</span><span>7 Solution</span><span>8 Prototype</span><span>9 Success</span><span class="on">10 Risks</span>
+  </div>
+  <div class="pageno">10</div>
+</section>
+
+</body>
+</html>

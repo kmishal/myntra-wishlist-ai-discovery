@@ -1,0 +1,33 @@
+%% The AI discovery engine — Track A pipeline, with the funnel it produced.
+%% Companion to synthesis/metric-tree.mmd; same palette.
+%% Stage numbering follows docs/architecture.md §5. Counts follow README.md.
+%%
+%% The three design calls that make the output auditable are deliberately NOT
+%% nodes here — they float badly in a left-to-right flow. They are carried as
+%% text beside the diagram wherever it is used:
+%%   1. The unit is a mention, not a post — one comment can carry two blockers.
+%%   2. Two passes, never one — find it, then name it, so the codebook cannot
+%%      bend to fit the data it is being built from.
+%%   3. Every stage writes a new file; raw data is never overwritten, so any
+%%      count walks back to a verbatim quote.
+flowchart LR
+  S0["<b>0 · Probe</b><br/>Does the talk exist?"]
+  S1["<b>1 · Collect</b><br/>Reddit · App Store · Play<br/>60,820 raw rows"]
+  S2["<b>2 · Clean</b><br/>dedupe, drop 2,367 bot<br/>and moderator rows<br/><b>58,453 corpus</b>"]
+  S3["<b>3 · Relevance filter</b><br/>topic screen → 5,854<br/>judged twice, A and B<br/><b>333 relevant items</b>"]
+  S4["<b>4 · Extract mentions</b><br/>one row per distinct blocker<br/><b>435 mentions · 237 people</b>"]
+  S5["<b>5–6 · Codebook</b><br/>open-code ~150, then freeze<br/>14 drivers, frozen before use"]
+  S7["<b>7–8 · Classify and tag</b><br/>driver and segment per mention<br/>blank context every batch"]
+  S9["<b>9 · Validate</b><br/>second model, sealed labels<br/><b>inter-model agreement</b><br/>no human labelled the set"]
+  S10["<b>10 · Aggregate</b><br/>ranked table, volume only<br/>fashion split out<br/><b>191 fashion mentions</b>"]
+  S11["<b>11 · Frame</b><br/>not a theme — a claim that<br/>can be proved wrong<br/><b>4 rival explanations</b>"]
+
+  S0 --> S1 --> S2 --> S3 --> S4 --> S5 --> S7 --> S9 --> S10 --> S11
+
+  classDef stage fill:#FFFFFF,stroke:#A81D5D,stroke-width:1.5px,color:#1C1A24
+  classDef key fill:#FBEAF1,stroke:#A81D5D,stroke-width:2.5px,color:#1C1A24
+  classDef quiet fill:#F4F2F7,stroke:#CFC9D8,color:#55505F
+
+  class S1,S2,S5,S7 stage
+  class S3,S4,S10,S11 key
+  class S0,S9 quiet
